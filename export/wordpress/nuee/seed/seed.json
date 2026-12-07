@@ -1,591 +1,1335 @@
 {
  "projects": [
   {
-   "slug": "fedpol",
-   "ordre": 0,
-   "title": "Dans la tête des complotistes",
-   "client": "Fedpol",
-   "categorie": "Institutions",
-   "type": "Campagne d'impact",
-   "defi": "Traiter un sujet sensible avec impact sans perdre l’attention d’une audience jeune.",
-   "objectif": "Une campagne digitale mêlant divertissement et pédagogie pour lutter contre la radicalisation en ligne auprès des jeunes.",
-   "approche": "Un projet hybride entre contenu éditorial et campagne d’impact, mené avec Les Infiltrés.",
-   "points": "Collaboration avec Les Infiltrés\nApport d’expertise académique\nCo-création avec l’audience cible\nNarration immersive et engageante",
-   "resultats": "Plusieurs centaines de milliers de vues\nProjection cinéma sold out\nCouverture médiatique nationale",
-   "carte": "assets/fedpol-duo.webp",
-   "entete": "assets/fedpol-hero.webp",
-   "cadrage": "50% 50%",
-   "pleine": "assets/fedpol-salle.webp",
-   "format": "paysage",
-   "video": "https://www.youtube.com/watch?v=VRdvLChDBxg",
-   "lien": "",
-   "verticales": [],
-   "galerie": [],
-   "chiffres_titre": "Un sujet sensible, regardé par des centaines de milliers de jeunes",
-   "chiffres": [
-    {
-     "v": "Plusieurs centaines de milliers",
-     "l": "de vues"
-    },
-    {
-     "v": "Sold out",
-     "l": "Projection cinéma"
-    },
-    {
-     "v": "Nationale",
-     "l": "Couverture médiatique"
-    }
-   ]
-  },
-  {
    "slug": "hymnes-cantons",
-   "ordre": 1,
+   "ordre": 0,
    "title": "Les hymnes de nos cantons",
-   "client": "RTS",
+   "client": "RTS Culture",
    "categorie": "Médias",
-   "type": "Format culturel digital-first",
-   "defi": "Rendre un sujet culturel exigeant accessible, viral et désirable pour une audience digitale large.",
-   "objectif": "Un format culturel digital-first qui condense expertise, storytelling et divertissement pour positionner la RTS comme média de référence auprès des audiences numériques.",
-   "approche": "Nous avons transformé un contenu institutionnel en format éditorial performant.",
-   "points": "Adaptation aux codes YouTube et social media → rétention\nRythme narratif soutenu → engagement\nStudio virtuel → production value élevée\nCréativité au service de la pédagogie",
-   "resultats": "Audience engagée sur un sujet complexe\nDiffusion TV, preuve du potentiel mainstream du format\nDémonstration de la capacité du digital à porter des contenus culturels exigeants",
+   "type": "Collection de chroniques culturelles",
    "carte": "assets/projets/hymnes-neuchatel.webp",
    "entete": "assets/projets/hymnes-valais.webp",
    "cadrage": "50% 50%",
-   "pleine": "assets/projets/hymnes-concert.webp",
-   "format": "paysage",
-   "video": "",
-   "lien": "",
-   "verticales": [],
-   "galerie": [
-    "assets/projets/hymnes-plateau.webp",
-    "assets/projets/hymnes-cowboy.webp",
-    "assets/projets/hymnes-piano.webp",
-    "assets/projets/hymnes-micro.webp",
-    "assets/projets/hymnes-soleil.webp",
-    "assets/projets/hymnes-studio.webp",
-    "assets/projets/hymnes-clavier.webp",
-    "assets/projets/hymnes-silhouette.webp"
-   ],
-   "chiffres": [
-    {
-     "v": "Audience engagée",
-     "l": "sur un sujet complexe"
-    },
-    {
-     "v": "Diffusion TV",
-     "l": "preuve du potentiel mainstream du format"
-    },
-    {
-     "v": "Démonstration",
-     "l": "de la capacité du digital à porter des contenus culturels exigeants"
-    }
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Pierre-Do Bourgknecht remonte le fil des hymnes cantonaux. De la Rauracienne au Cé qu’è lainô, chaque chronique part d’une mélodie pour raconter l’histoire du territoire qui l’a adoptée."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Donner envie d’écouter un patrimoine dont on connaît parfois mieux le refrain que l’histoire.",
+      "approche": "Nous avons donné à chaque chronique une progression simple. Pierre-Do fait entendre le morceau, raconte les circonstances de sa création et montre ce qu’il représente aujourd’hui. Le studio virtuel donne à la collection un univers visuel commun.",
+      "objectif": "Faire découvrir le patrimoine musical suisse aux publics de Play RTS et des réseaux sociaux, une chanson à la fois.",
+      "points": "Une mélodie dès l’ouverture → accroche immédiate\nRécit incarné par Pierre-Do → proximité\nStudio virtuel → cohérence visuelle\nVersions longue et courte du Cantique suisse → diffusion adaptée"
+     }
+    ],
+    [
+     "image",
+     {
+      "image": "assets/projets/hymnes-concert.webp"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "7",
+        "l": "chroniques consacrées aux hymnes cantonaux"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "Pour la Fête nationale 2026, la RTS a prolongé sa collection d’hymnes cantonaux avec un épisode sur le Cantique suisse. La version longue a été retenue pour la mise en avant du 1er août sur la page Culture de Play RTS. La version courte a été proposée à l’accueil de rts.ch, et un montage dédié a été transmis à l’équipe Instagram.",
+      "fond": "clair"
+     }
+    ],
+    [
+     "galerie",
+     {
+      "images": [
+       "assets/projets/hymnes-plateau.webp",
+       "assets/projets/hymnes-cowboy.webp",
+       "assets/projets/hymnes-piano.webp",
+       "assets/projets/hymnes-micro.webp",
+       "assets/projets/hymnes-soleil.webp",
+       "assets/projets/hymnes-studio.webp",
+       "assets/projets/hymnes-clavier.webp",
+       "assets/projets/hymnes-silhouette.webp"
+      ],
+      "format": "paysage"
+     }
+    ]
    ]
   },
   {
    "slug": "ethique-helvetique",
-   "ordre": 2,
-   "title": "L'Éthique helvétique",
+   "ordre": 1,
+   "title": "L’Éthique helvétique",
    "client": "RTS",
    "categorie": "Médias",
-   "type": "Série YouTube",
-   "defi": "Rendre l'histoire suisse captivante pour une audience digitale exigeante et difficile à capter.",
-   "objectif": "Une série YouTube qui modernise le récit historique suisse pour toucher les 25–35 ans, en positionnant la RTS comme média de référence sur les formats numériques.",
-   "approche": "Nous avons appliqué les codes des meilleurs contenus éducatifs digitaux pour créer un format à forte rétention.",
-   "points": "Sélection d'histoires à fort potentiel narratif\nÉcriture pensée pour le digital\nProduction en studio virtuel\nHybridation entre exigence éditoriale et storytelling",
-   "resultats": "Engagement sur des contenus historiques complexes\nFormat adapté aux usages contemporains de YouTube\nRenforcement du positionnement digital de la RTS",
+   "type": "Série de vulgarisation historique",
    "carte": "",
    "entete": "",
    "cadrage": "50% 50%",
-   "pleine": "",
-   "format": "paysage",
-   "video": "",
-   "lien": "",
-   "verticales": [],
-   "galerie": [],
-   "chiffres": [
-    {
-     "v": "Engagement",
-     "l": "sur des contenus historiques complexes"
-    },
-    {
-     "v": "Format adapté",
-     "l": "aux usages contemporains de YouTube"
-    },
-    {
-     "v": "Renforcement",
-     "l": "du positionnement digital de la RTS"
-    }
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Tristan Miquel et Julien Girardin reviennent sur des histoires suisses qui éclairent des questions d’aujourd’hui, de la neutralité au rôle du pays dans l’aide humanitaire."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Faire d’un sujet d’histoire suisse une vidéo que le public a envie de regarder jusqu’au bout.",
+      "approche": "Nous avons construit chaque épisode autour d’une question franche. Les recherches journalistiques nourrissent le récit, le second degré donne du relief et le studio virtuel permet de passer d’une époque ou d’un contexte à l’autre.",
+      "objectif": "Proposer une porte d’entrée documentée sur l’histoire suisse aux jeunes adultes sur YouTube et Play RTS.",
+      "points": "Une question par épisode → repère narratif\nRecherche et documentation → rigueur historique\nHumour et second degré → ton accessible\nStudio virtuel → mise en scène du récit"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "12",
+        "l": "épisodes dans la saison 2"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "La RTS a reconduit la série après son lancement sur YouTube et Play RTS. TV5MONDE a ensuite programmé des épisodes sur ses réseaux, donnant à la série un relais francophone au-delà des canaux de la RTS. L’épisode « Pourquoi les Suisses sont fous des gourous ? » a également été retenu dans la sélection Explainers du Prix Farel 2024.",
+      "fond": "clair"
+     }
+    ]
    ]
   },
   {
-   "slug": "papi-belle-vie",
-   "ordre": 3,
-   "title": "Papi la belle vie",
-   "client": "Groupe Mutuel",
+   "slug": "migros-infiltres",
+   "ordre": 2,
+   "title": "Migros × Les Infiltrés",
+   "client": "Migros Vaud",
    "categorie": "Marques",
-   "type": "Mini-fiction",
-   "defi": "Faire passer un message financier complexe via un contenu que l'audience choisit de regarder.",
-   "objectif": "Une mini-fiction humoristique qui positionne Groupe Mutuel comme partenaire de prévoyance, sans discours commercial intrusif.",
-   "approche": "Nous avons misé sur la fiction comme levier d'adhésion.",
-   "points": "Création d'un personnage fort, mémorable et attachant\nNarration divertissante avant tout\nIntégration pédagogique subtile\nSérie pensée pour les usages des plateformes verticales",
-   "resultats": "Centaines de milliers de vues\nGénération de leads qualifiés via la déclinaison activation\nForte mémorisation du message",
+   "type": "Série de sketchs et collaboration créateurs",
    "carte": "",
    "entete": "",
    "cadrage": "50% 50%",
-   "pleine": "",
-   "format": "paysage",
-   "video": "",
-   "lien": "",
-   "verticales": [],
-   "galerie": [],
-   "chiffres": [
-    {
-     "v": "Centaines de milliers",
-     "l": "de vues"
-    },
-    {
-     "v": "Leads qualifiés",
-     "l": "via la déclinaison activation"
-    },
-    {
-     "v": "Forte mémorisation",
-     "l": "du message"
-    }
-   ]
-  },
-  {
-   "slug": "garder-millions",
-   "ordre": 4,
-   "title": "Qui veut garder ses millions ?",
-   "client": "BCV",
-   "categorie": "Marques",
-   "type": "Série parodique",
-   "defi": "Faire comprendre un sujet technique en divertissant.",
-   "objectif": "Une série parodique qui sensibilise à la cybersécurité tout en renforçant la proximité de la BCV avec ses clients.",
-   "approche": "Nous avons conçu une mécanique éditoriale immédiatement lisible et hautement engageante.",
-   "points": "Parodie d'un format connu → compréhension immédiate\nDuo d'incarnation fort\nStorytelling basé sur des situations concrètes et reconnaissables\nÉquilibre maîtrisé entre humour et pédagogie",
-   "resultats": "Forte performance organique\nEngagement élevé\nContribution à la performance globale du compte Instagram",
-   "carte": "assets/projets/millions-presentateur.webp",
-   "entete": "assets/projets/millions-presentateur.webp",
-   "cadrage": "50% 20%",
-   "pleine": "assets/projets/millions-securite.webp",
-   "format": "paysage",
-   "video": "",
-   "lien": "https://www.instagram.com/reel/DFdGAOSNmRI/",
-   "verticales": [
-    {
-     "fichier": "assets/projets/millions-reel.mp4",
-     "short": "",
-     "apercu": ""
-    }
-   ],
-   "galerie": [],
-   "chiffres": [
-    {
-     "v": "Forte performance",
-     "l": "organique"
-    },
-    {
-     "v": "Engagement",
-     "l": "élevé"
-    },
-    {
-     "v": "Contribution",
-     "l": "à la performance globale du compte Instagram"
-    }
-   ]
-  },
-  {
-   "slug": "mieux-transports",
-   "ordre": 5,
-   "title": "C'est mieux en transports publics",
-   "client": "Transports publics lausannois",
-   "categorie": "Institutions",
-   "type": "Micro-trottoirs",
-   "defi": "Sensibiliser à un enjeu public sans moraliser, en créant de l'adhésion plutôt que du rejet.",
-   "objectif": "Une série de micro-trottoirs incarnée qui valorise l'attachement des usagers aux transports publics et renforce l'image de proximité de l'institution.",
-   "approche": "Nous avons détourné le micro-trottoir classique pour en faire un format engageant et viral.",
-   "points": "Collaboration avec l'humoriste et créateur Yoann Provenzano\nMécaniques ludiques inspirées des formats qui performent sur les réseaux\nInteraction directe avec les usagers\nTon authentique, non institutionnel",
-   "resultats": "Forte viralité organique\nEngagement réel et bonne compréhension du message\nImage de proximité renforcée",
-   "carte": "assets/projets/tl-micro.webp",
-   "entete": "assets/projets/tl-interview.webp",
-   "cadrage": "50% 50%",
-   "pleine": "",
-   "format": "portrait",
-   "video": "",
-   "lien": "",
-   "verticales": [
-    {
-     "fichier": "assets/projets/tl-reel.mp4",
-     "short": "",
-     "apercu": "assets/projets/tl-micro.webp"
-    },
-    {
-     "fichier": "assets/projets/tl-reel-2.mp4",
-     "short": "",
-     "apercu": "assets/projets/tl-rire.webp"
-    },
-    {
-     "fichier": "assets/projets/tl-reel-3.mp4",
-     "short": "",
-     "apercu": "assets/projets/tl-chien.webp"
-    }
-   ],
-   "galerie": [
-    "assets/projets/tl-micro.webp",
-    "assets/projets/tl-buzzer.webp",
-    "assets/projets/tl-rire.webp",
-    "assets/projets/tl-groupe.webp",
-    "assets/projets/tl-chien.webp"
-   ],
-   "chiffres": [
-    {
-     "v": "Forte viralité",
-     "l": "organique"
-    },
-    {
-     "v": "Engagement réel",
-     "l": "et bonne compréhension du message"
-    },
-    {
-     "v": "Image de proximité",
-     "l": "renforcée"
-    }
-   ]
-  },
-  {
-   "slug": "programmateurices",
-   "ordre": 6,
-   "title": "Histoires de programmateur·ices",
-   "client": "La Case à Chocs",
-   "categorie": "Institutions",
-   "type": "Série éditoriale",
-   "defi": "Faire exister une institution culturelle sur les réseaux sociaux non pas comme un simple agenda, mais comme une référence culturelle vivante.",
-   "objectif": "Une série éditoriale qui valorise la richesse artistique, l'histoire et l'expertise de programmation de la Case à Chocs pour renforcer son statut de lieu incontournable de la scène romande.",
-   "approche": "Nous avons évité toute logique promotionnelle pour construire un discours culturel désirable.",
-   "points": "Angles éditoriaux forts autour de l'histoire, de la société et de la culture\nIncarnation par les programmateur·ices → légitimité immédiate\nÉcrin visuel distinctif → captation rapide de l'attention\nNarration pensée pour les usages social media et l'attention fragmentée",
-   "resultats": "Contenus leaders en organique sur la page\nEngagement qualitatif et durable\nImage modernisée et renforcée auprès du public digital",
-   "carte": "",
-   "entete": "",
-   "cadrage": "50% 50%",
-   "pleine": "",
-   "format": "paysage",
-   "video": "",
-   "lien": "",
-   "verticales": [],
-   "galerie": [],
-   "chiffres": [
-    {
-     "v": "Contenus leaders",
-     "l": "en organique sur la page"
-    },
-    {
-     "v": "Engagement",
-     "l": "qualitatif et durable"
-    },
-    {
-     "v": "Image modernisée",
-     "l": "et renforcée auprès du public digital"
-    }
-   ]
-  },
-  {
-   "slug": "tiktok-sante",
-   "ordre": 7,
-   "title": "Offre TikTok santé",
-   "client": "Groupe Mutuel",
-   "categorie": "Marques",
-   "type": "Marque média TikTok",
-   "defi": "Créer un lien durable entre une assurance et une audience jeune via des contenus utiles, crédibles et engageants.",
-   "objectif": "Une stratégie de marque média sur TikTok qui positionne Groupe Mutuel comme acteur de santé pertinent auprès des jeunes, sans discours commercial frontal.",
-   "approche": "Nous avons construit un écosystème éditorial complet pour engager et fidéliser l'audience jeune sur TikTok.",
-   "points": "Analyse data des usages et des attentes de la cible\nDéploiement d'un bouquet de formats complémentaires : podcasts, micro-trottoirs, humour, échanges avec des experts\nProduction agile et itérative pour tester, apprendre et affiner les dispositifs\nFocus permanent sur la valeur réelle apportée à l'audience",
-   "resultats": "Audience jeune au rendez-vous\nLien authentique créé avec la marque grâce à des contenus perçus comme utiles et légitimes\nPositionnement renforcé du compte TikTok comme une véritable marque média",
-   "carte": "",
-   "entete": "",
-   "cadrage": "50% 50%",
-   "pleine": "",
-   "format": "paysage",
-   "video": "",
-   "lien": "",
-   "verticales": [],
-   "galerie": [],
-   "chiffres": [
-    {
-     "v": "Audience jeune",
-     "l": "au rendez-vous"
-    },
-    {
-     "v": "Lien authentique",
-     "l": "créé avec la marque grâce à des contenus perçus comme utiles et légitimes"
-    },
-    {
-     "v": "Marque média",
-     "l": "positionnement renforcé du compte TikTok"
-    }
-   ]
-  },
-  {
-   "slug": "dorian-louis-paleo",
-   "ordre": 8,
-   "title": "Dorian et Louis au Paléo",
-   "client": "BCV",
-   "categorie": "Marques",
-   "type": "Dispositif temps réel",
-   "defi": "Créer un lien continu entre événement physique et audience digitale.",
-   "objectif": "Un dispositif éditorial en temps réel pour engager les festivaliers et les audiences en ligne autour de la présence BCV à Paléo.",
-   "approche": "Nous avons imaginé un format pensé comme une expérience interactive.",
-   "points": "Collaboration avec des créateurs très identifiés\nMécanique de jeu quotidienne\nInteraction entre terrain et commentaires\nProduction tournée, montée et diffusée en temps réel",
-   "resultats": "Engagement continu sur toute la durée de l'opération\nForte participation de la communauté\nImpact direct sur la visibilité et l'attractivité du stand",
-   "carte": "",
-   "entete": "",
-   "cadrage": "50% 50%",
-   "pleine": "",
-   "format": "paysage",
-   "video": "",
-   "lien": "",
-   "verticales": [],
-   "galerie": [],
-   "chiffres": [
-    {
-     "v": "Engagement continu",
-     "l": "sur toute la durée de l’opération"
-    },
-    {
-     "v": "Forte participation",
-     "l": "de la communauté"
-    },
-    {
-     "v": "Impact direct",
-     "l": "sur la visibilité et l’attractivité du stand"
-    }
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Une série de sketchs qui met en scène les petits travers du quotidien au supermarché. Avec Les Infiltrés, la caisse, le caddie et les rayons deviennent des décors de comédie."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Installer un rendez-vous de divertissement autour de Migros auprès d’un public jeune.",
+      "approche": "Nous avons écrit avec Les Infiltrés des situations que leur public connaît bien, de la rencontre gênante à la caisse aux différences de comportement entre les rayons. Chaque sketch se regarde seul et remet en jeu le même univers de supermarché, avec une diffusion sur les comptes du duo.",
+      "objectif": "Faire émerger Migros dans les usages de divertissement de l’audience et toucher des publics au-delà des abonnés des Infiltrés.",
+      "points": "Situations vécues en magasin → identification\nÉcriture dans l’univers du duo → continuité éditoriale\nSketchs autonomes → rendez-vous récurrent\nInstagram, TikTok et Shorts → diffusion sur trois plateformes"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "≈ 10,6 M",
+        "l": "de vues cumulées sur les publications du premier lot"
+       },
+       {
+        "v": "1,45 M",
+        "l": "de vues organiques sur les cinq Reels Instagram"
+       },
+       {
+        "v": "≈ 62 %",
+        "l": "de public âgé de 13 à 24 ans sur ces cinq Reels"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "La série a circulé au-delà de la communauté du duo. Selon le Reel, 87 à 96,5 % des vues Instagram provenaient de personnes non abonnées.",
+      "fond": "clair"
+     }
+    ]
    ]
   },
   {
    "slug": "swissskills-infiltres",
-   "ordre": 9,
-   "title": "Collaboration avec Les Infiltrés",
+   "ordre": 3,
+   "title": "SwissSkills × Les Infiltrés",
    "client": "SwissSkills",
    "categorie": "Institutions",
-   "type": "Série de sketchs",
-   "defi": "Changer la perception d'une filière auprès d'une génération.",
-   "objectif": "Une série de sketchs qui valorise l'apprentissage auprès de la Gen Z en déconstruisant les clichés.",
-   "approche": "Nous nous sommes inscrits dans une logique éditoriale 100% native.",
-   "points": "Collaboration avec Les Infiltrés\nPersonnage fort, identifiable et relatable\nÉcriture humoristique précise\nIntégration naturelle de l'information dans le divertissement",
-   "resultats": "Plus de 2M vues organiques\nEngagement massif\nRéappropriation positive du sujet par l'audience",
+   "type": "Campagne d’orientation et série de sketchs",
    "carte": "",
    "entete": "",
    "cadrage": "50% 50%",
-   "pleine": "",
-   "format": "paysage",
-   "video": "",
-   "lien": "",
-   "verticales": [
-    {
-     "fichier": "",
-     "short": "https://www.youtube.com/shorts/eH385hhxFis",
-     "apercu": ""
-    }
-   ],
-   "galerie": [],
-   "chiffres": [
-    {
-     "v": "+2M",
-     "l": "vues organiques"
-    },
-    {
-     "v": "Engagement",
-     "l": "massif"
-    },
-    {
-     "v": "Réappropriation positive",
-     "l": "du sujet par l’audience"
-    }
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Brice veut faire un apprentissage. Son père a des idées bien arrêtées sur la question. Les Infiltrés font de ce désaccord le point de départ de quatre sketchs."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Faire tomber les clichés sur l’apprentissage au moment où les jeunes s’orientent.",
+      "approche": "Nous avons développé la série dans l’univers des Infiltrés autour de Brice et de son père. Leurs échanges font découvrir des situations concrètes et des parcours, de l’hôtellerie aux métiers techniques.",
+      "objectif": "Donner aux jeunes en Suisse romande envie de considérer l’apprentissage et de découvrir la diversité des métiers auxquels il mène.",
+      "points": "Personnages récurrents → identification\nSituations d’orientation → proximité avec les jeunes\nHumour intergénérationnel → ouverture du dialogue\nDiffusion organique → présence dans les usages du public"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "1,9 M+",
+        "l": "de vues organiques sur trois réseaux"
+       },
+       {
+        "v": "≈ 190’000",
+        "l": "mentions J’aime"
+       },
+       {
+        "v": "≈ 6’000",
+        "l": "commentaires, partages et republications"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "La série a aussi trouvé un usage en dehors des réseaux sociaux. Des interlocuteurs cantonaux ont demandé à pouvoir montrer les sketchs lors de soirées de parents dans les écoles.",
+      "fond": "clair"
+     }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "https://youtube.com/shorts/eH385hhxFis",
+        "apercu": ""
+       }
+      ],
+      "lien": ""
+     }
+    ]
    ]
   },
   {
-   "slug": "masc-off",
-   "ordre": 10,
-   "title": "Masc Off",
-   "client": "Ville de Genève",
+   "slug": "swissskills-lord-betterave",
+   "ordre": 4,
+   "title": "SwissSkills × Lord Betterave",
+   "client": "SwissSkills",
    "categorie": "Institutions",
-   "type": "Podcast filmé",
-   "defi": "Créer un espace de discussion crédible et engageant sur un sujet de société sensible, en touchant une audience large sans diluer la profondeur du propos.",
-   "objectif": "Une série de podcasts filmés qui questionne les enjeux de sexisme dans le rap, permettant à la Ville de Genève de soutenir un discours engagé, incarné et culturellement légitime.",
-   "approche": "Nous avons renforcé un projet existant en le transformant en véritable actif média.",
-   "points": "Production en studio vidéo → montée en gamme immédiate\nStructuration éditoriale des échanges → clarté et impact\nDéclinaisons multi-plateformes → amplification\nRespect total de l'ADN des intervenants → crédibilité",
-   "resultats": "Plus de 100K vues / écoutes cumulées\nReprises médias majeures\nExtension de l'audience sans dilution éditoriale",
+   "type": "Mini-série humoristique pour les parents",
    "carte": "",
    "entete": "",
    "cadrage": "50% 50%",
-   "pleine": "",
-   "format": "paysage",
-   "video": "",
-   "lien": "",
-   "verticales": [],
-   "galerie": [],
-   "chiffres": [
-    {
-     "v": "+100K",
-     "l": "vues / écoutes cumulées"
-    },
-    {
-     "v": "Reprises médias",
-     "l": "majeures"
-    },
-    {
-     "v": "Audience étendue",
-     "l": "sans dilution éditoriale"
-    }
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Lord Betterave incarne un étudiant de 35 ans qui sait tout expliquer, jusqu’au moment où il faut résoudre un problème concret. Un faux documentaire qui renverse les clichés sur l’apprentissage."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Faire réfléchir les parents aux réflexes qui orientent les choix d’études de leurs enfants.",
+      "approche": "Avec Lord Betterave, nous avons joué sur le décalage entre un discours très savant et des situations ordinaires. Les apartés face caméra et le ton de reportage laissent les compétences pratiques apparaître au fil du sketch.",
+      "objectif": "Valoriser les compétences acquises par l’apprentissage auprès des parents qui accompagnent un choix d’orientation.",
+      "points": "Faux documentaire → comédie d’observation\nApartés face caméra → complicité\nTâches concrètes → compétences visibles\nSketchs verticaux → usage naturel sur les réseaux"
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "texte": "Le premier épisode a reçu un accueil très positif chez SwissSkills. L’équipe l’a fait circuler en interne, a contribué à affiner l’accroche et a confirmé la poursuite de la série. Les trois capsules livrées donnent à SwissSkills un volet consacré aux parents, en complément de ses contenus d’orientation pour les jeunes.",
+      "fond": "clair"
+     }
+    ]
    ]
   },
   {
-   "slug": "love-cube",
-   "ordre": 11,
-   "title": "Collaboration avec Love Cube",
-   "client": "Once App",
-   "categorie": "Marques",
-   "type": "Intégration de marque",
-   "defi": "Intégrer une marque dans un format à forte audience sans casser l'expérience utilisateur.",
-   "objectif": "Une collaboration avec le format à succès Love Cube visant à renforcer la notoriété de Once sur le marché francophone, via une intégration organique et non intrusive.",
-   "approche": "Nous avons dépassé le placement produit classique pour créer une présence de marque invisible mais omniprésente.",
-   "points": "Branding complet du décor\nIntégration fluide dans la narration\nRespect total de l'ADN du format\nMaximisation du temps d'exposition sans friction",
-   "resultats": "Plusieurs millions de vues cumulées sur le format\nVisibilité forte sans rejet de l'audience\nAssociation naturelle entre marque et contenu",
+   "slug": "infiltres-le-club",
+   "ordre": 5,
+   "title": "Les Infiltrés – Le Club",
+   "client": "RTS Jeunesse",
+   "categorie": "Médias",
+   "type": "Émission jeunesse en plateau",
    "carte": "",
    "entete": "",
    "cadrage": "50% 50%",
-   "pleine": "",
-   "format": "paysage",
-   "video": "",
-   "lien": "",
-   "verticales": [],
-   "galerie": [],
-   "chiffres": [
-    {
-     "v": "Plusieurs millions",
-     "l": "de vues cumulées sur le format"
-    },
-    {
-     "v": "Visibilité forte",
-     "l": "sans rejet de l’audience"
-    },
-    {
-     "v": "Association naturelle",
-     "l": "entre marque et contenu"
-    }
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Laurent et Benoît animent un rendez-vous de 26 minutes pour les enfants. Sur le plateau, le public participe aux jeux, aux sketchs et aux découvertes."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Faire vivre à la télévision l’énergie des Infiltrés, avec des rubriques qui donnent aux enfants envie de participer et de poser des questions.",
+      "approche": "Nous avons conçu un plateau en public qui alterne séquences de jeu, personnages et sujets de découverte. Avec Les Petits Journalistes, les enfants ont la parole. Les rubriques comme Drôles de bêtes font découvrir des sujets par l’humour et la curiosité.",
+      "objectif": "Installer un rendez-vous jeunesse qui divertit les enfants de 7 à 10 ans et leur donne une place active dans l’émission.",
+      "points": "Plateau en public → participation des enfants\nJeux et sketchs → rythme de l’émission\nPetits Journalistes → questions d’enfants\nDiffusion TV et replay → accès au programme"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "28",
+        "l": "épisodes commandés pour 2027"
+       },
+       {
+        "v": "3’000",
+        "l": "téléspectateurs en moyenne sur 33 diffusions RTS 1"
+       },
+       {
+        "v": "4,8 %",
+        "l": "de part de marché du 5 avril au 15 novembre 2026"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "Le Club a fait passer l’univers des Infiltrés des réseaux sociaux à un rendez-vous régulier de la grille jeunesse de RTS 1. La commande 2027 prolonge aussi Les Petits Journalistes, où des enfants interviewent des professionnel·les. Le programme a rejoint l’offre jeunesse de TV5MONDE+ et le catalogue de la RTS à destination des diffuseurs.",
+      "fond": "clair"
+     }
+    ]
+   ]
+  },
+  {
+   "slug": "garder-millions",
+   "ordre": 6,
+   "title": "Qui veut garder ses millions ?",
+   "client": "Banque Cantonale Vaudoise",
+   "categorie": "Marques",
+   "type": "Série parodique de prévention numérique",
+   "carte": "assets/projets/millions-presentateur.webp",
+   "entete": "assets/projets/millions-presentateur.webp",
+   "cadrage": "50% 12%",
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Un jeu télévisé parodique, des candidats convaincus d’avoir la bonne réponse et des questions inspirées d’arnaques du quotidien. La cybersécurité devient un sujet de sketch."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Faire retenir les bons réflexes de protection face à des situations de fraude en ligne.",
+      "approche": "Nous avons repris la mécanique du quiz télévisé. Chaque épisode place un candidat face à un cas reconnaissable. Le suspense laisse au public le temps de jouer, avant que la réponse du quiz fasse ressortir le bon réflexe.",
+      "objectif": "Aider le public de la BCV à reconnaître une tentative de fraude et à savoir comment réagir.",
+      "points": "Codes du jeu télévisé → compréhension immédiate\nPersonnages de fiction → identification\nUn scénario de fraude par sketch → message lisible\nUne réponse à retenir → prévention concrète"
+     }
+    ],
+    [
+     "image",
+     {
+      "image": "assets/projets/millions-securite.webp"
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "texte": "La BCV a repris le jeu pour une deuxième saison, lancée à l’automne 2026. La même mécanique accueille de nouveaux scénarios de fraude. Dans l’un d’eux, un message prend l’apparence d’une demande d’un proche. La chute de l’épisode donne un réflexe concret, celui de reprendre contact avec la personne par un numéro déjà connu. La série offre ainsi à la banque un format qu’elle peut reprendre à mesure que les situations évoluent.",
+      "fond": "clair"
+     }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "assets/projets/millions-reel.mp4",
+        "short": "",
+        "apercu": ""
+       }
+      ],
+      "lien": "https://www.instagram.com/reel/DFdGAOSNmRI/"
+     }
+    ]
+   ]
+  },
+  {
+   "slug": "dorian-louis-paleo",
+   "ordre": 7,
+   "title": "Dorian et Louis au Paléo",
+   "client": "Banque Cantonale Vaudoise",
+   "categorie": "Marques",
+   "type": "Activation événementielle et série de Reels",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Au Paléo 2025, Dorian Parkour et Louis Mana partent à la recherche du code d’un coffre BCV. Sur le festival et dans les commentaires, le public peut résoudre les énigmes avec eux."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Créer un jeu qui donne au public une raison de revenir chaque jour sur le stand et sur Instagram.",
+      "approche": "Nous avons construit cinq épisodes autour d’énigmes ancrées dans la culture vaudoise. Le duo embarque les festivaliers sur place et invite les internautes à commenter pour participer au concours. Les capsules sont tournées et montées sur le festival, puis mises en ligne le lendemain.",
+      "objectif": "Faire de la présence de la BCV au Paléo une expérience à laquelle le public peut prendre part pendant l’événement.",
+      "points": "Duo de créateurs vaudois → ancrage local\nCoffre et énigmes → fil rouge quotidien\nConcours dans les commentaires → participation en ligne\nMontage pendant le festival → diffusion au rythme du jeu"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "500’000+",
+        "l": "vues organiques cumulées sur cinq Reels"
+       },
+       {
+        "v": "≈ 600",
+        "l": "commentaires sur la série"
+       },
+       {
+        "v": "2,40 %",
+        "l": "d’engagement moyen par vidéo selon le bilan"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "Le bilan intermédiaire indique aussi un gain de 156 abonnés pour la BCV pendant l’opération.",
+      "fond": "clair"
+     }
+    ]
    ]
   },
   {
    "slug": "pharmacien-ne",
-   "ordre": 12,
-   "title": "Ce qu'il ne faut pas dire à un·e pharmacien·ne",
-   "client": "Pharmacies Benu",
+   "ordre": 8,
+   "title": "Mythes de santé",
+   "client": "Pharmacies BENU",
    "categorie": "Marques",
-   "type": "Podcast RH bilingue",
-   "defi": "Revaloriser un métier en tension en déconstruisant ses clichés auprès des futures recrues.",
-   "objectif": "Une série de podcasts bilingues pensée comme une offre média RH, qui positionne BENU comme employeur attractif et authentique.",
-   "approche": "Nous avons conçu un dispositif éditorial basé sur l'authenticité et la confrontation des perceptions.",
-   "points": "Format \"react\" appliqué au monde professionnel\nRéactions sincères de pharmaciens face aux clichés sur leur métier\nDéclinaison multi-formats : audio, social media, plateformes propriétaires\nProduction optimisée pour maximiser la diffusion et l'impact",
-   "resultats": "Image employeur modernisée et crédible\nContenu perçu comme authentique, non corporate\nDistribution multi-canale optimisée pour un impact maximal",
+   "type": "Série verticale de vulgarisation santé",
    "carte": "",
    "entete": "",
    "cadrage": "50% 50%",
-   "pleine": "",
-   "format": "paysage",
-   "video": "",
-   "lien": "",
-   "verticales": [],
-   "galerie": [],
-   "chiffres": [
-    {
-     "v": "Image employeur",
-     "l": "modernisée et crédible"
-    },
-    {
-     "v": "Contenu authentique",
-     "l": "perçu comme non corporate"
-    },
-    {
-     "v": "Distribution multi-canale",
-     "l": "optimisée pour un impact maximal"
-    }
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Une série de Reels qui examine les astuces de santé et de beauté que l’on se transmet ou que l’on retrouve sur les réseaux."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Donner une réponse claire aux idées reçues qui circulent autour des soins du quotidien.",
+      "approche": "Nous avons construit des capsules autour d’un seul mythe à la fois. Une mise en situation fait sourire et pose la question. L’explication s’appuie sur un exemple concret pour que la réponse reste facile à retenir.",
+      "objectif": "Mettre l’expertise de BENU à disposition du public dans des contenus utiles, faciles à regarder et à partager.",
+      "points": "Un mythe par vidéo → promesse claire\nMise en situation → accroche visuelle\nExplication courte → réponse facile à retenir\nSérie de Reels → continuité éditoriale"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "343’000",
+        "l": "vues Instagram cumulées sur six Reels"
+       },
+       {
+        "v": "97’600",
+        "l": "vues pour le Reel le plus regardé"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "Le Reel autour du concombre pour la peau a été le plus regardé de la série.",
+      "fond": "clair"
+     }
+    ]
+   ]
+  },
+  {
+   "slug": "fedpol",
+   "ordre": 9,
+   "title": "Dans la tête des complotistes",
+   "client": "Association Aujourd’hui, avec le soutien de fedpol",
+   "categorie": "Institutions",
+   "type": "Film YouTube et campagne de prévention",
+   "carte": "assets/fedpol-duo.jpg",
+   "entete": "assets/fedpol-hero.jpg",
+   "cadrage": "50% 50%",
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Les Infiltrés mènent une enquête pour comprendre pourquoi on croit aux théories du complot. Le film se prolonge par des ressources pour travailler l’esprit critique avec les 15–25 ans."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Donner aux jeunes des repères pour reconnaître les mécanismes du complotisme en gardant leur attention sur un sujet sensible.",
+      "approche": "Avec Les Infiltrés et le chercheur en psychologie sociale Pascal Wagner-Egger, nous avons écrit un récit qui fait observer les ressorts d’une croyance de l’intérieur. Des ateliers avec des jeunes ont aidé à ajuster le ton. Des teasers et du matériel pédagogique prolongent le film.",
+      "objectif": "Aider les 15–25 ans à comprendre comment une fausse information gagne en crédibilité et à exercer leur esprit critique.",
+      "points": "Enquête incarnée → entrée dans le sujet\nPsychologie sociale → repères pour comprendre\nAteliers avec des jeunes → ton ajusté au public\nRessources pédagogiques → prolongement en classe"
+     }
+    ],
+    [
+     "image",
+     {
+      "image": "assets/fedpol-salle.jpg"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "429’000+",
+        "l": "vues organiques cumulées sur le film et les contenus associés"
+       },
+       {
+        "v": "38’000+",
+        "l": "mentions J’aime"
+       },
+       {
+        "v": "580+",
+        "l": "commentaires"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "Après une avant-première au Pathé Flon à Lausanne, le film a été référencé comme ressource pédagogique dans la banque du Plan d’études romand.",
+      "fond": "clair"
+     }
+    ],
+    [
+     "video",
+     {
+      "url": "https://www.youtube.com/watch?v=VRdvLChDBxg"
+     }
+    ]
+   ]
+  },
+  {
+   "slug": "programmateurices",
+   "ordre": 10,
+   "title": "Histoires de programmateur·ices",
+   "client": "La Case à Chocs",
+   "categorie": "Institutions",
+   "type": "Série éditoriale sur les musiques actuelles",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Celles et ceux qui programment la Case à Chocs racontent les scènes, les artistes et les choix qui font vivre le lieu. Chaque vidéo ouvre une question de culture musicale."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Partager le regard d’une salle de concerts entre deux dates de programmation.",
+      "approche": "Nous avons construit chaque capsule autour d’une question, du rapport entre concert et club aux musiques qui échappent aux catégories. Les programmateur·ices apportent leurs références et leurs anecdotes, avec une écriture et une mise en scène adaptées aux réseaux.",
+      "objectif": "Faire circuler l’expertise de la Case à Chocs et enrichir la relation du public avec la programmation.",
+      "points": "Programmateur·ices à l’écran → parole de terrain\nUne question culturelle par capsule → angle net\nÉcrin visuel de série → format reconnaissable\nInstagram et TikTok → diffusion organique"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "≈ 96’000",
+        "l": "vues organiques cumulées sur Instagram et TikTok"
+       },
+       {
+        "v": "3’850+",
+        "l": "interactions relevées dans le bilan de saison 1"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "Instagram a porté l’essentiel de la visibilité de la première saison. Sur TikTok, une des vidéos a dépassé 5’500 vues.",
+      "fond": "clair"
+     }
+    ]
+   ]
+  },
+  {
+   "slug": "tiktok-sante",
+   "ordre": 11,
+   "title": "Offre TikTok santé",
+   "client": "Groupe Mutuel",
+   "categorie": "Marques",
+   "type": "Marque média santé et programmation sociale",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Micro-trottoirs, sketchs, capsules d’expertise et podcasts. Groupe Mutuel aborde la santé, le bien-être et les assurances en partant de situations du quotidien."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Installer un rendez-vous que les jeunes publics ont envie de retrouver dans leur fil.",
+      "approche": "Nous avons développé plusieurs formats complémentaires. Le micro-trottoir fait émerger les questions du public, l’humour joue sur la reconnaissance de situations vécues, le podcast prend le temps d’en parler et les experts éclairent les questions d’assurance.",
+      "objectif": "Installer Groupe Mutuel comme source de contenus utiles sur des sujets de santé et d’assurance que le public rencontre dans sa vie quotidienne.",
+      "points": "Micro-trottoirs → questions du public\nSketchs → situations familières\nPodcasts et expertise → temps d’approfondissement\nTikTok, Instagram et YouTube → relais multiplateforme"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "9,91 M",
+        "l": "de vues cumulées sur TikTok, YouTube et Instagram"
+       },
+       {
+        "v": "6,02 M",
+        "l": "de vues sur TikTok, incluses dans le total"
+       },
+       {
+        "v": "30’652",
+        "l": "interactions renseignées sur les trois plateformes"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "TikTok représente la majorité des vues mesurées dans le bilan 2026. La programmation a aussi trouvé un public sur YouTube, avec plus de 3,4 millions de vues.",
+      "fond": "clair"
+     }
+    ]
+   ]
+  },
+  {
+   "slug": "papi-belle-vie",
+   "ordre": 12,
+   "title": "Papi la belle vie",
+   "client": "Groupe Mutuel",
+   "categorie": "Marques",
+   "type": "Mini-série de fiction sur la prévoyance",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Un retraité aussi débrouillard qu’imprévisible fait découvrir sa façon de profiter de la vie. Son quotidien ouvre la conversation sur le troisième pilier."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Donner aux jeunes adultes une raison de s’intéresser à la prévoyance, alors que la retraite paraît encore loin.",
+      "approche": "Nous avons créé un personnage récurrent et écrit des situations que son public reconnaît, du room tour aux échanges entre générations. Chaque sketch fonctionne seul. Leur succession installe l’univers de Papi sur TikTok, Instagram et YouTube Shorts.",
+      "objectif": "Rendre la prévoyance familière et donner au public une première occasion de se poser la question du troisième pilier.",
+      "points": "Personnage récurrent → rendez-vous de fiction\nHumour intergénérationnel → proximité\nUne situation par sketch → visionnage autonome\nDéclinaisons verticales → diffusion sur trois réseaux"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "1,03 M",
+        "l": "de vues cumulées sur TikTok, Instagram et YouTube"
+       },
+       {
+        "v": "795’156",
+        "l": "vues TikTok sur les sept épisodes mesurés"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "Le room tour est l’épisode le plus visionné sur TikTok, avec 224’800 vues.",
+      "fond": "clair"
+     }
+    ]
+   ]
+  },
+  {
+   "slug": "mieux-transports",
+   "ordre": 13,
+   "title": "C’est mieux en transports publics",
+   "client": "Transports publics de la région lausannoise (tl)",
+   "categorie": "Institutions",
+   "type": "Campagne sociale et micro-trottoirs",
+   "carte": "assets/projets/tl-micro.webp",
+   "entete": "assets/projets/tl-interview.webp",
+   "cadrage": "50% 45%",
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Yoann Provenzano aborde les passants et transforme leurs habitudes de déplacement en jeux, classements et défis improvisés."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Faire parler des transports publics dans un format que le public regarde et s’envoie spontanément.",
+      "approche": "Nous avons confié à Yoann l’animation de cinq capsules tournées sur le terrain. Un jeu simple lance la conversation, puis les réponses spontanées font le sketch. Le montage conserve les hésitations, les trouvailles et les réactions qui rendent le micro-trottoir vivant.",
+      "objectif": "Créer de la proximité avec les tl et donner une place aux transports publics dans les conversations du quotidien.",
+      "points": "Yoann Provenzano en animation → complicité\nPassants et réactions spontanées → proximité locale\nJeux simples → compréhension immédiate\nMontage vertical → diffusion et partage"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "421’000",
+        "l": "vues cumulées sur cinq capsules"
+       },
+       {
+        "v": "14’754",
+        "l": "interactions sur la campagne"
+       },
+       {
+        "v": "2’663",
+        "l": "envois comptabilisés dans ces interactions"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "Deux capsules ont atteint environ 120’000 vues chacune. Les envois représentent près d’une interaction sur cinq dans le bilan.",
+      "fond": "clair"
+     }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "assets/projets/tl-reel.mp4",
+        "short": "",
+        "apercu": ""
+       },
+       {
+        "fichier": "assets/projets/tl-reel-2.mp4",
+        "short": "",
+        "apercu": ""
+       },
+       {
+        "fichier": "assets/projets/tl-reel-3.mp4",
+        "short": "",
+        "apercu": ""
+       }
+      ],
+      "lien": ""
+     }
+    ],
+    [
+     "galerie",
+     {
+      "images": [
+       "assets/projets/tl-micro.webp",
+       "assets/projets/tl-buzzer.webp",
+       "assets/projets/tl-rire.webp",
+       "assets/projets/tl-groupe.webp",
+       "assets/projets/tl-chien.webp"
+      ],
+      "format": "portrait"
+     }
+    ]
+   ]
+  },
+  {
+   "slug": "masc-off",
+   "ordre": 14,
+   "title": "MASC’OFF",
+   "client": "MASC’OFF, avec le soutien de la Ville de Genève",
+   "categorie": "Institutions",
+   "type": "Podcast filmé et extraits sociaux",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Wetu Badibanga, Kay Rubenz et José « Geos » Tippenhauer interrogent les masculinités à travers le rap, de la paternité aux violences sexistes."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Ouvrir des discussions exigeantes sur des sujets sensibles dans les espaces où se retrouvent les publics du rap.",
+      "approche": "Nous avons accompagné la production d’une saison de conversations filmées. En studio, les invité·es disposent du temps nécessaire pour développer leur propos. Sur les réseaux, les extraits s’organisent autour d’un échange ou d’une idée qui se comprend en quelques minutes.",
+      "objectif": "Faire du rap un point de départ pour parler des normes de genre entre générations et faire circuler ces discussions au-delà des épisodes.",
+      "points": "Conversation filmée → temps pour la nuance\nInvité·es de la culture rap et club → ancrage\nExtraits verticaux → portes d’entrée dans le podcast\nRelais éditoriaux → circulation francophone"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "176’984",
+        "l": "vues cumulées sur 25 Reels Instagram"
+       },
+       {
+        "v": "5",
+        "l": "épisodes produits pour la nouvelle saison"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "Le podcast a fait l’objet d’un article dans 20 minutes et d’un passage dans Question Genre sur la RTS. Des extraits ont aussi été repris dans des contextes éducatifs et associatifs, selon le rapport d’activité.",
+      "fond": "clair"
+     }
+    ]
    ]
   },
   {
    "slug": "dorian-parkour",
-   "ordre": 13,
-   "title": "Collaboration avec Dorian Parkour",
-   "client": "Fondation CUB",
+   "ordre": 15,
+   "title": "Fondation CUB × Dorian Parkour",
+   "client": "Fondation Culture du Bâti (CUB)",
    "categorie": "Institutions",
-   "type": "Série de vulgarisation",
-   "defi": "Rendre un sujet technique accessible et captivant pour le grand public.",
-   "objectif": "Une série qui vulgarise la culture du bâti en s'appuyant sur un créateur à forte capacité d'attention.",
-   "approche": "Nous avons créé le bon match entre un sujet complexe et un créateur au fort pouvoir de captation.",
-   "points": "Dorian Parkour comme vecteur narratif et point d'entrée grand public\nHybridation entre performance visuelle et pédagogie\nIntégration naturelle du message\nNarration dynamique et incarnée",
-   "resultats": "Plus de 500K vues organiques\nForte adhésion au contenu\nSujet complexe rendu accessible sans appauvrir le fond",
+   "type": "Série verticale et collaboration créateur",
    "carte": "",
    "entete": "",
    "cadrage": "50% 50%",
-   "pleine": "",
-   "format": "paysage",
-   "video": "",
-   "lien": "",
-   "verticales": [],
-   "galerie": [],
-   "chiffres": [
-    {
-     "v": "+500K",
-     "l": "vues organiques"
-    },
-    {
-     "v": "Forte adhésion",
-     "l": "au contenu"
-    },
-    {
-     "v": "Sujet complexe",
-     "l": "rendu accessible sans appauvrir le fond"
-    }
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Dorian Parkour traverse Lausanne avec son regard de traceur. Une façade, un toit ou un muret deviennent des points de départ pour parler d’architecture et de la façon dont on habite la ville."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Donner envie à un public jeune de s’intéresser à des choix d’architecture qu’il croise tous les jours.",
+      "approche": "Nous avons construit six capsules autour du mouvement de Dorian. Il aborde les lieux par ce qu’ils permettent de faire et commente les détails qui attirent son regard. Le déplacement et le cadrage rendent visibles les usages dont parle la Fondation.",
+      "objectif": "Rendre la culture du bâti accessible et inviter les publics à porter un autre regard sur Lausanne.",
+      "points": "Regard d’un traceur → lecture concrète de l’espace\nLausanne comme terrain de jeu → ancrage local\nDémonstration en mouvement → architecture vécue\nSérie de Reels → découverte par épisodes"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "463’000+",
+        "l": "vues sur les six vidéos Instagram"
+       },
+       {
+        "v": "11’000+",
+        "l": "mentions J’aime"
+       },
+       {
+        "v": "160+",
+        "l": "commentaires"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "Les six Reels ont enregistré entre 49’000 et 103’000 vues chacun.",
+      "fond": "clair"
+     }
+    ]
    ]
   },
   {
    "slug": "explore-demain",
-   "ordre": 14,
-   "title": "Festival Explore Demain",
-   "client": "Festival Explore",
+   "ordre": 16,
+   "title": "Explore Demain – 2025 et 2026",
+   "client": "État de Genève, Département du territoire",
    "categorie": "Institutions",
-   "type": "Marque média",
-   "defi": "Transformer un festival institutionnel en véritable média digital capable de générer désir, compréhension et participation autour d'enjeux citoyens complexes.",
-   "objectif": "Une stratégie éditoriale complète et une production de contenu continue pour positionner le Festival Explore comme un acteur incontournable du débat public et maximiser la fréquentation de ses événements.",
-   "approche": "Nous avons construit une marque média à part entière, pensée pour exister toute l'année.",
-   "points": "Ligne éditoriale forte autour des enjeux de société\nCréation de formats natifs variés : interviews, immersions, contenus incarnés\nCollaboration avec intervenant·es et créateur·trices pour élargir l'audience\nProduction à grande échelle avec cohérence éditoriale\nDistribution multi-plateformes pour toucher des audiences complémentaires",
-   "resultats": "Présence digitale continue et structurée\nValorisation forte de la programmation et des intervenant·es\nRenforcement de la notoriété du festival\nContribution concrète à l'attractivité et à la fréquentation des événements",
+   "type": "Marque média et campagnes de festival",
    "carte": "",
    "entete": "",
    "cadrage": "50% 50%",
-   "pleine": "",
-   "format": "paysage",
-   "video": "",
-   "lien": "",
-   "verticales": [],
-   "galerie": [],
-   "chiffres": [
-    {
-     "v": "Présence digitale",
-     "l": "continue et structurée"
-    },
-    {
-     "v": "Valorisation forte",
-     "l": "de la programmation et des intervenant·es"
-    },
-    {
-     "v": "Notoriété",
-     "l": "du festival renforcée"
-    },
-    {
-     "v": "Attractivité",
-     "l": "et fréquentation des événements"
-    }
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Explore Demain prolonge ses débats sur la ville et la transition écologique dans une programmation sociale qui accompagne le festival sur deux éditions."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Rendre les thèmes du festival concrets et tenir le lien avec le public entre deux éditions.",
+      "approche": "Nous avons déployé un calendrier associant vidéos de terrain, collaborations avec des créateur·ices, extraits d’interventions et contenus liés à la programmation. Les publications autour du festival prolongent les échanges et donnent aux rendez-vous une vie sur Instagram, Facebook et LinkedIn.",
+      "objectif": "Élargir les publics du festival et développer une communauté qui suit les enjeux de la transition au-delà de l’événement.",
+      "points": "Vidéos de terrain → sujets incarnés\nCollaborations éditoriales → nouveaux publics\nCalendrier avant et après le festival → continuité\nOrganique et achat média → diffusion complémentaire"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "124’000+",
+        "l": "comptes touchés sur Instagram en 2025, organique et sponsorisé"
+       },
+       {
+        "v": "2,66 M",
+        "l": "vues Meta et impressions LinkedIn cumulées en 2026"
+       },
+       {
+        "v": "+2’093",
+        "l": "abonnements nets sur les comptes suivis en 2026"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "En 2025, le Reel avec Dorian Parkour a atteint 127’300 vues, et celui avec Salomé Saqué 90’100. En 2026, la croissance nette de la communauté a atteint 17 %, au-dessus de l’objectif de 12 %.",
+      "fond": "clair"
+     }
+    ]
+   ]
+  },
+  {
+   "slug": "room-41",
+   "ordre": 17,
+   "title": "Room 41 × RTS Culture",
+   "client": "RTS Culture, avec Room 41",
+   "categorie": "Médias",
+   "type": "Collection de sessions musicales filmées",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Une collection de performances live avec des artistes de la scène suisse, pensée pour Play RTS et prolongée par des extraits et des entretiens courts."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Restituer l’intimité d’une performance live à l’écran et donner assez de contexte pour donner envie de découvrir l’artiste.",
+      "approche": "Nous avons associé le morceau interprété en session à des prises de parole plus courtes. Les formats pour les réseaux offrent un premier contact avec les artistes. Les sessions permettent d’écouter leur musique dans la durée.",
+      "objectif": "Faire découvrir la scène musicale suisse aux publics de RTS Culture et donner aux artistes un espace pour montrer leur travail en live.",
+      "points": "Performance en studio → écoute du live\nParole d’artiste → contexte et proximité\nExtraits courts → découverte sur les réseaux\nSession complète → rendez-vous sur Play RTS"
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "texte": "RTS Culture a ouvert la collection sur Play RTS avec la session de Marie Jay. La mise en ligne a été relayée en story, et un extrait court a été préparé pour orienter vers le concert complet. Quatre autres sessions ont été livrées, avec A6el, Al Walid, Lou Kaena et Sahel. Le relais court s’adapte à chaque artiste. A6el a notamment choisi de mettre en avant sa performance live.",
+      "fond": "clair"
+     }
+    ]
+   ]
+  },
+  {
+   "slug": "automnales",
+   "ordre": 18,
+   "title": "Les Automnales",
+   "client": "Palexpo",
+   "categorie": "Marques",
+   "type": "Campagne de festival et activation créateur·ices",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Aux Automnales 2026, Thibaut Agoston part à la chasse aux records. En parallèle, trois créateur·ices partagent leur façon de parcourir le salon."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Donner des raisons précises de découvrir un événement dont la programmation couvre des univers très différents.",
+      "approche": "Nous avons créé quatre capsules de défi avec Thibaut, autour de mesures comme le poids, le bruit ou la lumière. Les vidéos de SofiaDiscoveries, Ça joue ou bien et J’aime pas les dimanches montrent d’autres manières de vivre les Automnales, des dégustations aux découvertes locales et à la décoration.",
+      "objectif": "Rendre le programme du salon concret et donner au public des idées de visite à partager.",
+      "points": "Chasse aux records → fil rouge de campagne\nCréateur·ices aux univers différents → plusieurs portes d’entrée\nTournage sur le salon → immersion\nReels et publications en collaboration → circulation sur Instagram"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "510’575",
+        "l": "vues cumulées sur les dix publications Instagram du bilan"
+       },
+       {
+        "v": "10’801",
+        "l": "envois sur ce même ensemble de publications"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "Les dégustations ont fourni les contenus les plus regardés. Les quatre capsules avec Thibaut ont cumulé 119’400 vues à elles seules.",
+      "fond": "clair"
+     }
+    ]
+   ]
+  },
+  {
+   "slug": "mcdonalds-infiltres",
+   "ordre": 19,
+   "title": "McDonald’s × Les Infiltrés",
+   "client": "McDonald’s Suisse",
+   "categorie": "Marques",
+   "type": "Sketchs de marque et amplification sociale",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "René Caliente s’improvise expert du piquant. À la tête d’une agence de contrôle fictive, il teste les sauces McDonald’s à la manière des Infiltrés."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Faire des sauces estivales le ressort d’une comédie et concentrer la campagne sur le public suisse.",
+      "approche": "Nous avons écrit deux sketchs et des Stories autour d’une fausse inspection. La campagne combine un Reel organique porté par le duo et un Reel amplifié pour travailler la diffusion en Suisse.",
+      "objectif": "Faire connaître l’offre de sauces en Suisse avec un personnage et un dispositif de diffusion adaptés à la campagne estivale.",
+      "points": "Fausse agence de contrôle → univers de comédie\nSauces dans le ressort du sketch → produit intégré au récit\nReel organique → diffusion auprès du public du duo\nAmplification ciblée → priorité au public suisse"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "22’321",
+        "l": "vues du Reel organique sur Instagram et Facebook"
+       },
+       {
+        "v": "174’209",
+        "l": "vues du Reel amplifié sur Instagram"
+       },
+       {
+        "v": "96,1 %",
+        "l": "de public suisse pour le Reel amplifié"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "Le Reel organique a circulé auprès du public international du duo, avec 27,1 % de public suisse. L’amplification a concentré la diffusion de l’autre Reel sur le marché suisse.",
+      "fond": "clair"
+     }
+    ]
+   ]
+  },
+  {
+   "slug": "secours-populaire",
+   "ordre": 20,
+   "title": "Secours populaire × Louis Mana",
+   "client": "Secours populaire français",
+   "categorie": "Institutions",
+   "type": "Campagne de sensibilisation et collaboration créateur",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Dans « Ces potes qui râlent en vacances », Louis Mana joue les petits agacements d’un départ entre amis. Le sketch ouvre sur une réalité différente, celle des personnes qui ne peuvent pas partir."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Parler des inégalités d’accès aux vacances avec le ton de Louis et faire comprendre le rôle de l’association.",
+      "approche": "Nous avons travaillé à partir du format POV de Louis. Le sketch laisse le public reconnaître des situations banales de vacances, puis la conclusion et la légende dirigent l’attention vers les actions du Secours populaire et l’appel au don.",
+      "objectif": "Sensibiliser le public aux inégalités de départ en vacances et lui donner un moyen de soutenir l’action du Secours populaire.",
+      "points": "POV de Louis Mana → format familier\nHumour du quotidien → identification\nBascule en fin de sketch → enjeu rendu concret\nAppel au don dans la légende → relais vers l’association"
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "texte": "Après un premier sketch sur le bénévolat, le Secours populaire a renouvelé sa collaboration avec Louis Mana pour sa campagne Vacances. Le nouveau sketch reprend son format POV et relie une scène de vacances familière à un appel au don dans la légende. La collaboration s’est prolongée avec la préparation d’un tournage de terrain pour la Journée des oubliés des vacances à Deauville.",
+      "fond": "clair"
+     }
+    ]
+   ]
+  },
+  {
+   "slug": "mines-de-sel-bex",
+   "ordre": 21,
+   "title": "Mines de Sel de Bex × Dorian Parkour",
+   "client": "Mines de Sel de Bex / Salines Suisses",
+   "categorie": "Marques",
+   "type": "Série d’influence et découverte patrimoniale",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Dorian Parkour explore les Mines de Sel de Bex en cinq vidéos, de l’extérieur du site aux galeries à la lanterne."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Donner envie de découvrir le site minier à une communauté venue d’abord pour le parkour.",
+      "approche": "Nous avons mêlé les déplacements de Dorian à des situations qui montrent ce qu’on peut découvrir sur place. Devant les mines, la vidéo part d’une performance de parkour. Dans les galeries, l’exploration et la visite prennent le relais.",
+      "objectif": "Faire connaître les Mines de Sel de Bex auprès de nouveaux publics et donner un aperçu de l’expérience de visite.",
+      "points": "Parkour à l’entrée du site → accroche dans l’univers de Dorian\nExploration des galeries → immersion\nPatrimoine raconté par l’expérience → découverte\nDiffusion organique → continuité avec le compte du créateur"
+     }
+    ],
+    [
+     "chiffres",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "items": [
+       {
+        "v": "232’000+",
+        "l": "vues organiques cumulées sur cinq vidéos"
+       },
+       {
+        "v": "≈ 7’500",
+        "l": "mentions J’aime"
+       },
+       {
+        "v": "78’000",
+        "l": "vues pour l’épisode tourné devant les mines"
+       }
+      ]
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "",
+      "titre": "",
+      "texte": "L’épisode tourné devant les mines a réalisé le meilleur score de la série. Le bilan relève un engagement stable au fil des cinq publications.",
+      "fond": "clair"
+     }
+    ]
+   ]
+  },
+  {
+   "slug": "mbf-calabrese",
+   "ordre": 22,
+   "title": "MB&F – Vincent Calabrese",
+   "client": "MB&F / M.A.D.Gallery, avec l’agence Memento",
+   "categorie": "Marques",
+   "type": "Vidéo d’exposition et déclinaisons",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Une vidéo accompagne la mise à l’honneur de Vincent Calabrese, horloger indépendant, à la M.A.D.Gallery à Genève."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Présenter au public la démarche d’un horloger dont le travail repose sur des détails difficiles à saisir d’un coup d’œil.",
+      "approche": "Nous avons travaillé avec l’agence Memento à un montage court autour de l’exposition et de la figure de Vincent Calabrese. L’adaptation en vertical et en horizontal donne au film des usages sur des supports différents.",
+      "objectif": "Prolonger la découverte de l’exposition hors de la galerie et donner au public un point d’entrée dans l’univers de Vincent Calabrese.",
+      "points": "Démarche d’un horloger → récit incarné\nFormat court → première découverte\nTravail avec Memento → lien avec l’exposition\nMontages vertical et horizontal → plusieurs supports"
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "texte": "L’exposition consacrée à Vincent Calabrese a figuré au programme des Geneva Watch Days 2026. Pour accompagner ce rendez-vous, la M.A.D.Gallery disposait d’un film qui présente le parcours de l’horloger, livré en deux versions. Le format horizontal permet de le présenter sur les écrans de l’exposition, et le montage vertical le rend utilisable sur les réseaux sociaux.",
+      "fond": "clair"
+     }
+    ]
+   ]
+  },
+  {
+   "slug": "innovations-suisses",
+   "ordre": 23,
+   "title": "Innovations suisses – SwissTech",
+   "client": "Présence Suisse, Département fédéral des affaires étrangères (DFAE)",
+   "categorie": "Institutions",
+   "type": "Série de vulgarisation sur l’innovation",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "blocks": [
+    [
+     "intro",
+     {
+      "texte": "Des capsules courtes présentent des innovations développées en Suisse, du drone Firedrone au fauteuil roulant Scewo. Chaque vidéo explique le problème concret auquel répond l’invention."
+     }
+    ],
+    [
+     "defi",
+     {
+      "titre": "Faire comprendre en peu de temps des technologies très différentes à un public international.",
+      "approche": "Nous avons construit les récits autour de ce que chaque invention permet de faire. Les vidéos présentent l’usage avant d’entrer dans les détails techniques. Un test A/B sur Instagram a comparé deux versions de la capsule Lighthouse.",
+      "objectif": "Faire connaître le travail d’équipes qui innovent en Suisse et donner au public une raison de s’intéresser à leurs solutions.",
+      "points": "Un problème d’usage par vidéo → compréhension immédiate\nApplications concrètes → démonstration\nÉpisodes courts → diffusion sur les réseaux\nTest A/B → observation de la réception"
+     }
+    ],
+    [
+     "texte",
+     {
+      "label": "Résultats",
+      "titre": "",
+      "texte": "Présence Suisse a décliné la collection sur des innovations très différentes, de la robotique de secours à la mobilité. Le DFAE s’est aussi appuyé sur Lighthouse pour tester deux montages sur Instagram et comparer leurs accroches. Ovomind, DePoly et Bearmind prolongent la série avec des publications programmées entre décembre 2026 et janvier 2027.",
+      "fond": "clair"
+     }
+    ]
    ]
   }
  ],
@@ -674,43 +1418,43 @@
    "title": "Laurent Dikondo",
    "ordre": 0,
    "role": "Founder et Producteur",
-   "photo": "assets/laurent.webp",
-   "survol": "assets/laurent-knight.webp"
+   "photo": "assets/equipe/laurent.png",
+   "survol": "assets/equipe/laurent-alt.png"
   },
   {
    "title": "Romain Rousseau",
    "ordre": 1,
    "role": "Founder, CEO et expert digital",
-   "photo": "assets/romain.webp",
-   "survol": "assets/romain-alt.webp"
+   "photo": "assets/equipe/romain.png",
+   "survol": "assets/equipe/romain-alt.png"
   },
   {
    "title": "Julien Girardin",
    "ordre": 2,
    "role": "Founder et Réalisateur",
-   "photo": "",
-   "survol": ""
+   "photo": "assets/julien.png",
+   "survol": "assets/julien-alt.png"
   },
   {
    "title": "Benoît Koller",
    "ordre": 3,
    "role": "Founder, Producteur et Réalisateur",
-   "photo": "assets/michel.webp",
-   "survol": "assets/michel-alt.webp"
+   "photo": "assets/equipe/benoit.png",
+   "survol": "assets/equipe/benoit-alt.png"
   },
   {
    "title": "Charlotte Willems",
    "ordre": 4,
    "role": "Project Manager",
-   "photo": "",
-   "survol": ""
+   "photo": "assets/equipe/charlotte.png",
+   "survol": "assets/equipe/charlotte-alt.png"
   },
   {
    "title": "Robin Spycher",
    "ordre": 5,
    "role": "Réalisateur",
-   "photo": "",
-   "survol": ""
+   "photo": "assets/equipe/robin.png",
+   "survol": "assets/equipe/robin-alt.png"
   },
   {
    "title": "Axel Bernard",
@@ -768,5 +1512,6 @@
    "profil": "Formation en cours ou récente (médias, communication, audiovisuel)\nCuriosité, débrouillardise et goût pour l’écriture\nUne première pratique de la vidéo est un plus",
    "offre": "Stage de 6 mois rémunéré, basé à Lausanne\nUn vrai rôle dans les projets, pas un stage de photocopies"
   }
- ]
+ ],
+ "version": 2
 }

@@ -19,7 +19,7 @@ function nuee_shell_home() {
     <span>Petits écrans</span><span style="flex:1;height:1px;background:rgba(52,58,71,0.26);"></span><span>Grandes idées</span>
   </div>
   <div style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(18px, 3vh, 26px);padding:clamp(18px, 5vh, 70px) 20px 0;">
-    <h1 style="margin:0;max-width:min(92vw, 21ch);font-size:var(--fs-h1);font-weight:500;line-height:1.06;letter-spacing:-0.04em;color:#ffffff;text-wrap:balance;">Les audiences digitales sont exigeantes. Elles méritent du contenu à la hauteur.</h1>
+    <h1 style="margin:0;max-width:min(92vw, 21ch);font-size:var(--fs-h1);font-weight:500;line-height:1.06;letter-spacing:-0.04em;color:var(--nuee-ink);text-wrap:balance;">Les audiences digitales sont exigeantes. Elles méritent du contenu à la hauteur.</h1>
     <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
       <span style="padding:12px clamp(18px, 2vw, 26px);border-radius:999px;background:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.85);font-size:var(--fs-body);color:var(--nuee-ink-2);">Nos services</span>
       <span style="padding:12px clamp(18px, 2vw, 26px);border-radius:999px;border:1px solid rgba(52,58,71,0.22);font-size:var(--fs-body);color:var(--nuee-ink-2);">Parler à un expert</span>

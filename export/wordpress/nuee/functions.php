@@ -24,7 +24,7 @@ add_action('init', function () {
 		'menu_icon' => 'dashicons-format-video', 'menu_position' => 5,
 		'supports' => ['title', 'editor', 'page-attributes'],
 		'rewrite' => ['slug' => 'realisations', 'with_front' => false],
-		'template' => [['nuee/intro'], ['nuee/defi'], ['nuee/image'], ['nuee/resultats'], ['nuee/galerie']],
+		'template' => [['nuee/intro'], ['nuee/defi'], ['nuee/image'], ['nuee/chiffres', ['label' => 'Résultats']], ['nuee/texte', ['label' => 'Résultats']], ['nuee/galerie']],
 	]);
 	register_post_type('logo', ['public' => false, 'show_ui' => true, 'show_in_rest' => true,
 		'labels' => nuee_labels('Logo client', 'Logos clients', 'un logo'),
@@ -219,21 +219,6 @@ add_action('admin_init', function () {
 	}
 	update_option('nuee_fix_newlines_v1', 1);
 });
-// Projets déjà importés : les « Résultats » deviennent des « Chiffres clés » (grand texte + légende), comme sur la maquette
-add_action('admin_init', function () {
-	if (get_option('nuee_fix_kpis_v2')) return;
-	$d = json_decode((string) @file_get_contents(get_template_directory() . '/seed/seed.json'), true);
-	$bySlug = []; foreach (($d['projects'] ?? []) as $x) $bySlug[$x['slug']] = $x;
-	foreach (get_posts(['post_type' => 'projet', 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true]) as $p) {
-		$f = $bySlug[$p->post_name] ?? null;
-		if (!$f || empty($f['chiffres']) || strpos($p->post_content, 'wp:nuee/chiffres') !== false) continue;
-		$blocks = parse_blocks($p->post_content); $changed = false;
-		foreach ($blocks as &$b) if ($b['blockName'] === 'nuee/resultats') { $b = ['blockName' => 'nuee/chiffres', 'attrs' => ['label' => 'Résultats', 'titre' => $f['chiffres_titre'] ?? '', 'items' => $f['chiffres']], 'innerBlocks' => [], 'innerHTML' => '', 'innerContent' => []]; $changed = true; }
-		unset($b);
-		if ($changed) wp_update_post(wp_slash(['ID' => $p->ID, 'post_content' => serialize_blocks($blocks)]));
-	}
-	update_option('nuee_fix_kpis_v2', 1);
-});
 function nuee_meta($id, $k) { return get_post_meta($id, $k, true); }
 function nuee_posts($type) {
 	return get_posts(['post_type' => $type, 'numberposts' => -1, 'post_status' => 'publish', 'orderby' => ['menu_order' => 'ASC', 'date' => 'DESC'], 'suppress_filters' => false]);
@@ -329,7 +314,21 @@ add_action('template_redirect', function () {
 
 /* ---------------------------------------------------------------- Contenu initial (à l'activation) */
 
-add_action('after_switch_theme', function () { nuee_seed(10); flush_rewrite_rules(); });
+add_action('after_switch_theme', function () { if (!get_option('nuee_seed_done')) update_option('nuee_content_v2', 1); nuee_seed(10); flush_rewrite_rules(); });
+
+// Mise à jour du thème (contenu v2, décembre 2026) : les anciens projets et membres passent à la corbeille,
+// puis l'import recrée les 24 projets et l'équipe actuelle. Rien n'est supprimé définitivement.
+add_action('admin_init', function () {
+	if (get_option('nuee_content_v2') || !current_user_can('manage_options')) return;
+	foreach (['projet', 'membre'] as $type) {
+		foreach (get_posts(['post_type' => $type, 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true, 'lang' => '']) as $p) wp_trash_post($p->ID);
+	}
+	$done = get_option('nuee_seed_done', []);
+	foreach (array_keys($done) as $k) if (strpos($k, 'projet:') === 0 || strpos($k, 'membre:') === 0) unset($done[$k]);
+	update_option('nuee_seed_done', $done, false);
+	update_option('nuee_seeded', 0);
+	update_option('nuee_content_v2', 1);
+});
 
 function nuee_seed_media($rel) {
 	if (!$rel) return 0;
@@ -377,6 +376,19 @@ function nuee_seed_post($type, $item, $content = '') {
 
 function nuee_seed_blocks($p) {
 	$blk = function ($name, $attrs) { return '<!-- wp:nuee/' . $name . ' ' . wp_json_encode($attrs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ' /-->' . "\n"; };
+	// contenu v2 : la liste des sections est donnée telle quelle, les chemins d'images deviennent des fichiers de la Médiathèque
+	if (!empty($p['blocks'])) {
+		$content = '';
+		foreach ($p['blocks'] as $b) {
+			list($name, $a) = $b;
+			if (isset($a['image'])) { $a['image'] = nuee_seed_media($a['image']); if (!$a['image']) continue; }
+			if (isset($a['images'])) { $a['images'] = array_values(array_filter(array_map('nuee_seed_media', $a['images']))); if (!$a['images']) continue; }
+			if (isset($a['videos'])) $a['videos'] = array_map(function ($v) { return ['fichier' => nuee_seed_media($v['fichier'] ?? ''), 'short' => $v['short'] ?? '', 'apercu' => nuee_seed_media($v['apercu'] ?? '')]; }, $a['videos']);
+			// serialize_block_attributes échappe --, <, > et & : un texte ne peut pas casser le commentaire du bloc
+			$content .= '<!-- wp:nuee/' . $name . ' ' . serialize_block_attributes($a) . ' /-->' . "\n";
+		}
+		return $content;
+	}
 	$content = $blk('intro', ['texte' => $p['objectif']]);
 	$content .= $blk('defi', ['titre' => $p['defi'], 'approche' => $p['approche'], 'objectif' => $p['objectif'], 'points' => $p['points']]);
 	if ($p['pleine']) $content .= $blk('image', ['image' => nuee_seed_media($p['pleine'])]);
@@ -570,16 +582,3 @@ add_action('admin_init', function () {
 	update_option('nuee_jobs_details_v1', 1);
 });
 
-// Chaque projet reçoit une section « Chiffres clés » à 3 cartes (vides = non affichées), à remplir par Nuée
-add_action('admin_init', function () {
-	if (get_option('nuee_chiffres_v3')) return;
-	$empty = ['blockName' => 'nuee/chiffres', 'attrs' => ['label' => 'Résultats', 'items' => [['v' => '', 'l' => ''], ['v' => '', 'l' => ''], ['v' => '', 'l' => '']]], 'innerBlocks' => [], 'innerHTML' => '', 'innerContent' => []];
-	foreach (get_posts(['post_type' => 'projet', 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true]) as $p) {
-		if (strpos($p->post_content, 'wp:nuee/chiffres') !== false) continue;
-		$blocks = parse_blocks($p->post_content); $at = count($blocks);
-		foreach ($blocks as $k => $b) if (in_array($b['blockName'], ['nuee/defi', 'nuee/image'], true)) $at = $k + 1;
-		array_splice($blocks, $at, 0, [$empty]);
-		wp_update_post(wp_slash(['ID' => $p->ID, 'post_content' => serialize_blocks($blocks)]));
-	}
-	update_option('nuee_chiffres_v3', 1);
-});

@@ -4,7 +4,7 @@
 1. **Extensions → Ajouter** : installer et activer **Advanced Custom Fields** (gratuit). Pour le multilingue, installer aussi **Polylang** (gratuit).
 2. **Médias → Ajouter** : téléverser les 4 vidéos du dossier `nuee-videos`, livré à part : `millions-reel.mp4`, `tl-reel.mp4`, `tl-reel-2.mp4`, `tl-reel-3.mp4`. Garder les noms de fichiers.
 3. **Apparence → Thèmes → Ajouter → Téléverser** : `nuee.zip` → Activer.
-   À l'activation, les 15 projets, les logos, l'équipe, les offres et la page « Mentions légales » sont importés avec leurs images. Les vidéos de l'étape 2 sont retrouvées dans la Médiathèque par leur nom.
+   À l'activation, les 24 projets, les logos, l'équipe, les offres et la page « Mentions légales » sont importés avec leurs images. Les vidéos de l'étape 2 sont retrouvées dans la Médiathèque par leur nom.
    - Si l'import a été interrompu : **Apparence → Contenu nuée → Importer**. Rien n'est créé en double.
    - Vidéos oubliées à l'étape 2 : les téléverser dans la Médiathèque, puis les choisir dans le bloc « Vidéos verticales » des projets « Qui veut garder ses millions ? » et « C'est mieux en transports publics ».
 4. **Réglages → Permaliens** : choisir « Titre de la publication », puis Enregistrer. Les adresses deviennent `/realisations/nom-du-projet/`, `/approche/`, `/equipe/`, `/jobs/`, `/contact/`.
