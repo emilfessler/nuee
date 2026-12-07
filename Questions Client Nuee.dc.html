@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
+<style>
+doc-page:not(:defined){visibility:hidden}
+body{margin:0;font-family:'Bricolage Grotesque',sans-serif;color:#2c313d}
+a{color:#2c313d;text-decoration:underline}
+a:hover{color:#5b6272}
+</style>
+<script src="./doc-page.js"></script>
+</helmet>
+<doc-page margin="0.75in" size="a4"><div style="font-family:'Bricolage Grotesque',sans-serif;color:#2c313d;">
+<div style="display:flex;flex-direction:column;gap:6px;padding-bottom:22px;border-bottom:1px solid rgba(44,49,61,0.18);margin-bottom:26px;">
+<div style="font-size:9pt;letter-spacing:0.1em;text-transform:uppercase;color:#5b6272;">Nuée — site web</div>
+<h1 style="margin:0;font-size:28pt;font-weight:500;letter-spacing:-0.035em;line-height:1.05;">Questions à valider avec le client</h1>
+<p style="margin:6px 0 0;font-size:11pt;line-height:1.5;color:#4c525f;">Points à trancher avant la mise en ligne. Cochez au fur et à mesure et notez les réponses directement.</p>
+</div>
+
+<h2 style="margin:0 0 10px;font-size:15pt;font-weight:500;letter-spacing:-0.02em;">1. Prise de rendez-vous</h2>
+<ul style="margin:0 0 22px;padding-left:20px;font-size:11pt;line-height:1.6;display:flex;flex-direction:column;gap:6px;">
+<li>Utilisez-vous déjà Calendly, Cal.com ou un autre outil ? Quel abonnement ?</li>
+<li>Préférez-vous garder le calendrier au design Nuée (nécessite un abonnement Calendly Standard ou Cal.com) ou ouvrir directement la page Calendly ?</li>
+<li>Quel type de rendez-vous proposer : durée (15, 30, 45 min), visio ou présentiel ?</li>
+<li>Qui reçoit les rendez-vous : une personne ou plusieurs responsables en rotation ?</li>
+<li>Jours et horaires disponibles, délai minimum avant un rendez-vous, nombre maximum par jour ?</li>
+<li>Questions à poser au visiteur lors de la réservation (entreprise, budget, type de projet…) ?</li>
+<li>Agenda à synchroniser : Google, Outlook, iCloud ?</li>
+</ul>
+
+<h2 style="margin:0 0 10px;font-size:15pt;font-weight:500;letter-spacing:-0.02em;">2. Formulaires</h2>
+<ul style="margin:0 0 22px;padding-left:20px;font-size:11pt;line-height:1.6;display:flex;flex-direction:column;gap:6px;">
+<li>Quelle adresse e-mail reçoit le formulaire de contact ? Et celui des candidatures ?</li>
+<li>Faut-il un e-mail de confirmation automatique au visiteur ? Avec quel texte ?</li>
+<li>Les candidatures doivent-elles accepter des fichiers (CV, portfolio) ? Taille maximale ?</li>
+<li>Les demandes doivent-elles arriver dans un CRM ou un outil (HubSpot, Notion, Slack…) ?</li>
+</ul>
+
+<h2 style="margin:0 0 10px;font-size:15pt;font-weight:500;letter-spacing:-0.02em;">3. Contenus</h2>
+<ul style="margin:0 0 22px;padding-left:20px;font-size:11pt;line-height:1.6;display:flex;flex-direction:column;gap:6px;">
+<li>Validez-vous les textes raccourcis des trois cartes Services ?</li>
+<li>Les icônes en verre (clap, caméra, micro / réseaux sociaux / bulles de discussion) vous conviennent-elles ?</li>
+<li>Équipe : liste complète, noms, rôles, photo portrait + version artistique pour chacun ?</li>
+<li>Projets : lesquels mettre en avant ? Pour chacun : visuels, vidéo, client, année, description, résultats chiffrés ?</li>
+<li>Avez-vous l'autorisation d'afficher les logos clients et les témoignages ?</li>
+<li>Offres d'emploi actuellement ouvertes : intitulé, descriptif, type de contrat ?</li>
+<li>Coordonnées à afficher : adresse, téléphone, réseaux sociaux ?</li>
+</ul>
+
+<h2 style="margin:0 0 10px;font-size:15pt;font-weight:500;letter-spacing:-0.02em;">4. Gestion du site</h2>
+<ul style="margin:0 0 22px;padding-left:20px;font-size:11pt;line-height:1.6;display:flex;flex-direction:column;gap:6px;">
+<li>Voulez-vous modifier vous-même les textes, projets et offres d'emploi ? À quelle fréquence ?</li>
+<li>WordPress est-il une exigence, ou un outil d'édition plus léger convient-il ?</li>
+<li>Qui s'occupe de la maintenance et des mises à jour après la livraison ?</li>
+<li>Le site doit-il être traduit (allemand, anglais) ?</li>
+</ul>
+
+<h2 style="margin:0 0 10px;font-size:15pt;font-weight:500;letter-spacing:-0.02em;">5. Hébergement et domaine</h2>
+<ul style="margin:0 0 22px;padding-left:20px;font-size:11pt;line-height:1.6;display:flex;flex-direction:column;gap:6px;">
+<li>Où le site doit-il être hébergé : Infomaniak, Netlify, autre ?</li>
+<li>Le nom de domaine est-il déjà acheté ? Qui y a accès ?</li>
+<li>Les adresses e-mail sont-elles liées au même hébergeur ?</li>
+<li>Date de mise en ligne souhaitée ?</li>
+</ul>
+
+<h2 style="margin:0 0 10px;font-size:15pt;font-weight:500;letter-spacing:-0.02em;">6. Performance et 3D</h2>
+<ul style="margin:0 0 22px;padding-left:20px;font-size:11pt;line-height:1.6;display:flex;flex-direction:column;gap:6px;">
+<li>Sur mobile, acceptez-vous une version vidéo ou image des objets 3D, plus rapide ?</li>
+<li>Quels éléments doivent rester interactifs à la souris ?</li>
+</ul>
+
+<h2 style="margin:0 0 10px;font-size:15pt;font-weight:500;letter-spacing:-0.02em;">7. Juridique et suivi</h2>
+<ul style="margin:0 0 22px;padding-left:20px;font-size:11pt;line-height:1.6;display:flex;flex-direction:column;gap:6px;">
+<li>Disposez-vous de mentions légales et d'une politique de confidentialité (nLPD / RGPD) ?</li>
+<li>Faut-il des statistiques de visite ? Avec quel outil (Google Analytics, Matomo, Plausible) ?</li>
+<li>Une bannière cookies est-elle nécessaire selon l'outil choisi ?</li>
+</ul>
+
+<div style="margin-top:8px;padding-top:16px;border-top:1px solid rgba(44,49,61,0.18);font-size:11pt;line-height:1.6;color:#4c525f;">
+<div style="font-weight:500;color:#2c313d;margin-bottom:6px;">Notes</div>
+<div style="min-height:140px;"></div>
+</div>
+</div></doc-page>
+</x-dc>
+</body>
+</html>

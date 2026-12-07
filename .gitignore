@@ -1,0 +1,6 @@
+# Matériel brut client (non utilisé par les pages, 200 Mo)
+uploads/
+# Fichiers système / outils
+.DS_Store
+._*
+.claude/settings.local.json

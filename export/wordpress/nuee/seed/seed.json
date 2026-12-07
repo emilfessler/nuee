@@ -1,0 +1,772 @@
+{
+ "projects": [
+  {
+   "slug": "fedpol",
+   "ordre": 0,
+   "title": "Dans la tête des complotistes",
+   "client": "Fedpol",
+   "categorie": "Institutions",
+   "type": "Campagne d'impact",
+   "defi": "Traiter un sujet sensible avec impact sans perdre l’attention d’une audience jeune.",
+   "objectif": "Une campagne digitale mêlant divertissement et pédagogie pour lutter contre la radicalisation en ligne auprès des jeunes.",
+   "approche": "Un projet hybride entre contenu éditorial et campagne d’impact, mené avec Les Infiltrés.",
+   "points": "Collaboration avec Les Infiltrés\nApport d’expertise académique\nCo-création avec l’audience cible\nNarration immersive et engageante",
+   "resultats": "Plusieurs centaines de milliers de vues\nProjection cinéma sold out\nCouverture médiatique nationale",
+   "carte": "assets/fedpol-duo.webp",
+   "entete": "assets/fedpol-hero.webp",
+   "cadrage": "50% 50%",
+   "pleine": "assets/fedpol-salle.webp",
+   "format": "paysage",
+   "video": "https://www.youtube.com/watch?v=VRdvLChDBxg",
+   "lien": "",
+   "verticales": [],
+   "galerie": [],
+   "chiffres_titre": "Un sujet sensible, regardé par des centaines de milliers de jeunes",
+   "chiffres": [
+    {
+     "v": "Plusieurs centaines de milliers",
+     "l": "de vues"
+    },
+    {
+     "v": "Sold out",
+     "l": "Projection cinéma"
+    },
+    {
+     "v": "Nationale",
+     "l": "Couverture médiatique"
+    }
+   ]
+  },
+  {
+   "slug": "hymnes-cantons",
+   "ordre": 1,
+   "title": "Les hymnes de nos cantons",
+   "client": "RTS",
+   "categorie": "Médias",
+   "type": "Format culturel digital-first",
+   "defi": "Rendre un sujet culturel exigeant accessible, viral et désirable pour une audience digitale large.",
+   "objectif": "Un format culturel digital-first qui condense expertise, storytelling et divertissement pour positionner la RTS comme média de référence auprès des audiences numériques.",
+   "approche": "Nous avons transformé un contenu institutionnel en format éditorial performant.",
+   "points": "Adaptation aux codes YouTube et social media → rétention\nRythme narratif soutenu → engagement\nStudio virtuel → production value élevée\nCréativité au service de la pédagogie",
+   "resultats": "Audience engagée sur un sujet complexe\nDiffusion TV, preuve du potentiel mainstream du format\nDémonstration de la capacité du digital à porter des contenus culturels exigeants",
+   "carte": "assets/projets/hymnes-neuchatel.webp",
+   "entete": "assets/projets/hymnes-valais.webp",
+   "cadrage": "50% 50%",
+   "pleine": "assets/projets/hymnes-concert.webp",
+   "format": "paysage",
+   "video": "",
+   "lien": "",
+   "verticales": [],
+   "galerie": [
+    "assets/projets/hymnes-plateau.webp",
+    "assets/projets/hymnes-cowboy.webp",
+    "assets/projets/hymnes-piano.webp",
+    "assets/projets/hymnes-micro.webp",
+    "assets/projets/hymnes-soleil.webp",
+    "assets/projets/hymnes-studio.webp",
+    "assets/projets/hymnes-clavier.webp",
+    "assets/projets/hymnes-silhouette.webp"
+   ],
+   "chiffres": [
+    {
+     "v": "Audience engagée",
+     "l": "sur un sujet complexe"
+    },
+    {
+     "v": "Diffusion TV",
+     "l": "preuve du potentiel mainstream du format"
+    },
+    {
+     "v": "Démonstration",
+     "l": "de la capacité du digital à porter des contenus culturels exigeants"
+    }
+   ]
+  },
+  {
+   "slug": "ethique-helvetique",
+   "ordre": 2,
+   "title": "L'Éthique helvétique",
+   "client": "RTS",
+   "categorie": "Médias",
+   "type": "Série YouTube",
+   "defi": "Rendre l'histoire suisse captivante pour une audience digitale exigeante et difficile à capter.",
+   "objectif": "Une série YouTube qui modernise le récit historique suisse pour toucher les 25–35 ans, en positionnant la RTS comme média de référence sur les formats numériques.",
+   "approche": "Nous avons appliqué les codes des meilleurs contenus éducatifs digitaux pour créer un format à forte rétention.",
+   "points": "Sélection d'histoires à fort potentiel narratif\nÉcriture pensée pour le digital\nProduction en studio virtuel\nHybridation entre exigence éditoriale et storytelling",
+   "resultats": "Engagement sur des contenus historiques complexes\nFormat adapté aux usages contemporains de YouTube\nRenforcement du positionnement digital de la RTS",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "pleine": "",
+   "format": "paysage",
+   "video": "",
+   "lien": "",
+   "verticales": [],
+   "galerie": [],
+   "chiffres": [
+    {
+     "v": "Engagement",
+     "l": "sur des contenus historiques complexes"
+    },
+    {
+     "v": "Format adapté",
+     "l": "aux usages contemporains de YouTube"
+    },
+    {
+     "v": "Renforcement",
+     "l": "du positionnement digital de la RTS"
+    }
+   ]
+  },
+  {
+   "slug": "papi-belle-vie",
+   "ordre": 3,
+   "title": "Papi la belle vie",
+   "client": "Groupe Mutuel",
+   "categorie": "Marques",
+   "type": "Mini-fiction",
+   "defi": "Faire passer un message financier complexe via un contenu que l'audience choisit de regarder.",
+   "objectif": "Une mini-fiction humoristique qui positionne Groupe Mutuel comme partenaire de prévoyance, sans discours commercial intrusif.",
+   "approche": "Nous avons misé sur la fiction comme levier d'adhésion.",
+   "points": "Création d'un personnage fort, mémorable et attachant\nNarration divertissante avant tout\nIntégration pédagogique subtile\nSérie pensée pour les usages des plateformes verticales",
+   "resultats": "Centaines de milliers de vues\nGénération de leads qualifiés via la déclinaison activation\nForte mémorisation du message",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "pleine": "",
+   "format": "paysage",
+   "video": "",
+   "lien": "",
+   "verticales": [],
+   "galerie": [],
+   "chiffres": [
+    {
+     "v": "Centaines de milliers",
+     "l": "de vues"
+    },
+    {
+     "v": "Leads qualifiés",
+     "l": "via la déclinaison activation"
+    },
+    {
+     "v": "Forte mémorisation",
+     "l": "du message"
+    }
+   ]
+  },
+  {
+   "slug": "garder-millions",
+   "ordre": 4,
+   "title": "Qui veut garder ses millions ?",
+   "client": "BCV",
+   "categorie": "Marques",
+   "type": "Série parodique",
+   "defi": "Faire comprendre un sujet technique en divertissant.",
+   "objectif": "Une série parodique qui sensibilise à la cybersécurité tout en renforçant la proximité de la BCV avec ses clients.",
+   "approche": "Nous avons conçu une mécanique éditoriale immédiatement lisible et hautement engageante.",
+   "points": "Parodie d'un format connu → compréhension immédiate\nDuo d'incarnation fort\nStorytelling basé sur des situations concrètes et reconnaissables\nÉquilibre maîtrisé entre humour et pédagogie",
+   "resultats": "Forte performance organique\nEngagement élevé\nContribution à la performance globale du compte Instagram",
+   "carte": "assets/projets/millions-presentateur.webp",
+   "entete": "assets/projets/millions-presentateur.webp",
+   "cadrage": "50% 20%",
+   "pleine": "assets/projets/millions-securite.webp",
+   "format": "paysage",
+   "video": "",
+   "lien": "https://www.instagram.com/reel/DFdGAOSNmRI/",
+   "verticales": [
+    {
+     "fichier": "assets/projets/millions-reel.mp4",
+     "short": "",
+     "apercu": ""
+    }
+   ],
+   "galerie": [],
+   "chiffres": [
+    {
+     "v": "Forte performance",
+     "l": "organique"
+    },
+    {
+     "v": "Engagement",
+     "l": "élevé"
+    },
+    {
+     "v": "Contribution",
+     "l": "à la performance globale du compte Instagram"
+    }
+   ]
+  },
+  {
+   "slug": "mieux-transports",
+   "ordre": 5,
+   "title": "C'est mieux en transports publics",
+   "client": "Transports publics lausannois",
+   "categorie": "Institutions",
+   "type": "Micro-trottoirs",
+   "defi": "Sensibiliser à un enjeu public sans moraliser, en créant de l'adhésion plutôt que du rejet.",
+   "objectif": "Une série de micro-trottoirs incarnée qui valorise l'attachement des usagers aux transports publics et renforce l'image de proximité de l'institution.",
+   "approche": "Nous avons détourné le micro-trottoir classique pour en faire un format engageant et viral.",
+   "points": "Collaboration avec l'humoriste et créateur Yoann Provenzano\nMécaniques ludiques inspirées des formats qui performent sur les réseaux\nInteraction directe avec les usagers\nTon authentique, non institutionnel",
+   "resultats": "Forte viralité organique\nEngagement réel et bonne compréhension du message\nImage de proximité renforcée",
+   "carte": "assets/projets/tl-micro.webp",
+   "entete": "assets/projets/tl-interview.webp",
+   "cadrage": "50% 50%",
+   "pleine": "",
+   "format": "portrait",
+   "video": "",
+   "lien": "",
+   "verticales": [
+    {
+     "fichier": "assets/projets/tl-reel.mp4",
+     "short": "",
+     "apercu": "assets/projets/tl-micro.webp"
+    },
+    {
+     "fichier": "assets/projets/tl-reel-2.mp4",
+     "short": "",
+     "apercu": "assets/projets/tl-rire.webp"
+    },
+    {
+     "fichier": "assets/projets/tl-reel-3.mp4",
+     "short": "",
+     "apercu": "assets/projets/tl-chien.webp"
+    }
+   ],
+   "galerie": [
+    "assets/projets/tl-micro.webp",
+    "assets/projets/tl-buzzer.webp",
+    "assets/projets/tl-rire.webp",
+    "assets/projets/tl-groupe.webp",
+    "assets/projets/tl-chien.webp"
+   ],
+   "chiffres": [
+    {
+     "v": "Forte viralité",
+     "l": "organique"
+    },
+    {
+     "v": "Engagement réel",
+     "l": "et bonne compréhension du message"
+    },
+    {
+     "v": "Image de proximité",
+     "l": "renforcée"
+    }
+   ]
+  },
+  {
+   "slug": "programmateurices",
+   "ordre": 6,
+   "title": "Histoires de programmateur·ices",
+   "client": "La Case à Chocs",
+   "categorie": "Institutions",
+   "type": "Série éditoriale",
+   "defi": "Faire exister une institution culturelle sur les réseaux sociaux non pas comme un simple agenda, mais comme une référence culturelle vivante.",
+   "objectif": "Une série éditoriale qui valorise la richesse artistique, l'histoire et l'expertise de programmation de la Case à Chocs pour renforcer son statut de lieu incontournable de la scène romande.",
+   "approche": "Nous avons évité toute logique promotionnelle pour construire un discours culturel désirable.",
+   "points": "Angles éditoriaux forts autour de l'histoire, de la société et de la culture\nIncarnation par les programmateur·ices → légitimité immédiate\nÉcrin visuel distinctif → captation rapide de l'attention\nNarration pensée pour les usages social media et l'attention fragmentée",
+   "resultats": "Contenus leaders en organique sur la page\nEngagement qualitatif et durable\nImage modernisée et renforcée auprès du public digital",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "pleine": "",
+   "format": "paysage",
+   "video": "",
+   "lien": "",
+   "verticales": [],
+   "galerie": [],
+   "chiffres": [
+    {
+     "v": "Contenus leaders",
+     "l": "en organique sur la page"
+    },
+    {
+     "v": "Engagement",
+     "l": "qualitatif et durable"
+    },
+    {
+     "v": "Image modernisée",
+     "l": "et renforcée auprès du public digital"
+    }
+   ]
+  },
+  {
+   "slug": "tiktok-sante",
+   "ordre": 7,
+   "title": "Offre TikTok santé",
+   "client": "Groupe Mutuel",
+   "categorie": "Marques",
+   "type": "Marque média TikTok",
+   "defi": "Créer un lien durable entre une assurance et une audience jeune via des contenus utiles, crédibles et engageants.",
+   "objectif": "Une stratégie de marque média sur TikTok qui positionne Groupe Mutuel comme acteur de santé pertinent auprès des jeunes, sans discours commercial frontal.",
+   "approche": "Nous avons construit un écosystème éditorial complet pour engager et fidéliser l'audience jeune sur TikTok.",
+   "points": "Analyse data des usages et des attentes de la cible\nDéploiement d'un bouquet de formats complémentaires : podcasts, micro-trottoirs, humour, échanges avec des experts\nProduction agile et itérative pour tester, apprendre et affiner les dispositifs\nFocus permanent sur la valeur réelle apportée à l'audience",
+   "resultats": "Audience jeune au rendez-vous\nLien authentique créé avec la marque grâce à des contenus perçus comme utiles et légitimes\nPositionnement renforcé du compte TikTok comme une véritable marque média",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "pleine": "",
+   "format": "paysage",
+   "video": "",
+   "lien": "",
+   "verticales": [],
+   "galerie": [],
+   "chiffres": [
+    {
+     "v": "Audience jeune",
+     "l": "au rendez-vous"
+    },
+    {
+     "v": "Lien authentique",
+     "l": "créé avec la marque grâce à des contenus perçus comme utiles et légitimes"
+    },
+    {
+     "v": "Marque média",
+     "l": "positionnement renforcé du compte TikTok"
+    }
+   ]
+  },
+  {
+   "slug": "dorian-louis-paleo",
+   "ordre": 8,
+   "title": "Dorian et Louis au Paléo",
+   "client": "BCV",
+   "categorie": "Marques",
+   "type": "Dispositif temps réel",
+   "defi": "Créer un lien continu entre événement physique et audience digitale.",
+   "objectif": "Un dispositif éditorial en temps réel pour engager les festivaliers et les audiences en ligne autour de la présence BCV à Paléo.",
+   "approche": "Nous avons imaginé un format pensé comme une expérience interactive.",
+   "points": "Collaboration avec des créateurs très identifiés\nMécanique de jeu quotidienne\nInteraction entre terrain et commentaires\nProduction tournée, montée et diffusée en temps réel",
+   "resultats": "Engagement continu sur toute la durée de l'opération\nForte participation de la communauté\nImpact direct sur la visibilité et l'attractivité du stand",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "pleine": "",
+   "format": "paysage",
+   "video": "",
+   "lien": "",
+   "verticales": [],
+   "galerie": [],
+   "chiffres": [
+    {
+     "v": "Engagement continu",
+     "l": "sur toute la durée de l’opération"
+    },
+    {
+     "v": "Forte participation",
+     "l": "de la communauté"
+    },
+    {
+     "v": "Impact direct",
+     "l": "sur la visibilité et l’attractivité du stand"
+    }
+   ]
+  },
+  {
+   "slug": "swissskills-infiltres",
+   "ordre": 9,
+   "title": "Collaboration avec Les Infiltrés",
+   "client": "SwissSkills",
+   "categorie": "Institutions",
+   "type": "Série de sketchs",
+   "defi": "Changer la perception d'une filière auprès d'une génération.",
+   "objectif": "Une série de sketchs qui valorise l'apprentissage auprès de la Gen Z en déconstruisant les clichés.",
+   "approche": "Nous nous sommes inscrits dans une logique éditoriale 100% native.",
+   "points": "Collaboration avec Les Infiltrés\nPersonnage fort, identifiable et relatable\nÉcriture humoristique précise\nIntégration naturelle de l'information dans le divertissement",
+   "resultats": "Plus de 2M vues organiques\nEngagement massif\nRéappropriation positive du sujet par l'audience",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "pleine": "",
+   "format": "paysage",
+   "video": "",
+   "lien": "",
+   "verticales": [
+    {
+     "fichier": "",
+     "short": "https://www.youtube.com/shorts/eH385hhxFis",
+     "apercu": ""
+    }
+   ],
+   "galerie": [],
+   "chiffres": [
+    {
+     "v": "+2M",
+     "l": "vues organiques"
+    },
+    {
+     "v": "Engagement",
+     "l": "massif"
+    },
+    {
+     "v": "Réappropriation positive",
+     "l": "du sujet par l’audience"
+    }
+   ]
+  },
+  {
+   "slug": "masc-off",
+   "ordre": 10,
+   "title": "Masc Off",
+   "client": "Ville de Genève",
+   "categorie": "Institutions",
+   "type": "Podcast filmé",
+   "defi": "Créer un espace de discussion crédible et engageant sur un sujet de société sensible, en touchant une audience large sans diluer la profondeur du propos.",
+   "objectif": "Une série de podcasts filmés qui questionne les enjeux de sexisme dans le rap, permettant à la Ville de Genève de soutenir un discours engagé, incarné et culturellement légitime.",
+   "approche": "Nous avons renforcé un projet existant en le transformant en véritable actif média.",
+   "points": "Production en studio vidéo → montée en gamme immédiate\nStructuration éditoriale des échanges → clarté et impact\nDéclinaisons multi-plateformes → amplification\nRespect total de l'ADN des intervenants → crédibilité",
+   "resultats": "Plus de 100K vues / écoutes cumulées\nReprises médias majeures\nExtension de l'audience sans dilution éditoriale",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "pleine": "",
+   "format": "paysage",
+   "video": "",
+   "lien": "",
+   "verticales": [],
+   "galerie": [],
+   "chiffres": [
+    {
+     "v": "+100K",
+     "l": "vues / écoutes cumulées"
+    },
+    {
+     "v": "Reprises médias",
+     "l": "majeures"
+    },
+    {
+     "v": "Audience étendue",
+     "l": "sans dilution éditoriale"
+    }
+   ]
+  },
+  {
+   "slug": "love-cube",
+   "ordre": 11,
+   "title": "Collaboration avec Love Cube",
+   "client": "Once App",
+   "categorie": "Marques",
+   "type": "Intégration de marque",
+   "defi": "Intégrer une marque dans un format à forte audience sans casser l'expérience utilisateur.",
+   "objectif": "Une collaboration avec le format à succès Love Cube visant à renforcer la notoriété de Once sur le marché francophone, via une intégration organique et non intrusive.",
+   "approche": "Nous avons dépassé le placement produit classique pour créer une présence de marque invisible mais omniprésente.",
+   "points": "Branding complet du décor\nIntégration fluide dans la narration\nRespect total de l'ADN du format\nMaximisation du temps d'exposition sans friction",
+   "resultats": "Plusieurs millions de vues cumulées sur le format\nVisibilité forte sans rejet de l'audience\nAssociation naturelle entre marque et contenu",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "pleine": "",
+   "format": "paysage",
+   "video": "",
+   "lien": "",
+   "verticales": [],
+   "galerie": [],
+   "chiffres": [
+    {
+     "v": "Plusieurs millions",
+     "l": "de vues cumulées sur le format"
+    },
+    {
+     "v": "Visibilité forte",
+     "l": "sans rejet de l’audience"
+    },
+    {
+     "v": "Association naturelle",
+     "l": "entre marque et contenu"
+    }
+   ]
+  },
+  {
+   "slug": "pharmacien-ne",
+   "ordre": 12,
+   "title": "Ce qu'il ne faut pas dire à un·e pharmacien·ne",
+   "client": "Pharmacies Benu",
+   "categorie": "Marques",
+   "type": "Podcast RH bilingue",
+   "defi": "Revaloriser un métier en tension en déconstruisant ses clichés auprès des futures recrues.",
+   "objectif": "Une série de podcasts bilingues pensée comme une offre média RH, qui positionne BENU comme employeur attractif et authentique.",
+   "approche": "Nous avons conçu un dispositif éditorial basé sur l'authenticité et la confrontation des perceptions.",
+   "points": "Format \"react\" appliqué au monde professionnel\nRéactions sincères de pharmaciens face aux clichés sur leur métier\nDéclinaison multi-formats : audio, social media, plateformes propriétaires\nProduction optimisée pour maximiser la diffusion et l'impact",
+   "resultats": "Image employeur modernisée et crédible\nContenu perçu comme authentique, non corporate\nDistribution multi-canale optimisée pour un impact maximal",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "pleine": "",
+   "format": "paysage",
+   "video": "",
+   "lien": "",
+   "verticales": [],
+   "galerie": [],
+   "chiffres": [
+    {
+     "v": "Image employeur",
+     "l": "modernisée et crédible"
+    },
+    {
+     "v": "Contenu authentique",
+     "l": "perçu comme non corporate"
+    },
+    {
+     "v": "Distribution multi-canale",
+     "l": "optimisée pour un impact maximal"
+    }
+   ]
+  },
+  {
+   "slug": "dorian-parkour",
+   "ordre": 13,
+   "title": "Collaboration avec Dorian Parkour",
+   "client": "Fondation CUB",
+   "categorie": "Institutions",
+   "type": "Série de vulgarisation",
+   "defi": "Rendre un sujet technique accessible et captivant pour le grand public.",
+   "objectif": "Une série qui vulgarise la culture du bâti en s'appuyant sur un créateur à forte capacité d'attention.",
+   "approche": "Nous avons créé le bon match entre un sujet complexe et un créateur au fort pouvoir de captation.",
+   "points": "Dorian Parkour comme vecteur narratif et point d'entrée grand public\nHybridation entre performance visuelle et pédagogie\nIntégration naturelle du message\nNarration dynamique et incarnée",
+   "resultats": "Plus de 500K vues organiques\nForte adhésion au contenu\nSujet complexe rendu accessible sans appauvrir le fond",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "pleine": "",
+   "format": "paysage",
+   "video": "",
+   "lien": "",
+   "verticales": [],
+   "galerie": [],
+   "chiffres": [
+    {
+     "v": "+500K",
+     "l": "vues organiques"
+    },
+    {
+     "v": "Forte adhésion",
+     "l": "au contenu"
+    },
+    {
+     "v": "Sujet complexe",
+     "l": "rendu accessible sans appauvrir le fond"
+    }
+   ]
+  },
+  {
+   "slug": "explore-demain",
+   "ordre": 14,
+   "title": "Festival Explore Demain",
+   "client": "Festival Explore",
+   "categorie": "Institutions",
+   "type": "Marque média",
+   "defi": "Transformer un festival institutionnel en véritable média digital capable de générer désir, compréhension et participation autour d'enjeux citoyens complexes.",
+   "objectif": "Une stratégie éditoriale complète et une production de contenu continue pour positionner le Festival Explore comme un acteur incontournable du débat public et maximiser la fréquentation de ses événements.",
+   "approche": "Nous avons construit une marque média à part entière, pensée pour exister toute l'année.",
+   "points": "Ligne éditoriale forte autour des enjeux de société\nCréation de formats natifs variés : interviews, immersions, contenus incarnés\nCollaboration avec intervenant·es et créateur·trices pour élargir l'audience\nProduction à grande échelle avec cohérence éditoriale\nDistribution multi-plateformes pour toucher des audiences complémentaires",
+   "resultats": "Présence digitale continue et structurée\nValorisation forte de la programmation et des intervenant·es\nRenforcement de la notoriété du festival\nContribution concrète à l'attractivité et à la fréquentation des événements",
+   "carte": "",
+   "entete": "",
+   "cadrage": "50% 50%",
+   "pleine": "",
+   "format": "paysage",
+   "video": "",
+   "lien": "",
+   "verticales": [],
+   "galerie": [],
+   "chiffres": [
+    {
+     "v": "Présence digitale",
+     "l": "continue et structurée"
+    },
+    {
+     "v": "Valorisation forte",
+     "l": "de la programmation et des intervenant·es"
+    },
+    {
+     "v": "Notoriété",
+     "l": "du festival renforcée"
+    },
+    {
+     "v": "Attractivité",
+     "l": "et fréquentation des événements"
+    }
+   ]
+  }
+ ],
+ "logos": [
+  {
+   "title": "RTS",
+   "ordre": 0,
+   "image": "assets/logo-rts.webp",
+   "hauteur": 59
+  },
+  {
+   "title": "Migros",
+   "ordre": 1,
+   "image": "assets/logo-migros.webp",
+   "hauteur": 44
+  },
+  {
+   "title": "BCV",
+   "ordre": 2,
+   "image": "assets/logo-bcv.webp",
+   "hauteur": 59
+  },
+  {
+   "title": "20 Minutes",
+   "ordre": 3,
+   "image": "assets/logo-20min.webp",
+   "hauteur": 45
+  },
+  {
+   "title": "Groupe Mutuel",
+   "ordre": 4,
+   "image": "assets/logo-groupe-mutuel.webp",
+   "hauteur": 30
+  },
+  {
+   "title": "Benu",
+   "ordre": 5,
+   "image": "assets/logo-benu.webp",
+   "hauteur": 49
+  },
+  {
+   "title": "Ville de Genève",
+   "ordre": 6,
+   "image": "assets/logo-ville-geneve.webp",
+   "hauteur": 62
+  },
+  {
+   "title": "TL Lausanne",
+   "ordre": 7,
+   "image": "assets/logo-tl.webp",
+   "hauteur": 50
+  },
+  {
+   "title": "MBF",
+   "ordre": 8,
+   "image": "assets/logo-mbf.webp",
+   "hauteur": 42
+  },
+  {
+   "title": "SSA",
+   "ordre": 9,
+   "image": "assets/logo-ssa.webp",
+   "hauteur": 44
+  },
+  {
+   "title": "SwissSkills",
+   "ordre": 10,
+   "image": "assets/logo-swissskills.svg",
+   "hauteur": 34
+  },
+  {
+   "title": "fedpol",
+   "ordre": 11,
+   "image": "assets/logo-fedpol-sm.webp",
+   "hauteur": 66
+  },
+  {
+   "title": "DFAE",
+   "ordre": 12,
+   "image": "assets/logo-dfae.webp",
+   "hauteur": 50
+  }
+ ],
+ "team": [
+  {
+   "title": "Laurent Dikondo",
+   "ordre": 0,
+   "role": "Founder et Producteur",
+   "photo": "assets/laurent.webp",
+   "survol": "assets/laurent-knight.webp"
+  },
+  {
+   "title": "Romain Rousseau",
+   "ordre": 1,
+   "role": "Founder, CEO et expert digital",
+   "photo": "assets/romain.webp",
+   "survol": "assets/romain-alt.webp"
+  },
+  {
+   "title": "Julien Girardin",
+   "ordre": 2,
+   "role": "Founder et Réalisateur",
+   "photo": "",
+   "survol": ""
+  },
+  {
+   "title": "Benoît Koller",
+   "ordre": 3,
+   "role": "Founder, Producteur et Réalisateur",
+   "photo": "assets/michel.webp",
+   "survol": "assets/michel-alt.webp"
+  },
+  {
+   "title": "Charlotte Willems",
+   "ordre": 4,
+   "role": "Project Manager",
+   "photo": "",
+   "survol": ""
+  },
+  {
+   "title": "Robin Spycher",
+   "ordre": 5,
+   "role": "Réalisateur",
+   "photo": "",
+   "survol": ""
+  },
+  {
+   "title": "Axel Bernard",
+   "ordre": 6,
+   "role": "Vidéaste",
+   "photo": "",
+   "survol": ""
+  },
+  {
+   "title": "Sofyen Yazaoui",
+   "ordre": 7,
+   "role": "Project Developper",
+   "photo": "",
+   "survol": ""
+  },
+  {
+   "title": "Juan Fernandez Ramos",
+   "ordre": 8,
+   "role": "Stagiaire",
+   "photo": "",
+   "survol": ""
+  }
+ ],
+ "jobs": [
+  {
+   "title": "Monteur·se — formats courts",
+   "ordre": 0,
+   "contrat": "CDI 80–100 %",
+   "lieu": "Lausanne",
+   "description": "Vous montez deux à trois épisodes par semaine, en horizontal et en vertical, et vous tenez la charte de sous-titrage de bout en bout.",
+   "intro": "Vous donnez leur rythme à nos séries : deux à trois épisodes par semaine, pensés pour être regardés jusqu’au bout.",
+   "missions": "Monter des épisodes horizontaux et verticaux à partir des rushes de tournage\nAdapter chaque format aux codes de sa plateforme (YouTube, Instagram, TikTok)\nTenir la charte de sous-titrage et d’habillage de bout en bout\nProposer des pistes de rythme et de narration à l’équipe éditoriale",
+   "profil": "Expérience confirmée en montage de formats courts\nMaîtrise de Premiere Pro ou DaVinci Resolve, After Effects apprécié\nSens du rythme et de la narration, goût pour les contenus digitaux\nFrançais courant, à l’aise avec les délais serrés",
+   "offre": "CDI à 80–100 %, basé à Lausanne\nUne équipe de huit personnes, des projets pour des marques, médias et institutions\nDu matériel récent et du temps pour expérimenter"
+  },
+  {
+   "title": "Producteur·rice de contenu",
+   "ordre": 1,
+   "contrat": "CDI 100 %",
+   "lieu": "Lausanne",
+   "description": "Du cadrage client au plan de tournage : vous tenez les budgets, les plannings et la qualité éditoriale des séries que nous livrons.",
+   "intro": "Vous tenez les projets du cadrage client jusqu’à la diffusion, en gardant l’exigence éditoriale intacte.",
+   "missions": "Cadrer les besoins avec les clients et traduire les objectifs en formats\nConstruire budgets, plannings et plans de tournage\nCoordonner les équipes de tournage, de post-production et les talents\nGarantir la qualité éditoriale et le respect des délais",
+   "profil": "Plusieurs années en production audiovisuelle ou digitale\nRigueur budgétaire et sens de l’organisation\nAisance relationnelle avec clients, équipes et talents\nBonne culture des plateformes sociales",
+   "offre": "CDI à 100 %, basé à Lausanne\nDes projets variés et une vraie autonomie\nUne équipe qui partage ses décisions"
+  },
+  {
+   "title": "Stage — production éditoriale",
+   "ordre": 2,
+   "contrat": "Stage 6 mois",
+   "lieu": "Lausanne",
+   "description": "Six mois pour apprendre le métier sur des projets réels : recherche, casting, plateau, dérushage, diffusion.",
+   "intro": "Six mois pour apprendre le métier sur des projets réels, aux côtés de toute l’équipe.",
+   "missions": "Participer à la recherche de sujets et de talents\nAider au casting, à la préparation et au plateau\nDérusher, préparer les montages et les sous-titres\nSuivre la diffusion et analyser les premiers résultats",
+   "profil": "Formation en cours ou récente (médias, communication, audiovisuel)\nCuriosité, débrouillardise et goût pour l’écriture\nUne première pratique de la vidéo est un plus",
+   "offre": "Stage de 6 mois rémunéré, basé à Lausanne\nUn vrai rôle dans les projets, pas un stage de photocopies"
+  }
+ ]
+}

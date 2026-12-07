@@ -1,0 +1,29 @@
+:root {
+  --radius-pill: 999px;
+  --radius-tag: 6px;
+  --radius-field: 12px;
+  --radius-stat: 20px;
+  --radius-media: 22px;
+  --radius-panel: 26px;
+  --radius-service: clamp(28px, 2.8vw, 40px);
+
+  --container: 1240px;
+  --container-wide: 1760px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --header-top: 14px;
+
+  --space-section-y: clamp(80px, 12vh, 160px);
+  --space-page-top: clamp(120px, 15vh, 170px);
+  --gap-grid: clamp(24px, 4vw, 64px);
+  --gap-cols: clamp(28px, 6vw, 100px);
+  --gap-cards: clamp(10px, 1.2vw, 16px);
+  --gap-stack: 18px;
+  --rule-pad: 18px;
+
+  --pad-btn: 12px 22px;
+  --pad-btn-lg: 16px 32px;
+  --pad-btn-sm: 9px 17px;
+  --pad-chip: 10px 20px;
+  --pad-field: 14px 16px;
+  --pad-panel: clamp(24px, 3vw, 40px);
+}

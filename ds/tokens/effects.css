@@ -1,0 +1,8 @@
+:root {
+  --glass-blur: blur(16px) saturate(150%);
+  --shadow-navpill: 0 6px 14px rgba(44,49,61,0.14), 0 1px 3px rgba(44,49,61,0.10), inset 0 1px 0 #fff;
+  --shadow-panel: 0 24px 60px rgba(44,49,61,0.10);
+  --shadow-modal: 0 40px 120px rgba(20,23,32,0.35);
+  --shadow-text-media: 0 2px 30px rgba(20,23,32,0.35);
+  --grad-navpill: linear-gradient(180deg, #ffffff 0%, #f7f8fc 100%);
+}

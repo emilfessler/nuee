@@ -1,0 +1,19 @@
+<!-- @dsCard group="Components" viewport="700x170" name="Brand" subtitle="Logotype irisé, ardoise, blanc" -->
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script>window.NUEE_ROOT="../../../";</script>
+<script src="../../../ds/loader.js"></script>
+<style>body{margin:0;padding:24px;background:var(--surface-page);font-family:var(--font-sans);color:var(--text-strong)} a{color:inherit;text-decoration:none}</style>
+</head><body><div id="root"></div>
+<script type="text/x-demo">
+ReactDOM.createRoot(document.getElementById('root')).render(<div style={{display:'flex',gap:28,alignItems:'center',flexWrap:'wrap'}}>
+  <Wordmark variant="iridescent" height={44}/><Wordmark variant="dark" height={44}/>
+  <div style={{padding:'22px 28px',borderRadius:20,background:'var(--nuee-ink)'}}><Wordmark variant="white" height={44}/></div>
+</div>);
+</script>
+<script>nueeDemo(["ds/components/brand/Wordmark.jsx"]);</script>
+</body></html>

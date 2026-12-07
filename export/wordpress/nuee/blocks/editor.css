@@ -1,0 +1,55 @@
+/* Aperçu des Sections nuée dans l'éditeur : reprend les valeurs du site (tokens, tailles, couleurs). */
+:root {
+  --n-ink: #2c313d; --n-slate: #4f5564; --n-mist: #6b7180; --n-paper: #f5f7fc; --n-line: rgba(44,49,61,0.14);
+  --n-h2: clamp(28px, 3.2vw, 48px); --n-h3: clamp(20px, 1.9vw, 28px); --n-body: clamp(14px, 1.1vw, 16px); --n-lead: clamp(16px, 1.3vw, 19px);
+  --n-ease: cubic-bezier(.2,.8,.2,1);
+}
+.editor-styles-wrapper { background: var(--n-paper); font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; color: var(--n-ink); -webkit-font-smoothing: antialiased; }
+.editor-styles-wrapper .is-root-container { max-width: none !important; padding: 0 !important; }
+.editor-styles-wrapper .wp-block[data-type^="nuee/"] { max-width: none !important; margin: 0 !important; }
+.editor-styles-wrapper .wp-block[data-type^="nuee/"].is-selected,
+.editor-styles-wrapper .wp-block[data-type^="nuee/"]:hover { outline: 1px dashed rgba(111,122,224,0.6); outline-offset: -1px; }
+
+.nb { position: relative; padding: clamp(60px, 9vh, 120px) clamp(20px, 5vw, 64px); font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; }
+.nb--white { background: #fff; }
+.nb--flush { padding: 0; line-height: 0; }
+.nb--bottom { padding-top: 0 !important; }
+.nb__in { max-width: 1240px; margin: 0 auto; }
+.nb__tag { position: absolute; top: 10px; right: 12px; z-index: 3; font: 600 10px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgba(44,49,61,0.55); padding: 5px 8px; border-radius: 999px; pointer-events: none; }
+.nb__label { font-weight: 300; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--n-mist); margin: 0 0 clamp(18px, 3vh, 30px); }
+.nb__label [data-rich-text-placeholder]::after, .nb__label.nb__ph-solid [data-rich-text-placeholder]::after { opacity: 1; color: var(--n-mist); }
+.nb__h2 { margin: 0; max-width: 22ch; font-size: var(--n-h2); font-weight: 500; line-height: 1.12; letter-spacing: -0.035em; color: var(--n-ink); text-wrap: pretty; }
+.nb__lead { margin: 0; max-width: 46ch; font-size: var(--n-h3); line-height: 1.45; letter-spacing: -0.02em; color: var(--n-ink); }
+.nb__p { margin: 0; font-size: var(--n-body); line-height: 1.65; color: var(--n-slate); white-space: pre-line; }
+.nb__p strong { font-weight: 500; color: var(--n-ink); }
+.nb__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(22px, 4vw, 70px); align-items: start; }
+.nb__stack { display: flex; flex-direction: column; gap: 18px; }
+.nb__meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: clamp(22px, 3vw, 48px); margin-top: clamp(36px, 6vh, 64px); padding-top: clamp(22px, 3vh, 32px); border-top: 1px solid var(--n-line); }
+.nb__meta .nb__label { margin-bottom: 10px; }
+.nb__pills { display: flex; flex-wrap: wrap; gap: 10px; margin-left: -15px; }
+.nb__pill { padding: 8px 15px; border-radius: 999px; background: #f2f5fc; font-size: var(--n-body); color: var(--n-ink); }
+.nb__pill--line { background: #fff; border: 1px solid rgba(44,49,61,0.1); padding: 7px 14px; }
+.nb__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: clamp(18px, 2.6vw, 40px); }
+.nb__card { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.6vw, 30px); border-radius: 24px; background: #fff; }
+.nb__card-t { font-size: var(--n-h3); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; color: var(--n-ink); }
+.nb__num { font-size: var(--n-h2); font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: var(--n-ink); }
+.nb__cap { font-weight: 300; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--n-slate); }
+.nb__media { position: relative; overflow: hidden; background: #e9eefb; border-radius: 12px; }
+.nb__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.nb__media--bleed { border-radius: 0; aspect-ratio: 21 / 9; }
+.nb__empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--n-mist); font: 13px/1.4 system-ui, sans-serif; text-align: center; padding: 16px; line-height: 1.4; }
+.nb__duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(12px, 1.6vw, 22px); }
+.nb__video { aspect-ratio: 16 / 9; background: #141720; }
+.nb__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; background: rgba(255,255,255,0.92); box-shadow: 0 10px 40px rgba(20,23,32,0.25); }
+.nb__play::after { content: ''; position: absolute; left: 31px; top: 27px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent var(--n-ink); }
+.nb__phones { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(24px, 4vw, 64px); padding: clamp(50px, 9vh, 110px) 20px; background: #fff; }
+.nb__phone { position: relative; width: min(300px, 78vw); aspect-ratio: 980 / 2019; filter: drop-shadow(0 30px 50px rgba(44,49,61,0.22)); }
+.nb__phone-screen { position: absolute; left: 3.4%; right: 3.4%; top: 1.3%; bottom: 1.5%; border-radius: 11% / 5.4%; overflow: hidden; background: #111; }
+.nb__phone-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nb__phone-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.nb__phone-badge { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); z-index: 2; font: 600 11px/1 system-ui, sans-serif; color: #fff; background: rgba(20,23,32,0.6); padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+.nb__link { display: block; text-align: center; margin-top: 18px; font-size: var(--n-body); color: var(--n-slate); }
+.nb__strip { display: flex; gap: clamp(12px, 1.6vw, 22px); overflow: hidden; padding: 0 clamp(20px, 5vw, 64px); }
+.nb__strip .nb__media { flex: none; height: clamp(220px, 34vh, 380px); }
+.nb__strip--portrait .nb__media { height: clamp(320px, 52vh, 560px); }
+.nb__placeholder { color: rgba(44,49,61,0.35); }

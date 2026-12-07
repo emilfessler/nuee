@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
+/* Police du verre 3D (mot « nuée », loader) — fichier local */
+@font-face {
+  font-family: 'GT Flexa Extended';
+  src: url('../../assets/gt-flexa-extended-bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Repli du verre 3D */
+@font-face {
+  font-family: 'Manrope';
+  src: url('../../assets/manrope-extrabold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}

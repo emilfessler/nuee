@@ -1,0 +1,27 @@
+<!-- @dsCard group="Components" viewport="1100x700" name="Contenu" subtitle="Carte projet, Services, chiffres clés, panneaux" -->
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script>window.NUEE_ROOT="../../../";</script>
+<script src="../../../ds/loader.js"></script>
+<style>body{margin:0;padding:24px;background:var(--surface-page);font-family:var(--font-sans);color:var(--text-strong)} a{color:inherit;text-decoration:none}</style>
+</head><body><div id="root"></div>
+<script type="text/x-demo">
+ReactDOM.createRoot(document.getElementById('root')).render(<div style={{display:'grid',gridTemplateColumns:'1.4fr 1fr',gap:32}}>
+  <div style={{display:'flex',flexDirection:'column',gap:32}}>
+    <ProjectCard num="01" client="Fedpol" kind="Campagne d'impact" desc="Dans la tête des complotistes — avec Les Infiltrés." metric="Plusieurs centaines de milliers de vues" img="../../../assets/fedpol-duo.jpg"/>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:24}}>
+      <Stat value="−50 %" source="McKinsey">de coût d'acquisition pour le marketing fondé sur la pertinence et la personnalisation.</Stat>
+      <Stat value="25 à 100 %" title="plus rentables" source="Harvard Business Review">Les clients émotionnellement connectés à une marque.</Stat>
+    </div>
+  </div>
+  <div style={{display:'flex',flexDirection:'column',gap:20}}>
+    <ServiceCard index="02" tint="social" title="Stratégie et social media management" text="Nous transformons les objectifs de marque en écosystèmes éditoriaux clairs, cohérents et performants." tags="Stratégie éditoriale · Planification · Publication"/>
+  </div>
+</div>);
+</script>
+<script>nueeDemo(["ds/components/content/Stat.jsx","ds/components/content/ProjectCard.jsx"]);</script>
+</body></html>

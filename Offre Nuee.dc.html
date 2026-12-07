@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./doc-page.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+doc-page:not(:defined){visibility:hidden}
+body{margin:0;font-family:'Manrope',sans-serif;color:#141414}
+a{color:#141414}a:hover{color:#555}
+</style>
+</helmet>
+<doc-page size="a4" margin="18mm" style="position: absolute; left: -5px; top: 6px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:36px">
+<div style="font-size:13px;line-height:1.6"><strong>[Ton nom / ta société]</strong><br>[Adresse]<br>[Email · Téléphone]</div>
+<div style="font-size:13px;line-height:1.6;text-align:right">Offre n° 2026-[XX]<br>Date : 1er octobre 2026<br>Validité : 30 jours</div>
+</div>
+<div style="font-size:13px;line-height:1.6;margin-bottom:40px"><span style="color:#666">Pour</span><br><strong>Nuée — studio de design</strong><br>[Contact client]<br>[Adresse]</div>
+<h1 style="font-size:34px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0 0 12px">Finalisation du site web Nuée</h1>
+<p style="font-size:15px;line-height:1.6;margin:0 0 32px;color:#333;max-width:560px">Le site est conçu et fonctionnel (design, typographie 3D en verre, pages Projets, Studio, Jobs, Approche, Contact). Cette offre couvre sa finalisation et sa mise en ligne, en deux variantes : sans ou avec CMS.</p>
+
+<h2 style="font-size:18px;font-weight:800;margin:0 0 12px">Option A — Site statique, sans CMS</h2>
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px">
+<thead><tr style="text-align:left;color:#666;font-size:12px"><th style="padding:8px 0;border-bottom:1px solid #141414;font-weight:500">Prestation</th><th style="padding:8px 0;border-bottom:1px solid #141414;font-weight:500;text-align:right;width:60px">Heures</th><th style="padding:8px 0;border-bottom:1px solid #141414;font-weight:500;text-align:right;width:110px">Montant</th></tr></thead>
+<tbody>
+<tr><td style="padding:9px 0;border-bottom:1px solid #e2e2e2">Contenus : 3 portraits + overlays, chiffres du Studio, textes définitifs, relecture</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">2</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">{{ a1 }}</td></tr>
+<tr><td style="padding:9px 0;border-bottom:1px solid #e2e2e2">Projets : visuels, logos clients, mise à jour des fiches</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">2</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">{{ a2 }}</td></tr>
+<tr><td style="padding:9px 0;border-bottom:1px solid #e2e2e2">Formulaire de contact : envoi, validation, anti-spam</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">2</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">{{ a3 }}</td></tr>
+<tr><td style="padding:9px 0;border-bottom:1px solid #e2e2e2">Responsive mobile et tablette</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">5</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">{{ a4 }}</td></tr>
+<tr><td style="padding:9px 0;border-bottom:1px solid #e2e2e2">Performance : poids des images, chargement 3D, alternative sans WebGL</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">2</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">{{ a5 }}</td></tr>
+<tr><td style="padding:9px 0;border-bottom:1px solid #e2e2e2">SEO et légal : meta, Open Graph, favicon, mentions légales, cookies</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">2</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">{{ a6 }}</td></tr>
+<tr><td style="padding:9px 0;border-bottom:1px solid #e2e2e2">Mise en ligne : hébergement, domaine, HTTPS, tests navigateurs</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">2</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">{{ a7 }}</td></tr>
+<tr><td style="padding:9px 0;border-bottom:1px solid #e2e2e2">Corrections suite aux retours (1 round)</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">2</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">{{ a8 }}</td></tr>
+<tr><td style="padding:9px 0;border-bottom:1px solid #e2e2e2">Gestion de projet</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">1</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">{{ a9 }}</td></tr>
+<tr style="font-weight:800"><td style="padding:12px 0">Total option A</td><td style="padding:12px 0;text-align:right">20</td><td style="padding:12px 0;text-align:right">{{ totalA }}</td></tr>
+</tbody>
+</table>
+<p style="font-size:13px;color:#555;margin:0 0 36px">Les mises à jour de contenu après livraison sont faites par moi, sur demande, au tarif horaire.</p>
+
+<h2 style="font-size:18px;font-weight:800;margin:0 0 12px">Option B — Avec CMS</h2>
+<p style="font-size:14px;line-height:1.6;margin:0 0 12px;color:#333">Tout le contenu de l'option A, plus une interface d'administration pour que Nuée puisse modifier elle-même projets, équipe et offres d'emploi.</p>
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px">
+<thead><tr style="text-align:left;color:#666;font-size:12px"><th style="padding:8px 0;border-bottom:1px solid #141414;font-weight:500">Prestation</th><th style="padding:8px 0;border-bottom:1px solid #141414;font-weight:500;text-align:right;width:60px">Heures</th><th style="padding:8px 0;border-bottom:1px solid #141414;font-weight:500;text-align:right;width:110px">Montant</th></tr></thead>
+<tbody>
+<tr><td style="padding:9px 0;border-bottom:1px solid #e2e2e2">Option A complète</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">20</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">{{ totalA }}</td></tr>
+<tr><td style="padding:9px 0;border-bottom:1px solid #e2e2e2">Mise en place du CMS et modèles de contenu (projets, équipe, jobs)</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">3</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">{{ b1 }}</td></tr>
+<tr><td style="padding:9px 0;border-bottom:1px solid #e2e2e2">Connexion des pages au CMS (Projets, Studio, Jobs)</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">5</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">{{ b2 }}</td></tr>
+<tr><td style="padding:9px 0;border-bottom:1px solid #e2e2e2">Tests et migration des contenus existants</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">1</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">{{ b3 }}</td></tr>
+<tr><td style="padding:9px 0;border-bottom:1px solid #e2e2e2">Formation (1 h)</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">1</td><td style="padding:9px 0;border-bottom:1px solid #e2e2e2;text-align:right">{{ b4 }}</td></tr>
+<tr style="font-weight:800"><td style="padding:12px 0">Total option B</td><td style="padding:12px 0;text-align:right">30</td><td style="padding:12px 0;text-align:right">{{ totalB }}</td></tr>
+</tbody>
+</table>
+<p style="font-size:13px;color:#555;margin:0 0 36px">Tout abonnement éventuel au CMS ou à l'hébergement est facturé directement au client et ne figure pas dans cette offre.</p>
+
+<div style="break-inside:avoid">
+<h2 style="font-size:18px;font-weight:800;margin:0 0 12px">Conditions</h2>
+<ul style="font-size:14px;line-height:1.7;margin:0 0 32px;padding-left:18px;color:#333">
+<li>Tarif horaire : {{ rateLabel }}, montants {{ taxLabel }}.</li>
+<li>Délai : {{ delay }} à compter de la réception des contenus (photos, textes, chiffres).</li>
+<li>Paiement : 30 % à la commande, solde à la mise en ligne, à 30 jours.</li>
+<li>Toute demande hors périmètre fait l'objet d'un devis complémentaire.</li>
+</ul>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;font-size:13px;margin-top:24px">
+<div><div style="color:#666;margin-bottom:44px">Option retenue : ☐ A  ☐ B</div><div style="border-top:1px solid #141414;padding-top:6px">Bon pour accord — date et signature client</div></div>
+<div><div style="height:63px"></div><div style="border-top:1px solid #141414;padding-top:6px">[Ton nom]</div></div>
+</div>
+</div>
+</doc-page>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;rate&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:100,&quot;min&quot;:50,&quot;max&quot;:250,&quot;step&quot;:5,&quot;tsType&quot;:&quot;number&quot;},&quot;currency&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;CHF&quot;,&quot;EUR&quot;],&quot;default&quot;:&quot;CHF&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;vat&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;delay&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;3 à 4 semaines&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const rate = this.props.rate ?? 100;
+    const cur = this.props.currency ?? 'CHF';
+    const fmt = h => cur + ' ' + Math.round(h * rate).toLocaleString('fr-CH').replace(/\u202f|\s/g, "'");
+    const A = [2, 2, 2, 5, 2, 2, 2, 2, 1], B = [3, 5, 1, 1];
+    const v = {};
+    A.forEach((h, i) => v['a' + (i + 1)] = fmt(h));
+    B.forEach((h, i) => v['b' + (i + 1)] = fmt(h));
+    v.totalA = fmt(20); v.totalB = fmt(30);
+    v.rateLabel = cur + ' ' + rate + '/h';
+    v.taxLabel = (this.props.vat ?? true) ? 'hors TVA' : 'TVA non applicable';
+    v.delay = (this.props.delay ?? '3 à 4 semaines');
+    return v;
+  }
+}
+</script>
+</body>
+</html>

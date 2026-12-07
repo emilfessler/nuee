@@ -1,0 +1,33 @@
+<!-- @dsCard group="Site nuée" viewport="1440x900" name="Site — parcours" subtitle="Accueil, Réalisations, Contact cliquables" -->
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nuée — UI kit site</title>
+<link rel="stylesheet" href="../../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script>window.NUEE_ROOT="../../../";</script>
+<script src="../../../ds/loader.js"></script>
+<script src="../../../assets/nuee-3d.js?v=58"></script>
+<style>html,body{margin:0;background:var(--surface-page);font-family:var(--font-sans);color:var(--text-strong);-webkit-font-smoothing:antialiased} *{box-sizing:border-box} a{color:inherit;text-decoration:none} a:hover{color:var(--text-strong)}</style>
+</head><body><div id="root"></div>
+<script type="text/x-demo">
+function App() {
+  const [page, setPage] = React.useState(localStorage.getItem('nuee-kit-page') || 'home');
+  const go = (id) => {
+    if (id === 'services') { setPage('home'); setTimeout(() => { const el = document.getElementById('services'); el && window.scrollTo({ top: el.offsetTop - 90, behavior: 'smooth' }); }, 50); return; }
+    const p = ['home', 'travaux', 'contact'].includes(id) ? id : 'home';
+    setPage(p); localStorage.setItem('nuee-kit-page', p); window.scrollTo(0, 0);
+  };
+  return <div>
+    <Header fixed active={page} onNavigate={go} onCta={() => go('contact')} />
+    {page === 'home' && <Accueil go={go} />}
+    {page === 'travaux' && <Realisations />}
+    {page === 'contact' && <Contact />}
+    <Footer onNavigate={go} />
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+<script>nueeDemo(['ds/components/brand/Wordmark.jsx','ds/components/actions/Button.jsx','ds/components/actions/IconButton.jsx','ds/components/type/Eyebrow.jsx','ds/components/forms/Field.jsx','ds/components/navigation/Header.jsx','ds/components/content/Stat.jsx','ds/components/content/ProjectCard.jsx','ds/components/layout/Footer.jsx','ds/ui_kits/site/Accueil.jsx','ds/ui_kits/site/Realisations.jsx','ds/ui_kits/site/Contact.jsx']);</script>
+</body></html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>nuée — aperçu mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;500&amp;display=swap" rel="stylesheet">
+<style>html, body { margin: 0; height: 100%; background: #e6e8ee; } a { color: #2c313d; } a:hover { color: #4f74e0; }</style>
+<script>
+  // Un vrai téléphone n'a pas de barre de défilement : on la masque dans l'iframe (sinon 16px gris à droite).
+  (function hide() {
+    const f = document.querySelector('iframe[title="Site nuée sur mobile"]');
+    if (!f) return setTimeout(hide, 200);
+    const inject = () => { try { const d = f.contentDocument; if (!d || d.getElementById('no-sb')) return; const s = d.createElement('style'); s.id = 'no-sb'; s.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}'; d.head.appendChild(s); } catch (e) {} };
+    f.addEventListener('load', inject); inject();
+  })();
+</script>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 32px 16px; font-family: 'Bricolage Grotesque', sans-serif; color: #2c313d;">
+  <div style="display: flex; align-items: baseline; gap: 14px;">
+    <span style="font-size: 13px; font-weight: 300; letter-spacing: 0.1em;">APERÇU MOBILE · 390 × 844</span>
+  </div>
+  <div style="position: relative; width: 414px; height: 868px; flex-shrink: 0; border-radius: 54px; padding: 12px; background: #1c2029; box-shadow: 0 0 0 2px #3a3f4b, 0 40px 80px rgba(20,24,34,0.3); zoom: min(1, calc((100vh - 110px) / 892px));">
+    <div style="position: relative; width: 100%; height: 100%; border-radius: 42px; overflow: hidden; background: #fff;">
+      <iframe src="Nuee Site.dc.html" title="Site nuée sur mobile" style="width: 390px; height: 844px; border: 0; display: block;"></iframe>
+      <div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 110px; height: 32px; border-radius: 20px; background: #000; pointer-events: none;"></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

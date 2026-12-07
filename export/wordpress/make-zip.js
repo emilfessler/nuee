@@ -1,0 +1,25 @@
+
+const T=new Uint32Array(256); for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0;}
+const crc=(u)=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=T[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
+const enc=new TextEncoder();
+const now=new Date(); const DT=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1), DD=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+async function chunk(rels, startOff, seenDirs, out){
+  const parts=[], meta=[]; let off=startOff; const dirs=new Set(seenDirs);
+  const add=(name,data)=>{ const nm=enc.encode(name), c=crc(data); const l=new Uint8Array(30), v=new DataView(l.buffer);
+    v.setUint32(0,0x04034b50,true); v.setUint16(4,20,true); v.setUint16(6,0x0800,true); v.setUint16(10,DT,true); v.setUint16(12,DD,true); v.setUint32(14,c,true); v.setUint32(18,data.length,true); v.setUint32(22,data.length,true); v.setUint16(26,nm.length,true);
+    parts.push(l,nm,data); meta.push({name,crc:c,size:data.length,off}); off+=30+nm.length+data.length; };
+  for(const r of rels){ const rel='nuee/'+r; const segs=rel.split('/'); for(let i=1;i<segs.length;i++){const d=segs.slice(0,i).join('/')+'/'; if(!dirs.has(d)){dirs.add(d); add(d,new Uint8Array(0));}} const b=await readFileBinary('export/wordpress/nuee/'+r); add(rel,new Uint8Array(await b.arrayBuffer())); }
+  await saveFile('scraps/zip/'+out+'.bin', new Blob(parts)); await saveFile('scraps/zip/'+out+'.json', JSON.stringify({meta, end:off, dirs:[...dirs]}));
+}
+const LISTS={p1:".htaccess README.md front-page.php functions.php index.php page.php single-projet.php site.html style.css support.js nuee-3d.jpg blocks/nuee-blocks.js blocks/editor.css seed/mentions-legales.html seed/seed.json assets/approach-spiral.js assets/fedpol-duo.webp assets/fedpol-hero.webp assets/fedpol-salle.webp assets/glass-3d.js assets/glass-obj.js assets/gt-flexa-extended-bold.otf assets/image-slot.js assets/iphone-frame.png assets/laurent-knight.webp assets/laurent.webp assets/logo-20min.webp assets/logo-bcv.webp assets/logo-benu.webp assets/logo-dfae.webp assets/logo-fedpol-sm.webp assets/logo-groupe-mutuel.webp assets/logo-mbf.webp",
+p2:"assets/logo-migros.webp assets/logo-rts.webp assets/logo-ssa.webp assets/logo-swissskills.svg assets/logo-tl.webp assets/logo-ville-geneve.webp assets/manrope-extrabold.ttf assets/michel-alt.webp assets/michel.webp assets/n-glass-trim.webp assets/nuee-3d.js assets/nuee-wordmark-dark.webp assets/nuee-wordmark-white.webp assets/process-bands.js assets/valuence-3d.js assets/romain-alt.webp assets/romain.webp assets/vendor/react-dom.min.js assets/vendor/react.min.js assets/vendor/three/build/three.module.min.js assets/vendor/three/examples/jsm/geometries/RoundedBoxGeometry.js assets/vendor/three/examples/jsm/geometries/TextGeometry.js assets/vendor/three/examples/jsm/libs/opentype.module.js assets/vendor/three/examples/jsm/loaders/FontLoader.js assets/vendor/three/examples/jsm/loaders/SVGLoader.js assets/vendor/three/examples/jsm/loaders/TTFLoader.js assets/vendor/three/examples/jsm/utils/BufferGeometryUtils.js",
+p3:"assets/projets/hymnes-clavier.webp assets/projets/hymnes-concert.webp assets/projets/hymnes-cowboy.webp assets/projets/hymnes-micro.webp assets/projets/hymnes-neuchatel.webp assets/projets/hymnes-piano.webp assets/projets/hymnes-plateau.webp assets/projets/hymnes-silhouette.webp assets/projets/hymnes-soleil.webp assets/projets/hymnes-studio.webp assets/projets/hymnes-valais.webp assets/projets/millions-presentateur.webp assets/projets/millions-securite.webp assets/projets/tl-buzzer.webp assets/projets/tl-chien.webp assets/projets/tl-groupe.webp assets/projets/tl-interview.webp assets/projets/tl-micro.webp assets/projets/tl-rire.webp"};
+async function step(name, prev){ const p = prev ? JSON.parse(await readFile('scraps/zip/'+prev+'.json')) : {end:0,dirs:[]}; await chunk(LISTS[name].split(' '), p.end, p.dirs, name); }
+async function finish(){ const bins=[], metas=[]; let end=0;
+  for (const p of ['p1','p2','p3']) { bins.push(await readFileBinary('scraps/zip/'+p+'.bin')); const j=JSON.parse(await readFile('scraps/zip/'+p+'.json')); metas.push(...j.meta); end=j.end; }
+  const cen=[]; let cs=0;
+  for (const m of metas) { const nm=enc.encode(m.name); const h=new Uint8Array(46), v=new DataView(h.buffer);
+    v.setUint32(0,0x02014b50,true); v.setUint16(4,20,true); v.setUint16(6,20,true); v.setUint16(8,0x0800,true); v.setUint16(12,DT,true); v.setUint16(14,DD,true); v.setUint32(16,m.crc,true); v.setUint32(20,m.size,true); v.setUint32(24,m.size,true); v.setUint16(28,nm.length,true); v.setUint32(38,m.name.endsWith('/')?0x10:0,true); v.setUint32(42,m.off,true);
+    cen.push(h,nm); cs+=46+nm.length; }
+  const e=new Uint8Array(22), ev=new DataView(e.buffer); ev.setUint32(0,0x06054b50,true); ev.setUint16(8,metas.length,true); ev.setUint16(10,metas.length,true); ev.setUint32(12,cs,true); ev.setUint32(16,end,true);
+  const blob=new Blob([...bins,...cen,e],{type:'application/zip'}); await saveFile('export/nuee.zip', blob); return (blob.size/1e6).toFixed(2)+' MB, '+metas.length+' entrées'; }

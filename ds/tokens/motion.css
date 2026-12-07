@@ -1,0 +1,21 @@
+:root {
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --ease-nav: cubic-bezier(.2,.85,.2,1);
+  --ease-fade: cubic-bezier(.4,0,.2,1);
+  --dur-color: .25s;
+  --dur-move: .45s;
+  --dur-card: .5s;
+  --dur-page: 1s;
+}
+@keyframes gradSlide { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@keyframes rise { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+@keyframes riseBig { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: none; } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes growline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes drift {
+  0% { transform: translate3d(-8%, -6%, 0) scale(1.12); }
+  25% { transform: translate3d(16%, 8%, 0) scale(1.32); }
+  50% { transform: translate3d(42%, -4%, 0) scale(1.18); }
+  75% { transform: translate3d(14%, 10%, 0) scale(1.34); }
+  100% { transform: translate3d(-8%, -6%, 0) scale(1.12); }
+}

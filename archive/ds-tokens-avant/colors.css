@@ -1,0 +1,77 @@
+:root {
+  /* Base — papier, encres */
+  --nuee-paper: #f5f7fc;
+  --nuee-paper-2: #f7f8fc;
+  --nuee-white: #ffffff;
+  --nuee-ink: #2c313d;
+  --nuee-ink-2: #343a47;
+  --nuee-ink-3: #3d4351;
+  --nuee-ink-hover: #4a5163;
+  --nuee-slate: #4c525f;
+  --nuee-slate-2: #5b6272;
+  --nuee-mist: #8d93a3;
+  --nuee-mist-2: #9aa0b0;
+  --nuee-accent: #6f7ae0;
+  --nuee-error: #b4233c;
+  --nuee-media: #141720;
+  --nuee-veil: rgba(28,32,42,0.55);
+
+  /* Filets (encre à opacité) */
+  --nuee-line-1: rgba(44,49,61,0.10);
+  --nuee-line-2: rgba(44,49,61,0.14);
+  --nuee-line-3: rgba(44,49,61,0.16);
+  --nuee-line-4: rgba(44,49,61,0.22);
+  --nuee-line-field: rgba(44,49,61,0.12);
+  --nuee-line-white: rgba(255,255,255,0.14);
+
+  /* Verre clair */
+  --nuee-glass: rgba(255,255,255,0.55);
+  --nuee-glass-soft: rgba(255,255,255,0.45);
+  --nuee-glass-border: rgba(255,255,255,0.85);
+  --nuee-glass-blue: rgba(203,221,253,0.55);
+  --nuee-glass-blue-ink: #26324d;
+
+  /* Irisé — logo uniquement */
+  --nuee-iris-1: #4f74e0;
+  --nuee-iris-2: #8a5fd8;
+  --nuee-iris-3: #d4589f;
+  --nuee-iris-4: #3a9fb8;
+  --grad-iris: linear-gradient(100deg, #4f74e0 0%, #8a5fd8 25%, #d4589f 50%, #3a9fb8 75%, #4f74e0 100%);
+
+  /* Lavis de fond */
+  --grad-hero: linear-gradient(118deg, #cbdcfb 0%, #eef1fd 34%, #f8e6f4 62%, #fbd4e9 100%);
+  --grad-contact: linear-gradient(125deg, #cbdcfb 0%, #f0f1fd 48%, #fbd4e9 100%);
+  --grad-page: linear-gradient(168deg, #eef1fb 0%, #f5f6fa 22%, #fbeef6 38%, #f7f8fc 58%, #f7f8fc 100%);
+  --grad-wash: linear-gradient(135deg, #dfe8fb, #f4f2fc 52%, #fbe4f2);
+  --grad-expert: linear-gradient(110deg, rgba(120,162,246,0.75) 0%, rgba(58,110,226,0.98) 50%, rgba(120,162,246,0.75) 100%);
+  --halo-blue: radial-gradient(46% 44% at 22% 28%, rgba(178,205,252,0.95) 0%, rgba(178,205,252,0) 68%);
+  --halo-pink: radial-gradient(48% 46% at 78% 22%, rgba(255,214,236,0.95) 0%, rgba(255,214,236,0) 70%);
+  --halo-white: radial-gradient(38% 38% at 22% 30%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%);
+
+  /* Teintes des cartes Services */
+  --tint-play: linear-gradient(165deg, #f3f4f8 0%, #eceef3 50%, #e2e6ef 100%);
+  --tint-social: linear-gradient(165deg, #e9effb 0%, #dee6f6 50%, #d2ddf3 100%);
+  --tint-chat: linear-gradient(165deg, #efedfd 0%, #e4e1fb 50%, #d9d4f7 100%);
+
+  /* Sémantique */
+  --surface-page: var(--nuee-paper);
+  --surface-card: var(--nuee-white);
+  --surface-glass: var(--nuee-glass);
+  --surface-media: var(--nuee-media);
+  --surface-footer: var(--nuee-ink);
+  --text-strong: var(--nuee-ink);
+  --text-nav: var(--nuee-slate);
+  --text-body: var(--nuee-slate-2);
+  --text-meta: var(--nuee-mist);
+  --text-faint: var(--nuee-mist-2);
+  --text-on-dark: rgba(255,255,255,0.7);
+  --text-accent: var(--nuee-accent);
+  --border-subtle: var(--nuee-line-1);
+  --border-default: var(--nuee-line-2);
+  --border-strong: var(--nuee-line-4);
+  --border-field: var(--nuee-line-field);
+  --border-focus: var(--nuee-accent);
+  --action-primary: var(--nuee-ink);
+  --action-primary-hover: var(--nuee-accent);
+  --action-primary-hover-soft: var(--nuee-ink-hover);
+}

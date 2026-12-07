@@ -1,0 +1,585 @@
+<?php
+/**
+ * nuée — thème WordPress.
+ * Le site public reste la page animée (site.html) ; ses contenus viennent de l'administration :
+ * Projets, Logos clients, Équipe, Offres d'emploi, et la page « Mentions légales ».
+ * Champs d'édition : plugin gratuit Advanced Custom Fields (ACF). Multilingue : Polylang (facultatif).
+ */
+
+add_filter('show_admin_bar', '__return_false');
+add_action('after_setup_theme', function () {
+	add_theme_support('title-tag');
+	add_theme_support('post-thumbnails');
+	add_theme_support('editor-styles');
+});
+
+const NUEE_SECTIONS = ['approche' => 'approche', 'realisations' => 'travaux', 'equipe' => 'studio', 'jobs' => 'jobs', 'contact' => 'contact'];
+
+/* ---------------------------------------------------------------- Types de contenu */
+
+add_action('init', function () {
+	$common = ['public' => true, 'show_in_rest' => true, 'has_archive' => false, 'exclude_from_search' => true];
+	register_post_type('projet', $common + [
+		'labels' => nuee_labels('Projet', 'Projets', 'un projet'),
+		'menu_icon' => 'dashicons-format-video', 'menu_position' => 5,
+		'supports' => ['title', 'editor', 'page-attributes'],
+		'rewrite' => ['slug' => 'realisations', 'with_front' => false],
+		'template' => [['nuee/intro'], ['nuee/defi'], ['nuee/image'], ['nuee/resultats'], ['nuee/galerie']],
+	]);
+	register_post_type('logo', ['public' => false, 'show_ui' => true, 'show_in_rest' => true,
+		'labels' => nuee_labels('Logo client', 'Logos clients', 'un logo'),
+		'menu_icon' => 'dashicons-awards', 'menu_position' => 6, 'supports' => ['title', 'page-attributes']]);
+	register_post_type('membre', ['public' => false, 'show_ui' => true, 'show_in_rest' => true,
+		'labels' => nuee_labels('Membre', 'Équipe', 'un membre'),
+		'menu_icon' => 'dashicons-groups', 'menu_position' => 7, 'supports' => ['title', 'page-attributes']]);
+	register_post_type('offre', ['public' => false, 'show_ui' => true, 'show_in_rest' => true,
+		'labels' => nuee_labels('Offre d’emploi', 'Offres d’emploi', 'une offre'),
+		'menu_icon' => 'dashicons-id', 'menu_position' => 8, 'supports' => ['title', 'page-attributes']]);
+});
+
+function nuee_labels($one, $many, $a) {
+	return ['name' => $many, 'singular_name' => $one, 'menu_name' => $many, 'add_new' => 'Ajouter', 'add_new_item' => 'Ajouter ' . $a,
+		'edit_item' => 'Modifier', 'all_items' => 'Tous les ' . mb_strtolower($many) , 'search_items' => 'Rechercher', 'not_found' => 'Aucun élément'];
+}
+
+// Le titre de chaque fiche : libellé clair dans l'éditeur
+add_filter('enter_title_here', function ($t, $post) {
+	return ['projet' => 'Titre du projet', 'logo' => 'Nom du client', 'membre' => 'Prénom et nom', 'offre' => 'Intitulé du poste'][$post->post_type] ?? $t;
+}, 10, 2);
+
+/* ---------------------------------------------------------------- Blocs des pages projet */
+
+const NUEE_BLOCKS = ['intro', 'defi', 'texte', 'image', 'duo', 'resultats', 'chiffres', 'video', 'verticales', 'galerie'];
+
+add_action('init', function () {
+	wp_register_script('nuee-blocks', get_template_directory_uri() . '/blocks/nuee-blocks.js', ['wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-data', 'wp-core-data'], filemtime(get_template_directory() . '/blocks/nuee-blocks.js'), true);
+	wp_localize_script('nuee-blocks', 'NUEE_EDITOR', ['theme' => get_template_directory_uri()]);
+	foreach (NUEE_BLOCKS as $b) register_block_type('nuee/' . $b, ['editor_script' => 'nuee-blocks', 'render_callback' => '__return_empty_string']);
+});
+add_filter('block_categories_all', function ($cats) { array_unshift($cats, ['slug' => 'nuee', 'title' => 'Sections nuée']); return $cats; });
+// Dans un projet, seules les sections nuée sont proposées (la mise en page reste celle du site)
+add_filter('allowed_block_types_all', function ($allowed, $ctx) {
+	if (!empty($ctx->post) && $ctx->post->post_type === 'projet') return array_map(function ($b) { return 'nuee/' . $b; }, NUEE_BLOCKS);
+	return $allowed;
+}, 10, 2);
+// Aperçu fidèle dans l'éditeur : typo et styles du site chargés dans la zone d'édition (iframe comprise)
+add_action('after_setup_theme', function () {
+	add_editor_style(['https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&display=swap', 'blocks/editor.css']);
+});
+
+function nuee_sections($content) {
+	$out = [];
+	$lines = function ($s) { return nuee_lines($s); };
+	foreach (parse_blocks($content) as $b) {
+		if (strpos((string) $b['blockName'], 'nuee/') !== 0) continue;
+		$a = $b['attrs'] ?? []; $t = substr($b['blockName'], 5); $g = function ($k, $d = '') use ($a) { return $a[$k] ?? $d; };
+		switch ($t) {
+			case 'intro': $out[] = ['type' => 'intro', 'texte' => $g('texte')]; break;
+			case 'defi': $out[] = ['type' => 'defi', 'label' => $g('label'), 'titre' => $g('titre'), 'approche' => $g('approche'), 'objectif' => $g('objectif'), 'points' => $lines($g('points'))]; break;
+			case 'texte': $out[] = ['type' => 'texte', 'label' => $g('label'), 'titre' => $g('titre'), 'texte' => $g('texte'), 'fond' => $g('fond', 'clair')]; break;
+			case 'image': if ($g('image')) $out[] = ['type' => 'image', 'src' => nuee_img($g('image'))]; break;
+			case 'duo': $out[] = ['type' => 'duo', 'images' => array_values(array_filter(array_map(function ($i) { return nuee_img($i, '1536x1536'); }, (array) $g('images', [])))), 'format' => $g('format', 'paysage')]; break;
+			case 'resultats': $out[] = ['type' => 'resultats', 'label' => $g('label'), 'items' => $lines($g('items'))]; break;
+			case 'chiffres': $out[] = ['type' => 'chiffres', 'label' => $g('label'), 'titre' => $g('titre'), 'masque' => !empty($g('masque')), 'items' => array_slice(array_values(array_filter((array) $g('items', []), function ($i) { return empty($i['off']) && (!empty($i['v']) || !empty($i['l'])); })), 0, 3)]; break;
+			case 'video': $vu = $g('fichier') ? (string) wp_get_attachment_url((int) $g('fichier')) : $g('url'); if ($vu) $out[] = ['type' => 'video', 'label' => $g('label'), 'url' => $vu, 'poster' => nuee_img($g('apercu'), 'large')]; break;
+			case 'verticales':
+				$v = []; $p = [];
+				foreach ((array) $g('videos', []) as $x) {
+					$f = !empty($x['fichier']) ? wp_get_attachment_url((int) $x['fichier']) : '';
+					if (!$f && !empty($x['short']) && preg_match('~(?:shorts/|youtu\.be/|watch\?v=|embed/)([\w-]{6,})~', $x['short'], $mm)) $f = 'yt:' . $mm[1];
+					if ($f) { $v[] = $f; $p[] = nuee_img($x['apercu'] ?? 0, 'large'); }
+				}
+				if ($v) $out[] = ['type' => 'verticales', 'label' => $g('label'), 'videos' => $v, 'posters' => $p, 'lien' => $g('lien')];
+				break;
+			case 'galerie': $out[] = ['type' => 'galerie', 'label' => $g('label'), 'images' => array_values(array_filter(array_map(function ($i) { return nuee_img($i, '1536x1536'); }, (array) $g('images', [])))), 'format' => $g('format', 'paysage')]; break;
+		}
+	}
+	return $out;
+}
+
+/* ---------------------------------------------------------------- Champs (ACF) */
+
+function nuee_f($name, $label, $type, $extra = []) {
+	return array_merge(['key' => 'field_nuee_' . $name, 'name' => $name, 'label' => $label, 'type' => $type], $extra);
+}
+
+add_action('acf/init', function () {
+	if (!function_exists('acf_add_local_field_group')) return;
+	$img = ['return_format' => 'id', 'preview_size' => 'medium', 'library' => 'all'];
+	$fields = [
+		nuee_f('tab_carte', 'Carte', 'tab'),
+		nuee_f('client', 'Client', 'text', ['required' => 1, 'instructions' => 'Affiché sous le titre, ex. « RTS ».']),
+		nuee_f('categorie', 'Catégorie', 'button_group', ['choices' => ['Marques' => 'Marques', 'Institutions' => 'Institutions', 'Médias' => 'Médias'], 'default_value' => 'Marques', 'instructions' => 'Utilisée par les filtres de la page Réalisations.']),
+		nuee_f('type_projet', 'Type de projet', 'text', ['instructions' => 'Ex. « Série YouTube », « Campagne d’impact ».']),
+		nuee_f('image_carte', 'Image de la carte', 'image', $img + ['instructions' => 'Image affichée dans les grilles. Format carré ou paysage, au moins 1600 px de large.']),
+		nuee_f('tab_entete', 'En-tête', 'tab'),
+		nuee_f('image_entete', 'Image plein écran', 'image', $img + ['instructions' => 'Grande image en haut de la page du projet (paysage, 2560 px conseillé). Sinon l’image de la carte est utilisée.']),
+		nuee_f('cadrage_entete', 'Cadrage de l’image', 'button_group', ['choices' => ['50% 20%' => 'Haut', '50% 50%' => 'Centre', '50% 80%' => 'Bas'], 'default_value' => '50% 50%']),
+	];
+	$fields[] = nuee_f('aide_sections', 'Contenu de la page', 'message', ['message' => 'Le contenu de la page (textes, images, vidéos, galerie, chiffres…) se compose <strong>en sections</strong> dans la grande zone ci-dessous. Bouton <strong>+</strong> pour en ajouter une, flèches ↑↓ pour les réordonner, ⋮ → Supprimer pour en retirer une.']);
+	acf_add_local_field_group(['key' => 'group_nuee_projet', 'title' => 'Contenu du projet', 'fields' => $fields,
+		'location' => [[['param' => 'post_type', 'operator' => '==', 'value' => 'projet']]], 'position' => 'acf_after_title', 'style' => 'seamless', 'show_in_rest' => 1]);
+
+	acf_add_local_field_group(['key' => 'group_nuee_logo', 'title' => 'Logo', 'fields' => [
+		nuee_f('logo_image', 'Fichier du logo', 'image', $img + ['required' => 1, 'instructions' => 'PNG ou WebP à fond transparent. Il est affiché en gris automatiquement.']),
+		nuee_f('logo_hauteur', 'Hauteur d’affichage (px)', 'number', ['default_value' => 48, 'min' => 16, 'max' => 120, 'instructions' => 'Ajustez pour équilibrer visuellement les logos entre eux (40 à 60 en général).']),
+	], 'location' => [[['param' => 'post_type', 'operator' => '==', 'value' => 'logo']]], 'style' => 'seamless']);
+
+	acf_add_local_field_group(['key' => 'group_nuee_membre', 'title' => 'Membre', 'fields' => [
+		nuee_f('role', 'Rôle', 'text', ['instructions' => 'Ex. « Réalisateur ».']),
+		nuee_f('photo', 'Portrait', 'image', $img + ['instructions' => 'Portrait vertical (format 2:3), au moins 800 px de large.', 'wrapper' => ['width' => 50]]),
+		nuee_f('photo_survol', 'Portrait au survol (facultatif)', 'image', $img + ['instructions' => 'Deuxième photo qui apparaît quand on passe la souris.', 'wrapper' => ['width' => 50]]),
+	], 'location' => [[['param' => 'post_type', 'operator' => '==', 'value' => 'membre']]], 'style' => 'seamless']);
+
+	acf_add_local_field_group(['key' => 'group_nuee_offre', 'title' => 'Offre', 'fields' => [
+		nuee_f('contrat', 'Type de contrat', 'text', ['instructions' => 'Ex. « CDI 100 % », « Stage 6 mois ».', 'wrapper' => ['width' => 50]]),
+		nuee_f('lieu', 'Lieu', 'text', ['default_value' => 'Lausanne', 'wrapper' => ['width' => 50]]),
+		nuee_f('pdf', 'Offre d’emploi (PDF)', 'file', ['return_format' => 'id', 'mime_types' => 'pdf', 'instructions' => 'Le lien « Voir l’offre d’emploi » ouvre ce fichier. Sans PDF, le lien n’apparaît pas.']),
+		nuee_f('description', 'Résumé (liste des postes)', 'textarea', ['rows' => 3, 'instructions' => 'Deux lignes affichées dans la liste des postes.']),
+		nuee_f('intro', 'Introduction (page du poste)', 'textarea', ['rows' => 3, 'instructions' => 'Grande phrase en haut de la page du poste.']),
+		nuee_f('missions', 'Vos missions', 'textarea', ['rows' => 5, 'instructions' => 'Une mission par ligne.']),
+		nuee_f('profil', 'Votre profil', 'textarea', ['rows' => 5, 'instructions' => 'Un point par ligne.']),
+		nuee_f('offre', 'Ce que nous offrons', 'textarea', ['rows' => 4, 'instructions' => 'Un point par ligne.']),
+	], 'location' => [[['param' => 'post_type', 'operator' => '==', 'value' => 'offre']]], 'style' => 'seamless']);
+});
+
+add_action('admin_notices', function () {
+	if (function_exists('acf_add_local_field_group') || !current_user_can('install_plugins')) return;
+	echo '<div class="notice notice-warning"><p><strong>nuée :</strong> installez et activez le plugin gratuit <em>Advanced Custom Fields</em> pour modifier les projets, logos, membres et offres. <a href="' . esc_url(admin_url('plugin-install.php?s=advanced+custom+fields&tab=search&type=term')) . '">Installer ACF</a></p></div>';
+});
+
+/* ---------------------------------------------------------------- Multilingue (Polylang) */
+
+// Projets et offres se traduisent ; logos et équipe sont communs à toutes les langues
+add_filter('pll_get_post_types', function ($types, $settings) {
+	$types['projet'] = 'projet'; $types['offre'] = 'offre';
+	unset($types['logo'], $types['membre']);
+	return $types;
+}, 10, 2);
+
+function nuee_lang() { return function_exists('pll_current_language') ? (pll_current_language() ?: '') : ''; }
+function nuee_home() { return function_exists('pll_home_url') ? pll_home_url() : home_url('/'); }
+
+/* ---------------------------------------------------------------- Administration simplifiée */
+
+add_action('admin_menu', function () {
+	remove_menu_page('edit.php');
+	remove_menu_page('edit-comments.php');
+});
+add_action('wp_dashboard_setup', function () {
+	wp_add_dashboard_widget('nuee_help', 'Modifier le site nuée', function () {
+		$l = function ($url, $txt, $hint) { echo '<p><a class="button" style="min-width:170px" href="' . esc_url(admin_url($url)) . '">' . esc_html($txt) . '</a> <span style="color:#646970">' . esc_html($hint) . '</span></p>'; };
+		$l('edit.php?post_type=projet', 'Projets', 'ajouter, modifier, réordonner (champ « Ordre »)');
+		$l('edit.php?post_type=logo', 'Logos clients', 'bandeau « Ils nous font confiance »');
+		$l('edit.php?post_type=membre', 'Équipe', 'page Who');
+		$l('edit.php?post_type=offre', 'Offres d’emploi', 'page Jobs');
+		$legal = get_page_by_path('mentions-legales');
+		if ($legal) $l('post.php?action=edit&post=' . $legal->ID, 'Mentions légales', 'texte de la page');
+		echo '<p><a href="' . esc_url(home_url('/')) . '" target="_blank">Voir le site →</a></p>';
+	});
+});
+// Colonne « Ordre » dans les listes, tri par ordre
+foreach (['projet', 'logo', 'membre', 'offre'] as $pt) {
+	add_filter("manage_{$pt}_posts_columns", function ($c) { $c['menu_order'] = 'Ordre'; return $c; });
+	add_action("manage_{$pt}_posts_custom_column", function ($col, $id) { if ($col === 'menu_order') echo (int) get_post_field('menu_order', $id); }, 10, 2);
+}
+add_action('pre_get_posts', function ($q) {
+	if (is_admin() && $q->is_main_query() && in_array($q->get('post_type'), ['projet', 'logo', 'membre', 'offre'], true) && !$q->get('orderby')) {
+		$q->set('orderby', ['menu_order' => 'ASC', 'date' => 'DESC']);
+	}
+});
+
+/* ---------------------------------------------------------------- Données pour le site */
+
+// titre brut, sans les entités typographiques de wptexturize (&rsquo;…) : React et <title> l'échappent eux-mêmes, une seule fois
+function nuee_title($p) { return html_entity_decode((string) get_post_field('post_title', $p), ENT_QUOTES | ENT_HTML5, 'UTF-8'); }
+function nuee_img($id, $size = 'full') { $id = (int) $id; if (!$id) return ''; return wp_get_attachment_image_url($id, $size) ?: ''; }
+// Répare les listes abîmées par un ancien import (« vuesnProjection » → deux lignes)
+function nuee_unbreak($s) {
+	$s = (string) $s;
+	if (strpos($s, "\n") !== false) return $s;
+	return preg_replace('/(?<=[a-zà-ÿ.!?»)])n(?=[A-ZÀ-Ý«])/u', "\n", $s);
+}
+function nuee_lines_raw($s) { return array_values(array_filter(array_map('trim', preg_split('/\r?\n/', (string) $s)))); }
+function nuee_lines($s) { return nuee_lines_raw(nuee_unbreak($s)); }
+
+// Réparation unique des projets déjà importés : remet les vrais retours à la ligne dans les blocs (visible aussi dans l'éditeur)
+add_action('admin_init', function () {
+	if (get_option('nuee_fix_newlines_v1')) return;
+	foreach (get_posts(['post_type' => 'projet', 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true]) as $p) {
+		$blocks = parse_blocks($p->post_content); $changed = false;
+		foreach ($blocks as &$b) {
+			if (strpos((string) $b['blockName'], 'nuee/') !== 0) continue;
+			foreach (['points', 'items'] as $k) {
+				if (isset($b['attrs'][$k]) && is_string($b['attrs'][$k])) { $n = nuee_unbreak($b['attrs'][$k]); if ($n !== $b['attrs'][$k]) { $b['attrs'][$k] = $n; $changed = true; } }
+			}
+		}
+		unset($b);
+		if ($changed) wp_update_post(wp_slash(['ID' => $p->ID, 'post_content' => serialize_blocks($blocks)]));
+	}
+	update_option('nuee_fix_newlines_v1', 1);
+});
+// Projets déjà importés : les « Résultats » deviennent des « Chiffres clés » (grand texte + légende), comme sur la maquette
+add_action('admin_init', function () {
+	if (get_option('nuee_fix_kpis_v2')) return;
+	$d = json_decode((string) @file_get_contents(get_template_directory() . '/seed/seed.json'), true);
+	$bySlug = []; foreach (($d['projects'] ?? []) as $x) $bySlug[$x['slug']] = $x;
+	foreach (get_posts(['post_type' => 'projet', 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true]) as $p) {
+		$f = $bySlug[$p->post_name] ?? null;
+		if (!$f || empty($f['chiffres']) || strpos($p->post_content, 'wp:nuee/chiffres') !== false) continue;
+		$blocks = parse_blocks($p->post_content); $changed = false;
+		foreach ($blocks as &$b) if ($b['blockName'] === 'nuee/resultats') { $b = ['blockName' => 'nuee/chiffres', 'attrs' => ['label' => 'Résultats', 'titre' => $f['chiffres_titre'] ?? '', 'items' => $f['chiffres']], 'innerBlocks' => [], 'innerHTML' => '', 'innerContent' => []]; $changed = true; }
+		unset($b);
+		if ($changed) wp_update_post(wp_slash(['ID' => $p->ID, 'post_content' => serialize_blocks($blocks)]));
+	}
+	update_option('nuee_fix_kpis_v2', 1);
+});
+function nuee_meta($id, $k) { return get_post_meta($id, $k, true); }
+function nuee_posts($type) {
+	return get_posts(['post_type' => $type, 'numberposts' => -1, 'post_status' => 'publish', 'orderby' => ['menu_order' => 'ASC', 'date' => 'DESC'], 'suppress_filters' => false]);
+}
+function nuee_gallery_ids($content) {
+	$ids = [];
+	$walk = function ($blocks) use (&$walk, &$ids) {
+		foreach ($blocks as $b) {
+			if ($b['blockName'] === 'core/image' && !empty($b['attrs']['id'])) $ids[] = (int) $b['attrs']['id'];
+			if ($b['blockName'] === 'core/gallery' && !empty($b['attrs']['ids'])) foreach ($b['attrs']['ids'] as $i) $ids[] = (int) $i;
+			if (!empty($b['innerBlocks'])) $walk($b['innerBlocks']);
+		}
+	};
+	$walk(parse_blocks($content));
+	return array_values(array_unique($ids));
+}
+
+function nuee_section_text($secs) {
+	foreach ($secs as $s) { if ($s['type'] === 'defi' && $s['titre']) return $s['titre']; if ($s['type'] === 'intro' && $s['texte']) return $s['texte']; }
+	return '';
+}
+function nuee_project($p) {
+	$id = $p->ID; $m = function ($k) use ($id) { return nuee_meta($id, $k); };
+	$card = nuee_img($m('image_carte'), '1536x1536') ?: nuee_img($m('image_entete'), '1536x1536');
+	$vids = []; $posters = [];
+	for ($i = 1; $i <= 3; $i++) {
+		$file = (int) $m('video_verticale_' . $i) ? wp_get_attachment_url((int) $m('video_verticale_' . $i)) : '';
+		$short = (string) $m('short_youtube_' . $i);
+		if (!$file && preg_match('~(?:shorts/|youtu\.be/|watch\?v=|embed/)([\w-]{6,})~', $short, $mm)) $file = 'yt:' . $mm[1];
+		if ($file) { $vids[] = $file; $posters[] = nuee_img($m('apercu_verticale_' . $i), 'large'); }
+	}
+	return [
+		'id' => $p->post_name, 'title' => nuee_title($p), 'client' => (string) $m('client'), 'kind' => (string) $m('type_projet'),
+		'tag' => $m('categorie') ?: 'Marques', 'desc' => (string) $m('defi') ?: nuee_section_text(nuee_sections($p->post_content)),
+		'img' => $card, 'hero' => nuee_img($m('image_entete')) ?: nuee_img($m('image_carte')), 'heroPos' => $m('cadrage_entete') ?: '50% 50%',
+		'bleed' => nuee_img($m('image_pleine_largeur')),
+		'sections' => ($sec = nuee_sections($p->post_content)) ?: null,
+		'gallery' => array_values(array_filter(array_map(function ($g) { return nuee_img($g, '1536x1536'); }, nuee_gallery_ids($p->post_content)))),
+		'galleryRatio' => $m('format_galerie') === 'portrait' ? '9 / 16' : null,
+		'video' => (string) $m('video_principale'), 'reel' => (string) $m('lien_reseau'),
+		'reelVideo' => $vids ?: null, 'reelPoster' => $vids ? $posters : null,
+		'c' => ['o' => (string) $m('objectif'), 'a' => [(string) $m('approche'), '', ''], 'b' => nuee_lines($m('points_cles')), 'r' => nuee_lines($m('resultats'))],
+	];
+}
+
+function nuee_data($route, $case) {
+	$legal = get_page_by_path('mentions-legales');
+	if ($legal && function_exists('pll_get_post')) $legal = get_post(pll_get_post($legal->ID) ?: $legal->ID);
+	return [
+		'base' => nuee_home(), 'route' => $route, 'caseId' => $case, 'lang' => nuee_lang(),
+		'projects' => array_map('nuee_project', nuee_posts('projet')),
+		'logos' => array_values(array_filter(array_map(function ($p) {
+			$src = nuee_img(nuee_meta($p->ID, 'logo_image'), 'medium_large');
+			return $src ? ['src' => $src, 'alt' => nuee_title($p), 'h' => (int) (nuee_meta($p->ID, 'logo_hauteur') ?: 48)] : null;
+		}, nuee_posts('logo')))),
+		'team' => array_map(function ($p) {
+			return ['name' => nuee_title($p), 'role' => (string) nuee_meta($p->ID, 'role'), 'photo' => nuee_img(nuee_meta($p->ID, 'photo'), 'large'), 'hover' => nuee_img(nuee_meta($p->ID, 'photo_survol'), 'large')];
+		}, nuee_posts('membre')),
+		'jobs' => array_map(function ($p) {
+			$m = function ($k) use ($p) { return nuee_meta($p->ID, $k); };
+			return ['id' => $p->post_name ?: sanitize_title(nuee_title($p)), 't' => nuee_title($p), 'tags' => array_values(array_filter([(string) $m('contrat'), (string) $m('lieu')])), 'd' => (string) $m('description'), 'pdf' => $m('pdf') ? (string) wp_get_attachment_url((int) $m('pdf')) : '',
+				'intro' => (string) $m('intro'), 'missions' => nuee_lines($m('missions')) ?: null, 'profil' => nuee_lines($m('profil')) ?: null, 'offre' => nuee_lines($m('offre')) ?: null];
+		}, nuee_posts('offre')),
+		'legalUrl' => $legal ? get_permalink($legal) : home_url('/mentions-legales/'),
+		'applyUrl' => admin_url('admin-ajax.php'), 'applyNonce' => wp_create_nonce('nuee_apply'), 'jobId' => $GLOBALS['nuee_job'] ?? null,
+		'titles' => ['home' => 'nuée — Petits écrans, grandes idées', 'approche' => 'Approche — nuée', 'travaux' => 'Réalisations — nuée', 'studio' => 'Équipe — nuée', 'jobs' => 'Jobs — nuée', 'contact' => 'Contact — nuée'],
+	];
+}
+
+/* ---------------------------------------------------------------- Adresses (une URL par page et par projet) */
+
+// /approche/, /realisations/, /equipe/, /jobs/, /contact/ (avec préfixe de langue Polylang éventuel)
+function nuee_section_from_request() {
+	$path = trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/');
+	$home = trim(parse_url(home_url('/'), PHP_URL_PATH) ?: '', '/');
+	if ($home !== '' && strpos($path, $home) === 0) $path = trim(substr($path, strlen($home)), '/');
+	if (function_exists('pll_languages_list')) {
+		$parts = explode('/', $path);
+		if (in_array($parts[0], pll_languages_list(['fields' => 'slug']), true)) $path = implode('/', array_slice($parts, 1));
+	}
+	if (preg_match('~^jobs/([a-z0-9-]+)$~', $path, $mm)) { $GLOBALS['nuee_job'] = $mm[1]; return 'job'; }
+	return NUEE_SECTIONS[$path] ?? null;
+}
+add_action('template_redirect', function () {
+	if (!is_404()) return;
+	$route = nuee_section_from_request();
+	if (!$route) return;
+	global $wp_query; $wp_query->is_404 = false; status_header(200);
+	$GLOBALS['nuee_route'] = $route;
+	require get_template_directory() . '/index.php';
+	exit;
+});
+
+/* ---------------------------------------------------------------- Contenu initial (à l'activation) */
+
+add_action('after_switch_theme', function () { nuee_seed(10); flush_rewrite_rules(); });
+
+function nuee_seed_media($rel) {
+	if (!$rel) return 0;
+	$map = get_option('nuee_seed_media', []);
+	if (!empty($map[$rel]) && get_post($map[$rel])) return (int) $map[$rel];
+	$src = get_template_directory() . '/' . $rel;
+	if (!file_exists($src)) {
+		// fichier absent du thème (vidéos livrées à part) : on le cherche dans la Médiathèque par son nom
+		$name = pathinfo($rel, PATHINFO_FILENAME);
+		$found = get_posts(['post_type' => 'attachment', 'post_status' => 'inherit', 'numberposts' => 1, 'name' => sanitize_title($name)]);
+		if (!$found) { global $wpdb; $fid = $wpdb->get_var($wpdb->prepare("SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s ORDER BY post_id DESC LIMIT 1", '%' . $wpdb->esc_like(basename($rel)))); if ($fid) $found = [get_post($fid)]; }
+		if (!$found) return 0;
+		$map[$rel] = $found[0]->ID; update_option('nuee_seed_media', $map, false);
+		return (int) $found[0]->ID;
+	}
+	$svg = function ($m) { $m['svg'] = 'image/svg+xml'; return $m; };
+	add_filter('upload_mimes', $svg);
+	$up = wp_upload_bits(basename($src), null, file_get_contents($src));
+	remove_filter('upload_mimes', $svg);
+	if (!empty($up['error'])) return 0;
+	$type = wp_check_filetype($up['file'], ['svg' => 'image/svg+xml'] + get_allowed_mime_types());
+	$id = wp_insert_attachment(['post_mime_type' => $type['type'], 'post_title' => pathinfo($src, PATHINFO_FILENAME), 'post_status' => 'inherit'], $up['file']);
+	if (!$id || is_wp_error($id)) return 0;
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	if (strpos((string) $type['type'], 'image/') === 0 && $type['type'] !== 'image/svg+xml') wp_update_attachment_metadata($id, wp_generate_attachment_metadata($id, $up['file']));
+	$map[$rel] = $id; update_option('nuee_seed_media', $map, false);
+	return $id;
+}
+
+function nuee_set($post, $name, $value) {
+	update_post_meta($post, $name, $value);
+	update_post_meta($post, '_' . $name, 'field_nuee_' . $name);
+}
+
+function nuee_seed_post($type, $item, $content = '') {
+	$existing = get_posts(['post_type' => $type, 'title' => $item['title'], 'numberposts' => 1, 'post_status' => 'any', 'suppress_filters' => true]);
+	if ($existing) return 0;
+	// wp_insert_post retire les antislashs : sans wp_slash, les retours à la ligne (\n) des blocs deviennent « n »
+	$args = wp_slash(['post_type' => $type, 'post_status' => 'publish', 'post_title' => $item['title'], 'menu_order' => (int) ($item['ordre'] ?? 0), 'post_content' => $content]);
+	if (!empty($item['slug'])) $args['post_name'] = $item['slug'];
+	$id = wp_insert_post($args);
+	if ($id && function_exists('pll_set_post_language') && function_exists('pll_default_language') && in_array($type, ['projet', 'offre'], true)) pll_set_post_language($id, pll_default_language());
+	return $id;
+}
+
+function nuee_seed_blocks($p) {
+	$blk = function ($name, $attrs) { return '<!-- wp:nuee/' . $name . ' ' . wp_json_encode($attrs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ' /-->' . "\n"; };
+	$content = $blk('intro', ['texte' => $p['objectif']]);
+	$content .= $blk('defi', ['titre' => $p['defi'], 'approche' => $p['approche'], 'objectif' => $p['objectif'], 'points' => $p['points']]);
+	if ($p['pleine']) $content .= $blk('image', ['image' => nuee_seed_media($p['pleine'])]);
+	if (!empty($p['chiffres'])) $content .= $blk('chiffres', ['label' => 'Résultats', 'titre' => $p['chiffres_titre'] ?? '', 'items' => $p['chiffres']]);
+	elseif ($p['resultats']) $content .= $blk('resultats', ['items' => $p['resultats']]);
+	if ($p['video']) $content .= $blk('video', ['url' => $p['video']]);
+	if ($p['verticales']) $content .= $blk('verticales', ['videos' => array_map(function ($v) { return ['fichier' => nuee_seed_media($v['fichier']), 'short' => $v['short'], 'apercu' => nuee_seed_media($v['apercu'])]; }, $p['verticales']), 'lien' => $p['lien']]);
+	$gal = array_values(array_filter(array_map('nuee_seed_media', $p['galerie'])));
+	if ($gal) $content .= $blk('galerie', ['images' => $gal, 'format' => $p['format']]);
+	return $content;
+}
+
+// Liste des étapes d'import : d'abord le léger (logos, équipe, offres, mentions), puis un projet par étape
+function nuee_seed_steps() {
+	$file = get_template_directory() . '/seed/seed.json';
+	if (!file_exists($file)) return [];
+	$d = json_decode(file_get_contents($file), true);
+	$steps = [];
+	foreach ($d['logos'] as $l) $steps['logo:' . $l['title']] = ['logo', $l];
+	foreach ($d['team'] as $m) $steps['membre:' . $m['title']] = ['membre', $m];
+	foreach ($d['jobs'] as $j) $steps['offre:' . $j['title']] = ['offre', $j];
+	$steps['page:mentions-legales'] = ['legal', null];
+	foreach ($d['projects'] as $p) $steps['projet:' . $p['slug']] = ['projet', $p];
+	return $steps;
+}
+
+function nuee_seed_step($type, $x) {
+	if ($type === 'legal') {
+		if (!get_page_by_path('mentions-legales')) wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'mentions-legales', 'post_title' => 'Mentions légales', 'post_content' => (string) @file_get_contents(get_template_directory() . '/seed/mentions-legales.html')]);
+		return;
+	}
+	$id = nuee_seed_post($type, $x, $type === 'projet' ? nuee_seed_blocks($x) : '');
+	if (!$id) return;
+	switch ($type) {
+		case 'logo': nuee_set($id, 'logo_image', nuee_seed_media($x['image'])); nuee_set($id, 'logo_hauteur', $x['hauteur']); break;
+		case 'membre': nuee_set($id, 'role', $x['role']); nuee_set($id, 'photo', nuee_seed_media($x['photo'])); nuee_set($id, 'photo_survol', nuee_seed_media($x['survol'])); break;
+		case 'offre': nuee_set($id, 'contrat', $x['contrat']); nuee_set($id, 'lieu', $x['lieu']); nuee_set($id, 'description', $x['description']); foreach (['intro', 'missions', 'profil', 'offre'] as $k) nuee_set($id, $k, $x[$k] ?? ''); break;
+		case 'projet':
+			nuee_set($id, 'client', $x['client']); nuee_set($id, 'categorie', $x['categorie']); nuee_set($id, 'type_projet', $x['type']); nuee_set($id, 'cadrage_entete', $x['cadrage']);
+			nuee_set($id, 'image_carte', nuee_seed_media($x['carte'])); nuee_set($id, 'image_entete', nuee_seed_media($x['entete']));
+			break;
+	}
+}
+
+// Import par tranches de ~15 s : l'hébergement coupe les requêtes trop longues
+function nuee_seed($budget = 15) {
+	$steps = nuee_seed_steps();
+	$done = get_option('nuee_seed_done', []);
+	$t0 = microtime(true);
+	@set_time_limit(120);
+	foreach ($steps as $key => $st) {
+		if (!empty($done[$key])) continue;
+		if (microtime(true) - $t0 > $budget) break;
+		nuee_seed_step($st[0], $st[1]);
+		$done[$key] = 1; update_option('nuee_seed_done', $done, false);
+	}
+	$left = count(array_diff_key($steps, $done));
+	update_option('nuee_seeded', $left ? 0 : 1);
+	return $left;
+}
+function nuee_seed_left() { return count(array_diff_key(nuee_seed_steps(), get_option('nuee_seed_done', []))); }
+
+// Page Apparence → Contenu nuée : poursuit l'import automatiquement jusqu'au bout
+add_action('admin_menu', function () {
+	add_theme_page('Contenu nuée', 'Contenu nuée', 'manage_options', 'nuee-seed', function () {
+		$total = count(nuee_seed_steps());
+		if (isset($_GET['run']) && check_admin_referer('nuee_seed')) {
+			if (!empty($_GET['reset'])) delete_option('nuee_seed_done');
+			$left = nuee_seed();
+			$next = wp_nonce_url(admin_url('themes.php?page=nuee-seed&run=1'), 'nuee_seed');
+			echo '<div class="wrap"><h1>Contenu nuée</h1>';
+			if ($left) {
+				echo '<p>Import en cours… <strong>' . ($total - $left) . ' / ' . $total . '</strong> éléments. Ne fermez pas cette page.</p><meta http-equiv="refresh" content="1;url=' . esc_url($next) . '">';
+			} else {
+				echo '<div class="notice notice-success"><p>Import terminé : projets, logos, équipe, offres et mentions légales sont en place.</p></div>';
+			}
+			echo '</div>';
+			return;
+		}
+		$left = nuee_seed_left();
+		echo '<div class="wrap"><h1>Contenu nuée</h1><p>Importe les projets, logos, membres, offres et mentions légales d’origine, avec leurs images. Les éléments déjà présents (même titre) ne sont pas dupliqués.</p>';
+		echo '<p>État : <strong>' . ($total - $left) . ' / ' . $total . '</strong> éléments importés.</p>';
+		echo '<p><a class="button button-primary" href="' . esc_url(wp_nonce_url(admin_url('themes.php?page=nuee-seed&run=1'), 'nuee_seed')) . '">' . ($left ? 'Lancer / reprendre l’import' : 'Vérifier à nouveau') . '</a> ';
+		echo '<a class="button" href="' . esc_url(wp_nonce_url(admin_url('themes.php?page=nuee-seed&run=1&reset=1'), 'nuee_seed')) . '">Tout réimporter (ce qui manque)</a></p></div>';
+	});
+});
+add_action('admin_notices', function () {
+	if (!current_user_can('manage_options') || (isset($_GET['page']) && $_GET['page'] === 'nuee-seed')) return;
+	$left = nuee_seed_left();
+	if (!$left) return;
+	echo '<div class="notice notice-info"><p><strong>nuée :</strong> le contenu d’origine n’est pas encore entièrement importé (' . $left . ' éléments restants). <a class="button button-primary" href="' . esc_url(wp_nonce_url(admin_url('themes.php?page=nuee-seed&run=1'), 'nuee_seed')) . '">Terminer l’import</a></p></div>';
+});
+
+/* ---------------------------------------------------------------- Candidatures (formulaire « Postuler ») */
+
+add_action('init', function () {
+	register_post_type('candidature', ['public' => false, 'show_ui' => true, 'show_in_rest' => false, 'menu_icon' => 'dashicons-portfolio', 'menu_position' => 9,
+		'labels' => nuee_labels('Candidature', 'Candidatures', 'une candidature'), 'supports' => ['title'], 'capability_type' => 'post', 'capabilities' => ['create_posts' => 'do_not_allow'], 'map_meta_cap' => true]);
+});
+
+// dossier privé : les fichiers ne sont jamais accessibles par URL publique
+function nuee_cv_dir() {
+	$u = wp_upload_dir(); $dir = trailingslashit($u['basedir']) . 'nuee-candidatures';
+	if (!is_dir($dir)) { wp_mkdir_p($dir); }
+	if (!file_exists($dir . '/.htaccess')) @file_put_contents($dir . '/.htaccess', "Require all denied\nDeny from all\n");
+	if (!file_exists($dir . '/index.php')) @file_put_contents($dir . '/index.php', '<?php // silence');
+	return $dir;
+}
+
+function nuee_apply_handler() {
+	// pages mises en cache : le jeton peut avoir expiré pour un visiteur anonyme (protégé par le pot de miel et la limite par IP)
+	if (is_user_logged_in() && !wp_verify_nonce($_POST['nonce'] ?? '', 'nuee_apply')) wp_send_json_error(['msg' => 'session'], 403);
+	$f = function ($k) { return sanitize_text_field(wp_unslash($_POST[$k] ?? '')); };
+	$prenom = $f('prenom'); $nom = $f('nom'); $email = sanitize_email(wp_unslash($_POST['email'] ?? ''));
+	if (!$prenom || !$nom || !is_email($email)) wp_send_json_error(['msg' => 'champs'], 400);
+	$ip = $_SERVER['REMOTE_ADDR'] ?? ''; $key = 'nuee_ap_' . md5($ip);
+	if ((int) get_transient($key) >= 5) wp_send_json_error(['msg' => 'limite'], 429);
+	set_transient($key, (int) get_transient($key) + 1, HOUR_IN_SECONDS);
+	$allowed = ['pdf', 'doc', 'docx', 'odt', 'rtf', 'txt', 'jpg', 'jpeg', 'png', 'webp', 'zip'];
+	$dir = nuee_cv_dir(); $sub = gmdate('Y-m') . '-' . wp_generate_password(12, false); wp_mkdir_p($dir . '/' . $sub);
+	$saved = []; $total = 0;
+	foreach (['cv' => 'CV', 'lettre' => 'Lettre de motivation', 'portfolio' => 'Portfolio', 'autres' => 'Autre document'] as $field => $label) {
+		if (empty($_FILES[$field]['name'])) continue;
+		$names = (array) $_FILES[$field]['name'];
+		foreach ($names as $i => $name) {
+			$tmp = ((array) $_FILES[$field]['tmp_name'])[$i] ?? ''; $size = (int) (((array) $_FILES[$field]['size'])[$i] ?? 0);
+			if (!$tmp || !is_uploaded_file($tmp)) continue;
+			$ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+			if (!in_array($ext, $allowed, true) || $size > 10 * MB_IN_BYTES) continue;
+			$total += $size; if ($total > 25 * MB_IN_BYTES) break 2;
+			$clean = sanitize_file_name(pathinfo($name, PATHINFO_FILENAME)) . '.' . $ext;
+			if (move_uploaded_file($tmp, $dir . '/' . $sub . '/' . $clean)) $saved[] = ['label' => $label, 'file' => $sub . '/' . $clean, 'name' => $name];
+		}
+	}
+	if (!array_filter($saved, function ($s) { return $s['label'] === 'CV'; })) wp_send_json_error(['msg' => 'cv'], 400);
+	$job = $f('job_title') ?: 'Candidature';
+	$id = wp_insert_post(['post_type' => 'candidature', 'post_status' => 'private', 'post_title' => $prenom . ' ' . $nom . ' — ' . $job]);
+	if (!$id || is_wp_error($id)) wp_send_json_error(['msg' => 'save'], 500);
+	foreach (['prenom' => $prenom, 'nom' => $nom, 'email' => $email, 'tel' => $f('tel'), 'lien' => esc_url_raw(wp_unslash($_POST['lien'] ?? '')), 'poste' => $job, 'poste_id' => $f('job')] as $k => $v) update_post_meta($id, $k, $v);
+	update_post_meta($id, 'message', sanitize_textarea_field(wp_unslash($_POST['message'] ?? '')));
+	update_post_meta($id, 'fichiers', $saved);
+	$to = get_option('nuee_jobs_email') ?: 'info@nuee.ch';
+	$body = "Nouvelle candidature : $job\n\n$prenom $nom\n$email\n" . $f('tel') . "\n" . get_post_meta($id, 'lien', true) . "\n\n" . get_post_meta($id, 'message', true) . "\n\nDossier et pièces jointes : " . admin_url('post.php?post=' . $id . '&action=edit');
+	wp_mail($to, 'Candidature — ' . $job . ' — ' . $prenom . ' ' . $nom, $body, ['Reply-To: ' . $prenom . ' ' . $nom . ' <' . $email . '>']);
+	// accusé de réception au candidat
+	$names = implode("\n", array_map(function ($s) { return '— ' . $s['label'] . ' : ' . $s['name']; }, $saved));
+	$conf = "Bonjour $prenom,\n\nMerci pour votre candidature « $job ». Nous avons bien reçu votre dossier :\n\n$names\n\nNous lisons chaque candidature et revenons vers vous sous deux semaines, quelle que soit la réponse.\n\nÀ bientôt,\nL’équipe nuée\n" . home_url('/') . "\n\n—\nVotre dossier est conservé le temps du recrutement (12 mois maximum). Pour le faire supprimer plus tôt, répondez simplement à cet email.";
+	wp_mail($email, 'Votre candidature chez nuée — ' . $job, $conf, ['Reply-To: nuée <' . $to . '>']);
+	wp_send_json_success(['id' => $id]);
+}
+add_action('wp_ajax_nuee_apply', 'nuee_apply_handler');
+add_action('wp_ajax_nopriv_nuee_apply', 'nuee_apply_handler');
+
+// téléchargement réservé aux administrateurs
+add_action('admin_post_nuee_cv', function () {
+	if (!current_user_can('edit_posts') || !wp_verify_nonce($_GET['_wpnonce'] ?? '', 'nuee_cv')) wp_die('Accès refusé', 403);
+	$rel = wp_unslash($_GET['f'] ?? ''); if (strpos($rel, '..') !== false) wp_die('Fichier invalide', 400);
+	$path = nuee_cv_dir() . '/' . $rel; if (!is_file($path)) wp_die('Fichier introuvable', 404);
+	nocache_headers(); header('Content-Type: ' . (wp_check_filetype($path)['type'] ?: 'application/octet-stream'));
+	header('Content-Disposition: attachment; filename="' . basename($path) . '"'); header('Content-Length: ' . filesize($path)); readfile($path); exit;
+});
+
+// fiche candidature dans l'admin
+add_action('add_meta_boxes_candidature', function () {
+	add_meta_box('nuee_cand', 'Dossier', function ($post) {
+		$g = function ($k) use ($post) { return esc_html(get_post_meta($post->ID, $k, true)); };
+		echo '<table class="form-table"><tr><th>Poste</th><td>' . $g('poste') . '</td></tr><tr><th>Nom</th><td>' . $g('prenom') . ' ' . $g('nom') . '</td></tr>';
+		echo '<tr><th>Email</th><td><a href="mailto:' . $g('email') . '">' . $g('email') . '</a></td></tr><tr><th>Téléphone</th><td>' . $g('tel') . '</td></tr>';
+		$l = get_post_meta($post->ID, 'lien', true); echo '<tr><th>Lien</th><td>' . ($l ? '<a href="' . esc_url($l) . '" target="_blank" rel="noopener">' . esc_html($l) . '</a>' : '—') . '</td></tr>';
+		echo '<tr><th>Message</th><td>' . nl2br($g('message')) . '</td></tr><tr><th>Fichiers</th><td>';
+		foreach ((array) get_post_meta($post->ID, 'fichiers', true) as $f) echo '<p><strong>' . esc_html($f['label']) . '</strong> — <a class="button" href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=nuee_cv&f=' . rawurlencode($f['file'])), 'nuee_cv')) . '">Télécharger ' . esc_html($f['name']) . '</a></p>';
+		echo '</td></tr></table>';
+	}, 'candidature', 'normal', 'high');
+});
+add_filter('manage_candidature_posts_columns', function ($c) { return ['cb' => $c['cb'], 'title' => 'Candidat · poste', 'email' => 'Email', 'date' => 'Reçue le']; });
+add_action('manage_candidature_posts_custom_column', function ($col, $id) { if ($col === 'email') echo esc_html(get_post_meta($id, 'email', true)); }, 10, 2);
+// suppression : on efface aussi les fichiers
+add_action('before_delete_post', function ($id) {
+	if (get_post_type($id) !== 'candidature') return;
+	foreach ((array) get_post_meta($id, 'fichiers', true) as $f) { $path = nuee_cv_dir() . '/' . $f['file']; if (is_file($path)) @unlink($path); @rmdir(dirname($path)); }
+});
+
+add_action('admin_init', function () {
+	if (get_option('nuee_jobs_details_v1')) return;
+	$d = json_decode((string) @file_get_contents(get_template_directory() . '/seed/seed.json'), true);
+	foreach (($d['jobs'] ?? []) as $j) {
+		$ex = get_posts(['post_type' => 'offre', 'title' => $j['title'], 'numberposts' => 1, 'post_status' => 'any', 'suppress_filters' => true]);
+		if (!$ex) continue;
+		foreach (['intro', 'missions', 'profil', 'offre'] as $k) if (!get_post_meta($ex[0]->ID, $k, true) && !empty($j[$k])) nuee_set($ex[0]->ID, $k, $j[$k]);
+	}
+	update_option('nuee_jobs_details_v1', 1);
+});
+
+// Chaque projet reçoit une section « Chiffres clés » à 3 cartes (vides = non affichées), à remplir par Nuée
+add_action('admin_init', function () {
+	if (get_option('nuee_chiffres_v3')) return;
+	$empty = ['blockName' => 'nuee/chiffres', 'attrs' => ['label' => 'Résultats', 'items' => [['v' => '', 'l' => ''], ['v' => '', 'l' => ''], ['v' => '', 'l' => '']]], 'innerBlocks' => [], 'innerHTML' => '', 'innerContent' => []];
+	foreach (get_posts(['post_type' => 'projet', 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true]) as $p) {
+		if (strpos($p->post_content, 'wp:nuee/chiffres') !== false) continue;
+		$blocks = parse_blocks($p->post_content); $at = count($blocks);
+		foreach ($blocks as $k => $b) if (in_array($b['blockName'], ['nuee/defi', 'nuee/image'], true)) $at = $k + 1;
+		array_splice($blocks, $at, 0, [$empty]);
+		wp_update_post(wp_slash(['ID' => $p->ID, 'post_content' => serialize_blocks($blocks)]));
+	}
+	update_option('nuee_chiffres_v3', 1);
+});

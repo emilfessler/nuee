@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nuée — Petits écrans, grandes idées</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #f5f7fc; color: #2c313d; font-family: "Bricolage Grotesque", Helvetica, sans-serif; -webkit-font-smoothing: antialiased; text-wrap: pretty; }
+  a { color: #2c313d; text-decoration: none; }
+  a:hover { color: #6f7ae0; }
+  * { box-sizing: border-box; }
+  @keyframes drift {
+    0% { transform: translate3d(-8%, -6%, 0) scale(1.12); }
+    25% { transform: translate3d(16%, 8%, 0) scale(1.32); }
+    50% { transform: translate3d(42%, -4%, 0) scale(1.18); }
+    75% { transform: translate3d(14%, 10%, 0) scale(1.34); }
+    100% { transform: translate3d(-8%, -6%, 0) scale(1.12); }
+  }
+  @keyframes drift2 {
+    0% { transform: translate3d(8%, 6%, 0) scale(1.26); }
+    25% { transform: translate3d(-16%, -6%, 0) scale(1.12); }
+    50% { transform: translate3d(-42%, 6%, 0) scale(1.3); }
+    75% { transform: translate3d(-14%, -8%, 0) scale(1.16); }
+    100% { transform: translate3d(8%, 6%, 0) scale(1.26); }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: translateY(0); } }
+  /* 2-column wrap of the glass cards: center the orphan third card */
+  @media (min-width: 540px) and (max-width: 880px) {
+    [data-glass-card="3"] { grid-column: 1 / -1; width: calc(50% - clamp(8px, 1vw, 13px)); justify-self: center; }
+  }
+  /* Projet — sous 900px la colonne texte ne peut plus être épinglée à côté des visuels :
+     on la remet dans le flux et on empile les étapes, sinon texte et images se chevauchent */
+  /* Studio — le manifeste repasse sur une colonne en petit écran */
+  @media (max-width: 720px) {
+    [data-studio-copy] { grid-template-columns: 1fr !important; }
+  }
+  @media (max-width: 820px) {
+    [data-team-poster] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    [data-team-poster] > * { grid-area: auto !important; padding-top: 0 !important; }
+  }
+  /* Studio — 4 portraits maxi dans la largeur, 2 en tablette, 1,3 en mobile */
+  @media (max-width: 900px) {
+    [data-team-card] { width: calc((100vw - 1 * clamp(20px, 2.6vw, 44px)) / 2 - 20px) !important; }
+  }
+  @media (max-width: 560px) {
+    [data-team-card] { width: 68vw !important; }
+  }
+  /* Projet — le visuel d'ouverture ne remplit jamais tout l'écran hors desktop */
+  @media (max-height: 900px) {
+    [data-projet-hero] { height: 84svh !important; min-height: 360px !important; }
+  }
+  @media (max-height: 700px) {
+    [data-projet-hero] { height: 76svh !important; min-height: 320px !important; }
+  }
+  @media (max-width: 1024px) {
+    [data-projet-hero] { height: 72svh !important; min-height: 340px !important; }
+  }
+  @media (max-width: 620px) {
+    [data-projet-hero] { height: 66svh !important; min-height: 300px !important; }
+  }
+  @media (max-aspect-ratio: 1/1) {
+    [data-hero-glow] { background: radial-gradient(52% 28% at 50% 40%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 70%) !important; }
+  }
+  @media (max-width: 780px) {
+    [data-book-grid] { grid-template-columns: 1fr !important; min-height: 0 !important; }
+  }
+  @media (max-width: 900px) {
+    [data-info-section] { grid-template-columns: 1fr !important; }
+    [data-info-stack] { position: static !important; height: auto !important; }
+    [data-info-stack] > div { display: flex !important; flex-direction: column; gap: clamp(40px, 8vw, 64px); }
+    [data-info-step] { grid-area: auto !important; opacity: 1 !important; transform: none !important; filter: none !important; pointer-events: auto !important; }
+  }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes growline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes heroParallax { from { transform: translateY(0) scale(1.25); } to { transform: translateY(-45%) scale(1.25); } }
+  @keyframes heroTextParallax { from { transform: translateY(0); opacity: 1; } to { transform: translateY(70vh); opacity: 0; } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes spinslow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+  @keyframes riseBig { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes spinY { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+  @keyframes loaderOut { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+  @keyframes sweepBar {
+    0% { transform: translateX(-160%) rotate(14deg); opacity: 0; }
+    12% { opacity: 1; }
+    82% { opacity: 1; }
+    100% { transform: translateX(420%) rotate(14deg); opacity: 0; }
+  }
+  @keyframes gradSlide { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+  @keyframes wiggle { 0%, 100% { transform: translateY(0) rotate(-0.9deg); } 50% { transform: translateY(-8px) rotate(0.9deg); } }
+  @keyframes loadBar { from { transform: scaleX(0); } to { transform: scaleX(0.88); } }
+</style>
+<script src="./assets/image-slot.js"></script>
+<script src="./assets/glass-3d.js?v=44"></script>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect width="100%" height="100%" fill="#f2f3f7"></rect><text x="50%" y="55%" font-family="Georgia,serif" font-style="italic" font-size="26" text-anchor="middle" fill="#c9cdd8">n</text></svg></template>
+</helmet>
+
+<div data-loader="1" style="position: fixed; inset: 0; z-index: 999; background: #f5f7fc; transition: opacity .5s cubic-bezier(.4,0,.2,1), visibility .5s;">
+  <nuee-3d word="n" spin="1" style="position: absolute; inset: 0; display: block;"></nuee-3d>
+  <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, calc(min(50vw, 50vh) * 0.28 + 30px)); width: min(220px, 40vw); height: 2px; border-radius: 999px; background: rgba(44,49,61,0.14); overflow: hidden;">
+    <div style="width: 100%; height: 100%; border-radius: 999px; background: #2c313d; transform-origin: 0 50%; animation: loadBar 1.1s cubic-bezier(.3,.7,.2,1) both;"></div>
+  </div>
+</div>
+
+<div style="position: relative; overflow-x: clip;">
+
+  <header data-header="1" style="position: fixed; top: 14px; left: 0; right: 0; z-index: 90; display: flex; align-items: center; justify-content: space-between; gap: 24px; width: min(1240px, calc(100% - clamp(20px, 4vw, 48px))); margin: 0 auto; padding: 10px 10px 10px clamp(16px, 3vw, 26px); border-radius: 999px; flex-wrap: wrap; row-gap: 8px; backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s ease; will-change: transform;">
+    <img onClick="{{ goHome }}" src="assets/nuee-wordmark-dark.png" alt="nuée" style="cursor: pointer; display: block; height: clamp(17px, 2vw, 22px); width: auto; color: transparent; font-size: 0; transform-origin: left center; transition: transform .35s cubic-bezier(.2,.8,.2,1);" style-hover="transform: scale(1.05);">
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+    <nav style="display: flex; align-items: center; gap: clamp(14px, 2.2vw, 34px); font-size: clamp(13px, 1.15vw, 15px); letter-spacing: -0.01em;">
+      <div data-navpills="1" onMouseLeave="{{ navLeave }}" style="position: relative; display: flex; align-items: center; gap: clamp(6px, 1.2vw, 18px);">
+        <div data-navpill="1" style="position: absolute; top: 0; left: 0; height: 100%; border-radius: 999px; background: linear-gradient(180deg, #ffffff 0%, #f7f8fc 100%); border: 1px solid #ffffff; box-shadow: 0 6px 14px rgba(44,49,61,0.14), 0 1px 3px rgba(44,49,61,0.10), inset 0 1px 0 #fff; opacity: 0; pointer-events: none; transition: transform .42s cubic-bezier(.2,.85,.2,1), width .42s cubic-bezier(.2,.85,.2,1), opacity .3s ease;"></div>
+        <div data-np="home" onClick="{{ goHome }}" onMouseEnter="{{ navHover }}" style="position: relative; z-index: 1; cursor: pointer; padding: 9px 17px; border-radius: 999px; font-weight: {{ navHomeFw }}; color: {{ navHomeFg }}; transition: color .3s ease;" style-hover="color: #2c313d;">Accueil</div>
+        <div data-np="approche" onClick="{{ goApproche }}" onMouseEnter="{{ navHover }}" style="position: relative; z-index: 1; cursor: pointer; padding: 9px 17px; border-radius: 999px; font-weight: {{ navApprocheFw }}; color: {{ navApprocheFg }}; transition: color .3s ease;" style-hover="color: #2c313d;">Approche</div>
+        <div data-np="travaux" onClick="{{ goTravaux }}" onMouseEnter="{{ navHover }}" style="position: relative; z-index: 1; cursor: pointer; padding: 9px 17px; border-radius: 999px; font-weight: {{ navTravauxFw }}; color: {{ navTravauxFg }}; transition: color .3s ease;" style-hover="color: #2c313d;">Réalisations</div>
+        <div data-np="studio" onClick="{{ goStudio }}" onMouseEnter="{{ navHover }}" style="position: relative; z-index: 1; cursor: pointer; padding: 9px 17px; border-radius: 999px; font-weight: {{ navStudioFw }}; color: {{ navStudioFg }}; transition: color .3s ease;" style-hover="color: #2c313d;">Studio</div>
+        <div data-np="jobs" onClick="{{ goJobs }}" onMouseEnter="{{ navHover }}" style="position: relative; z-index: 1; cursor: pointer; padding: 9px 17px; border-radius: 999px; font-weight: {{ navJobsFw }}; color: {{ navJobsFg }}; transition: color .3s ease;" style-hover="color: #2c313d;">Jobs</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 6px; padding-left: 4px; border-left: 1px solid rgba(44,49,61,0.14); margin-left: 2px;">
+        <a href="https://www.instagram.com/" style="display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(44,49,61,0.16); font-size: 11px; letter-spacing: 0.02em; color: #4c525f; transition: background .25s ease, color .25s ease;" style-hover="background: #2c313d; color: #fff; border-color: #2c313d;"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg></a>
+        <a href="https://www.linkedin.com/" style="display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(44,49,61,0.16); font-size: 11px; letter-spacing: 0.02em; color: #4c525f; transition: background .25s ease, color .25s ease;" style-hover="background: #2c313d; color: #fff; border-color: #2c313d;"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M4.9 3.5a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2zM3.2 9.3h3.4V21H3.2V9.3zm5.6 0h3.3v1.6h.05c.46-.83 1.6-1.7 3.28-1.7 3.5 0 4.15 2.2 4.15 5.05V21h-3.45v-5.1c0-1.22-.02-2.78-1.75-2.78-1.76 0-2.03 1.32-2.03 2.7V21H8.8V9.3z"></path></svg></a>
+        <a href="https://www.tiktok.com/" style="display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(44,49,61,0.16); font-size: 11px; letter-spacing: 0.02em; color: #4c525f; transition: background .25s ease, color .25s ease;" style-hover="background: #2c313d; color: #fff; border-color: #2c313d;"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M14.1 3h2.6c.18 1.5.98 2.83 2.16 3.66.75.53 1.65.85 2.62.9v2.63a7.9 7.9 0 0 1-4.62-1.6v6.34a5.94 5.94 0 1 1-5.94-5.94c.3 0 .6.02.89.07v2.72a3.28 3.28 0 1 0 2.29 3.13V3z"></path></svg></a>
+      </div>
+      <div onClick="{{ goContact }}" style="cursor: pointer; padding: 9px clamp(13px, 1.6vw, 20px); border-radius: 999px; background: rgba(203,221,253,0.55); border: 1px solid rgba(255,255,255,0.85); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); color: #26324d; font-size: clamp(12px, 1.1vw, 14px); white-space: nowrap; transition: background .25s ease, color .25s ease, transform .3s cubic-bezier(.2,.8,.2,1);" style-hover="color: #fff; background-image: linear-gradient(110deg, rgba(120,162,246,0.75) 0%, rgba(58,110,226,0.98) 50%, rgba(120,162,246,0.75) 100%); background-size: 220% 100%; animation: gradSlide 3.2s linear infinite; transform: scale(1.06);">Parler à un expert</div>
+    </nav>
+    </sc-if>
+    <sc-if value="{{ isMobile }}">
+    <div onClick="{{ toggleMenu }}" style="cursor: pointer; width: 44px; height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border-radius: 999px;">
+      <div style="width: 20px; height: 1.5px; border-radius: 2px; background: #2c313d; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s ease; transform: {{ burgerTop }};"></div>
+      <div style="width: 20px; height: 1.5px; border-radius: 2px; background: #2c313d; transition: opacity .25s ease; opacity: {{ burgerMidOpacity }};"></div>
+      <div style="width: 20px; height: 1.5px; border-radius: 2px; background: #2c313d; transition: transform .35s cubic-bezier(.2,.8,.2,1); transform: {{ burgerBottom }};"></div>
+    </div>
+    </sc-if>
+  </header>
+
+  <sc-if value="{{ booking }}">
+  <div onClick="{{ closeBooking }}" style="position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: clamp(12px, 3vw, 40px); background: rgba(28,32,42,0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fadein .28s ease both; overflow: auto;">
+    <div onClick="{{ stopProp }}" style="position: relative; width: 100%; max-width: 1000px; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 40px 120px rgba(20,23,32,0.35); animation: riseBig .5s cubic-bezier(.2,.8,.2,1) both;">
+      <div onClick="{{ closeBooking }}" style="position: absolute; top: 16px; right: 16px; z-index: 3; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; background: rgba(44,49,61,0.06); color: #5b6272; font-size: 15px; line-height: 1; transition: background .25s ease, color .25s ease;" style-hover="background: #2c313d; color: #fff;">✕</div>
+
+      <div data-book-grid="1" style="display: grid; grid-template-columns: 0.85fr 1.15fr; min-height: 560px;">
+
+        <div style="display: flex; flex-direction: column; border-right: 1px solid rgba(44,49,61,0.1);">
+          <div style="display: flex; align-items: center; justify-content: center; padding: clamp(30px, 4vw, 46px) 32px; background: linear-gradient(135deg, #dfe8fb 0%, #f4f2fc 52%, #fbe4f2 100%);">
+            <img src="assets/nuee-wordmark-dark.png" alt="nuée" style="display: block; height: 40px; width: auto;">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 18px; padding: clamp(24px, 3vw, 34px) clamp(24px, 3vw, 34px) clamp(24px, 3vw, 34px);">
+            <div>
+              <div style="font-size: 14px; color: #8d93a3;">Romain Rousseau</div>
+              <h3 style="margin: 4px 0 0; font-size: clamp(22px, 2.2vw, 28px); font-weight: 500; letter-spacing: -0.03em; color: #2c313d;">Parler à un·e expert·e</h3>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #5b6272;">
+              <div style="display: flex; align-items: center; gap: 10px;"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2c313d;"></span>30 minutes</div>
+              <div style="display: flex; align-items: center; gap: 10px;"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #b7c4e8;"></span>Visioconférence · lien envoyé à la confirmation</div>
+            </div>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #5b6272;">Réservez un appel avec nos expert·es en marketing digital. Sur la base des premières informations fournies, ils vous feront des recommandations concrètes pour la réussite de votre projet.</p>
+            <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 18px; font-size: 12px; color: #8d93a3;">
+              <span style="cursor: pointer; border-bottom: 1px solid rgba(141,147,163,0.4);">Cookies</span>
+              <span style="cursor: pointer; border-bottom: 1px solid rgba(141,147,163,0.4);">Confidentialité</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; padding: clamp(26px, 3.2vw, 40px) clamp(24px, 3.2vw, 40px);">
+          <sc-if value="{{ bookDone }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; min-height: 420px;">
+              <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3;">C'est noté</div>
+              <h3 style="margin: 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 500; letter-spacing: -0.03em; color: #2c313d; text-wrap: pretty;">On se parle {{ bookRecap }}.</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5b6272;">Une confirmation et le lien de visioconférence arrivent par e-mail dans quelques instants.</p>
+              <div onClick="{{ closeBooking }}" style="margin-top: 8px; cursor: pointer; padding: 14px 28px; border-radius: 999px; background: #2c313d; color: #fff; font-size: 15px; transition: background .25s ease;" style-hover="background: #6f7ae0;">Fermer</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ booking }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: clamp(18px, 2.4vw, 26px);">
+            <h4 style="margin: 0; font-size: clamp(18px, 1.8vw, 22px); font-weight: 500; letter-spacing: -0.02em; color: #2c313d;">Sélectionnez la date et l'heure</h4>
+
+            <div style="display: flex; align-items: center; justify-content: center; gap: 22px;">
+              <div onClick="{{ bookPrev }}" style="cursor: pointer; user-select: none; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #2c313d; font-size: 16px; opacity: {{ bookPrevOpacity }}; transition: background .2s ease;" style-hover="background: rgba(44,49,61,0.07);">‹</div>
+              <div style="min-width: 170px; text-align: center; font-size: 15px; color: #2c313d;">{{ bookMonthLabel }}</div>
+              <div onClick="{{ bookNext }}" style="cursor: pointer; user-select: none; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #2c313d; font-size: 16px; transition: background .2s ease;" style-hover="background: rgba(44,49,61,0.07);">›</div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;">
+              <sc-for list="{{ bookWeekdays }}" as="w" hint-placeholder-count="7">
+                <div style="text-align: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 0.06em; color: #9aa0b0; padding-bottom: 4px;">{{ w.n }}</div>
+              </sc-for>
+              <sc-for list="{{ bookCells }}" as="c" hint-placeholder-count="35">
+                <div onClick="{{ c.pick }}" style="aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 14px; font-variant-numeric: tabular-nums; background: {{ c.bg }}; color: {{ c.color }}; font-weight: {{ c.weight }}; cursor: {{ c.cursor }}; transition: transform .2s cubic-bezier(.2,.8,.2,1), background .2s ease;" style-hover="transform: scale(1.08);">{{ c.label }}</div>
+              </sc-for>
+            </div>
+
+            <sc-if value="{{ bookHasDay }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 4px; border-top: 1px solid rgba(44,49,61,0.1);">
+                <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8d93a3; padding-top: 12px;">{{ bookDayLabel }}</div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px;">
+                  <sc-for list="{{ bookSlots }}" as="s" hint-placeholder-count="8">
+                    <div onClick="{{ s.pick }}" style="cursor: pointer; text-align: center; padding: 11px 0; border-radius: 12px; font-size: 14px; font-variant-numeric: tabular-nums; background: {{ s.bg }}; color: {{ s.color }}; border: {{ s.border }}; transition: transform .2s cubic-bezier(.2,.8,.2,1), background .2s ease;" style-hover="transform: translateY(-2px);">{{ s.label }}</div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: auto; padding-top: 6px;">
+              <div style="font-size: 12px; color: #8d93a3;">Fuseau · Europe centrale (CET)</div>
+              <div onClick="{{ bookConfirm }}" style="padding: 13px 28px; border-radius: 999px; font-size: 15px; color: #fff; background: {{ bookConfirmBg }}; cursor: {{ bookConfirmCursor }}; transition: background .25s ease;">Confirmer</div>
+            </div>
+          </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ menuOpen }}">
+  <div style="position: fixed; inset: 0; z-index: 95; display: flex; flex-direction: column; padding: clamp(20px, 6vw, 40px) clamp(20px, 6vw, 40px) clamp(28px, 8vw, 48px); background: linear-gradient(150deg, #cbdcfb 0%, #f0f1fd 45%, #fbd4e9 100%); animation: fadein .25s ease both;">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 6px;">
+      <img onClick="{{ goHome }}" src="assets/nuee-wordmark-dark.png" alt="nuée" style="cursor: pointer; display: block; height: 22px; width: auto; color: transparent; font-size: 0;">
+      <div onClick="{{ toggleMenu }}" style="cursor: pointer; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 30px; line-height: 1; color: #2c313d;">×</div>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(6px, 2vw, 14px);">
+      <div onClick="{{ goApproche }}" style="cursor: pointer; font-size: clamp(40px, 13vw, 72px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.04; color: #2c313d; -webkit-text-stroke: 0px #2c313d; transition: color .3s ease, -webkit-text-stroke .3s ease; animation: rise .5s .04s cubic-bezier(.2,.8,.2,1) both;" style-hover="color: transparent; -webkit-text-stroke: 1.5px #2c313d;">Approche</div>
+      <div onClick="{{ goTravaux }}" style="cursor: pointer; font-size: clamp(40px, 13vw, 72px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.04; color: #2c313d; -webkit-text-stroke: 0px #2c313d; transition: color .3s ease, -webkit-text-stroke .3s ease; animation: rise .5s .1s cubic-bezier(.2,.8,.2,1) both;" style-hover="color: transparent; -webkit-text-stroke: 1.5px #2c313d;">Réalisations</div>
+      <div onClick="{{ goStudio }}" style="cursor: pointer; font-size: clamp(40px, 13vw, 72px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.04; color: #2c313d; -webkit-text-stroke: 0px #2c313d; transition: color .3s ease, -webkit-text-stroke .3s ease; animation: rise .5s .16s cubic-bezier(.2,.8,.2,1) both;" style-hover="color: transparent; -webkit-text-stroke: 1.5px #2c313d;">Studio</div>
+      <div onClick="{{ goContact }}" style="cursor: pointer; font-size: clamp(40px, 13vw, 72px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.04; color: #2c313d; -webkit-text-stroke: 0px #2c313d; transition: color .3s ease, -webkit-text-stroke .3s ease; animation: rise .5s .22s cubic-bezier(.2,.8,.2,1) both;" style-hover="color: transparent; -webkit-text-stroke: 1.5px #2c313d;">Contact</div>
+    </div>
+    <div onClick="{{ openBooking }}" style="cursor: pointer; text-align: center; padding: 20px; border-radius: 999px; background: #2c313d; color: #fff; font-size: 17px;">Parler à un expert</div>
+  </div>
+  </sc-if>
+
+  <!-- ————————————————— ACCUEIL ————————————————— -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Accueil">
+
+    <section data-hero="1" style="position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: linear-gradient(118deg, #cbdcfb 0%, #eef1fd 34%, #f8e6f4 62%, #fbd4e9 100%);">
+      <div data-orb-wrap="1" data-depth="70" style="position: absolute; inset: 0; will-change: transform; transition: transform .5s cubic-bezier(.2,.8,.2,1);">
+        <div style="position: absolute; inset: -20%; background: radial-gradient(46% 44% at 22% 28%, rgba(178,205,252,0.95) 0%, rgba(178,205,252,0) 68%);"></div>
+      </div>
+      <div data-orb-wrap="1" data-depth="-110" style="position: absolute; inset: 0; will-change: transform; transition: transform .7s cubic-bezier(.2,.8,.2,1);">
+        <div style="position: absolute; inset: -20%; background: radial-gradient(48% 46% at 78% 22%, rgba(255,214,236,0.95) 0%, rgba(255,214,236,0) 70%);"></div>
+      </div>
+      <div data-orb-wrap="1" data-depth="45" style="position: absolute; inset: 0; will-change: transform; transition: transform .9s cubic-bezier(.2,.8,.2,1);">
+        <div style="position: absolute; inset: -20%; background: radial-gradient(40% 38% at 60% 78%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 72%);"></div>
+      </div>
+
+
+      <div style="position: relative; z-index: 2; display: flex; align-items: center; gap: clamp(10px, 2vw, 22px); padding: clamp(124px, 16vh, 170px) clamp(18px, 5vw, 64px) clamp(8px, 2vh, 22px); color: #3d4351; font-size: clamp(13px, 1.5vw, 24px); letter-spacing: -0.01em;">
+        <span style="animation: fadein 1.2s .1s both;">Petits écrans</span>
+        <span style="flex: 1; height: 1px; background: rgba(52,58,71,0.26); transform-origin: left; animation: growline 1.6s .25s cubic-bezier(.2,.8,.2,1) both;"></span>
+        <span style="animation: fadein 1.2s .5s both;">Grandes idées</span>
+      </div>
+
+      <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; gap: clamp(18px, 3vh, 26px); padding: clamp(18px, 5vh, 70px) 20px 0; animation: rise 1.1s .35s cubic-bezier(.2,.8,.2,1) both;">
+        <h1 style="margin: 0; max-width: min(92vw, 15ch); font-size: clamp(30px, 2.6vw + 22px, 72px); font-weight: 500; line-height: 1.04; letter-spacing: -0.04em; color: #ffffff;">Des contenus que l'audience choisit de regarder.</h1>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+          <div onClick="{{ goTravaux }}" style="cursor: pointer; padding: 12px clamp(18px, 2vw, 26px); border-radius: 999px; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); font-size: clamp(14px, 0.4vw + 12px, 16px); color: #343a47;" style-hover="background: #fff;">Voir les réalisations</div>
+          <div onClick="{{ goApproche }}" style="cursor: pointer; padding: 12px clamp(18px, 2vw, 26px); border-radius: 999px; border: 1px solid rgba(52,58,71,0.22); font-size: clamp(14px, 0.4vw + 12px, 16px); color: #343a47;" style-hover="border-color: #343a47;">La méthode Valuence</div>
+        </div>
+      </div>
+
+      <div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;">
+        <div style="position: absolute; inset: 0; background: radial-gradient(42% 30% at 50% 52%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 70%); animation: fadein 1.6s .15s both;" data-hero-glow="1"></div><div style="width: 100%; height: 100%; animation: fadein 1.6s .15s both;">
+          <x-import component-from-global-scope="nuee-3d" from="./assets/nuee-3d.js?v=55" style="display: block; width: 100%; height: 100%;" hint-size="100%,100%"></x-import>
+        </div>
+      </div>
+    </section>
+
+    <section style="position: relative; overflow: hidden; padding: clamp(80px, 12vh, 160px) clamp(20px, 5vw, 64px);">
+      <div style="position: relative; max-width: 1760px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(28px, 6vw, 100px); align-items: start;">
+        <div style="animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 26%;">
+          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: 18px;">01 — Le studio</div>
+          <h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 54px); font-weight: 500; line-height: 1.05; letter-spacing: -0.035em; color: #2c313d;">Un actif médiatique, pas une vidéo de plus.</h2>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 22px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.6; color: #5b6272; animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 30%;">
+          <p style="margin: 0;">nuée est un écosystème créatif et stratégique basé à Lausanne. Nous produisons du contenu natif pour les marques, les médias et les institutions.</p>
+          <p style="margin: 0;">Remplir des feeds sans but ne nous intéresse pas. Chaque projet part d'une analyse stratégique et se juge sur sa capacité à mériter l'attention.</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; margin-top: 12px;">
+            <div style="padding-top: 16px; border-top: 1px solid rgba(44,49,61,0.12);"><div data-count="120" data-prefix="+" style="font-size: clamp(30px, 3vw, 42px); font-weight: 600; letter-spacing: -0.04em; color: #2c313d; font-variant-numeric: tabular-nums;">+120</div><div style="font-size: 14px; color: #7d8493; margin-top: 4px;">productions par an</div></div>
+            <div style="padding-top: 16px; border-top: 1px solid rgba(44,49,61,0.12);"><div data-count="40" data-suffix="M" style="font-size: clamp(30px, 3vw, 42px); font-weight: 600; letter-spacing: -0.04em; color: #2c313d; font-variant-numeric: tabular-nums;">40M</div><div style="font-size: 14px; color: #7d8493; margin-top: 4px;">vues cumulées</div></div>
+            <div style="padding-top: 16px; border-top: 1px solid rgba(44,49,61,0.12);"><div data-count="100" data-suffix="%" style="font-size: clamp(30px, 3vw, 42px); font-weight: 600; letter-spacing: -0.04em; color: #2c313d; font-variant-numeric: tabular-nums;">100%</div><div style="font-size: 14px; color: #7d8493; margin-top: 4px;">digital natif</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="position: relative; padding: clamp(60px, 9vh, 120px) clamp(20px, 5vw, 64px) clamp(80px, 12vh, 150px); background: linear-gradient(180deg, #f5f7fc 0%, rgba(245,247,252,0) 22%, rgba(245,247,252,0) 78%, #f5f7fc 100%), linear-gradient(160deg, #e9effc 0%, #f6f2fb 52%, #fbeaf4 100%);">
+      <glass-3d style="display: block; position: absolute; inset: 0 0 -140px 0; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 130px), transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 130px), transparent 100%);"></glass-3d>
+      <div style="position: relative; max-width: 1760px; margin: 0 auto;">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: clamp(32px, 5vh, 62px);">
+          <h2 style="margin: 0; font-size: clamp(28px, 3.2vw, 46px); font-weight: 500; letter-spacing: -0.035em; color: #2c313d;">Ce que nous faisons</h2>
+          <div onClick="{{ goApproche }}" style="cursor: pointer; font-size: 15px; color: #5b6272; border-bottom: 1px solid rgba(91,98,114,0.4); padding-bottom: 2px;" style-hover="color: #2c313d;">Notre approche →</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(16px, 2vw, 26px); align-items: start;">
+
+          <div data-glass-card="1" style="position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(340px, 56vw, 440px); padding: 34px 32px 36px;">
+            <div style="position: relative;">
+              <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 0.12em; color: rgba(44,49,61,0.35); margin-bottom: 14px;">01</div>
+              <h3 style="margin: 0 0 10px; font-size: 21px; font-weight: 500; letter-spacing: -0.025em; color: #2c313d;">Production de contenu natif</h3>
+              <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5b6272;">De l'idée à la diffusion. Vertical, horizontal, documentaire, série. Un format choisi pour un usage, jamais l'inverse.</p>
+            </div>
+          </div>
+
+          <div data-glass-card="2" style="position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(340px, 56vw, 440px); padding: 34px 32px 36px;">
+            <div style="position: relative;">
+              <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 0.12em; color: rgba(44,49,61,0.35); margin-bottom: 14px;">02</div>
+              <h3 style="margin: 0 0 10px; font-size: 21px; font-weight: 500; letter-spacing: -0.025em; color: #2c313d;">Gestion de vos réseaux</h3>
+              <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5b6272;">Stratégie, production mutualisée, diffusion, analyse. De la qualité à grande échelle, avec des coûts maîtrisés.</p>
+            </div>
+          </div>
+
+          <div data-glass-card="3" style="position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(340px, 56vw, 440px); padding: 34px 32px 36px;">
+            <div style="position: relative;">
+              <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 0.12em; color: rgba(44,49,61,0.35); margin-bottom: 14px;">03</div>
+              <h3 style="margin: 0 0 10px; font-size: 21px; font-weight: 500; letter-spacing: -0.025em; color: #2c313d;">Campagnes d'influence</h3>
+              <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5b6272;">Accès aux meilleurs talents de Suisse romande et de la francophonie. Des collaborations calibrées sur des données.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section style="position: relative; padding: clamp(80px, 12vh, 150px) 0; overflow: hidden;">
+      <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px);">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: clamp(32px, 5vh, 56px);">
+          <h2 style="margin: 0; font-size: clamp(28px, 3.2vw, 46px); font-weight: 500; letter-spacing: -0.035em; color: #2c313d;">Quelques réalisations</h2>
+          <div onClick="{{ goTravaux }}" style="cursor: pointer; font-size: 15px; color: #5b6272; border-bottom: 1px solid rgba(91,98,114,0.4); padding-bottom: 2px;" style-hover="color: #2c313d;">Tout voir →</div>
+        </div>
+      </div>
+      <div style="position: relative; padding: clamp(24px, 3.5vw, 54px) 0;">
+      <div data-ticker="1" style="position: relative; display: flex; align-items: flex-start; width: max-content;">
+        <div style="display: flex; gap: clamp(14px, 1.8vw, 26px); padding-right: clamp(14px, 1.8vw, 26px);">
+          <sc-for list="{{ featured }}" as="p" hint-placeholder-count="6">
+            <div data-arc-card="1" data-client="{{ p.client }}">
+              <div onClick="{{ goProjet }}" style="cursor: pointer; position: relative; width: clamp(180px, 19vw, 260px); aspect-ratio: 9 / 13; border-radius: 22px; overflow: hidden; background: {{ p.bg }}; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; transition: transform .4s cubic-bezier(.2,.8,.2,1);">
+                <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(40px, 4.4vw, 64px); font-weight: 600; letter-spacing: -0.04em; color: {{ p.mark }};">{{ p.initial }}</div>
+                <div data-card-label="1" style="position: relative; display: flex; flex-direction: column; gap: 2px; opacity: 0; transform: translateY(6px); transition: opacity .35s ease, transform .35s ease;">
+                  <span style="font-size: 14px; color: {{ p.text }};">{{ p.client }}</span>
+                  <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 10px; letter-spacing: 0.06em; color: {{ p.sub }};">{{ p.kind }}</span>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: clamp(14px, 1.8vw, 26px); padding-right: clamp(14px, 1.8vw, 26px);">
+          <sc-for list="{{ featured }}" as="p" hint-placeholder-count="6">
+            <div data-arc-card="1" data-client="{{ p.client }}">
+              <div onClick="{{ goProjet }}" style="cursor: pointer; position: relative; width: clamp(180px, 19vw, 260px); aspect-ratio: 9 / 13; border-radius: 22px; overflow: hidden; background: {{ p.bg }}; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; transition: transform .4s cubic-bezier(.2,.8,.2,1);">
+                <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(40px, 4.4vw, 64px); font-weight: 600; letter-spacing: -0.04em; color: {{ p.mark }};">{{ p.initial }}</div>
+                <div data-card-label="1" style="position: relative; display: flex; flex-direction: column; gap: 2px; opacity: 0; transform: translateY(6px); transition: opacity .35s ease, transform .35s ease;">
+                  <span style="font-size: 14px; color: {{ p.text }};">{{ p.client }}</span>
+                  <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 10px; letter-spacing: 0.06em; color: {{ p.sub }};">{{ p.kind }}</span>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <sc-if value="{{ showLogos }}" hint-placeholder-val="{{ true }}">
+    <section style="padding: clamp(40px, 6vh, 80px) 0 clamp(80px, 13vh, 150px); overflow: hidden;">
+      <div style="max-width: 1240px; margin: 0 auto clamp(40px, 6vh, 64px); padding: 0 clamp(20px, 5vw, 64px);">
+        <h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 54px); font-weight: 500; line-height: 1.05; letter-spacing: -0.035em; color: #2c313d;">Ils nous font confiance</h2>
+      </div>
+      <div style="display: flex; width: max-content; animation: marquee 38s linear infinite reverse;">
+        <div style="display: flex; align-items: center; gap: clamp(40px, 6vw, 90px); padding-right: clamp(40px, 6vw, 90px);">
+          <img src="assets/logo-rts.png" alt="RTS" style="height: 42px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img src="assets/logo-migros.png" alt="Migros" style="height: 38px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img src="assets/logo-bcv.png" alt="BCV" style="height: 42px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img src="assets/logo-20min.png" alt="20 Minutes" style="height: 32px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img src="assets/logo-groupe-mutuel.png" alt="Groupe Mutuel" style="height: 38px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img src="assets/logo-benu.png" alt="Benu" style="height: 35px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img src="assets/logo-ville-geneve.png" alt="Ville de Genève" style="height: 44px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img src="assets/logo-tl.png" alt="TL Lausanne" style="height: 36px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img src="assets/logo-mbf.png" alt="MBF" style="height: 30px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+        </div>
+        <div style="display: flex; align-items: center; gap: clamp(40px, 6vw, 90px); padding-right: clamp(40px, 6vw, 90px);">
+          <img src="assets/logo-rts.png" alt="" style="height: 42px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img src="assets/logo-migros.png" alt="" style="height: 38px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img src="assets/logo-bcv.png" alt="" style="height: 42px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img src="assets/logo-20min.png" alt="" style="height: 32px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img src="assets/logo-groupe-mutuel.png" alt="" style="height: 38px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img src="assets/logo-benu.png" alt="" style="height: 35px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img src="assets/logo-ville-geneve.png" alt="" style="height: 44px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img src="assets/logo-tl.png" alt="" style="height: 36px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img src="assets/logo-mbf.png" alt="" style="height: 30px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <section style="position: relative; overflow: hidden; background: linear-gradient(180deg, #f5f7fc 0%, rgba(245,247,252,0.85) 18%, rgba(245,247,252,0) 45%), linear-gradient(118deg, #cbdcfb 0%, #eef1fd 40%, #fbd4e9 100%);">
+      <div style="position: absolute; inset: -30%; background: radial-gradient(40% 40% at 30% 30%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%); animation: drift 24s ease-in-out infinite; -webkit-mask-image: linear-gradient(180deg, transparent 18%, #000 45%); mask-image: linear-gradient(180deg, transparent 18%, #000 45%);"></div>
+      <div data-parallax-x="-0.18" style="position: absolute; bottom: 0; left: 8%; width: min(330px, 30vw); height: 40%; pointer-events: none; z-index: 0; will-change: transform;">
+        <img src="assets/n-glass-trim.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 1;" />
+        <div style="position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: url(assets/n-glass-trim.png); mask-image: url(assets/n-glass-trim.png); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-position: 50% 100%; mask-position: 50% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;">
+          <div style="position: absolute; top: -50%; left: 0; width: 26%; height: 200%; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); animation: sweepBar 5s cubic-bezier(.45,0,.55,1) infinite; mix-blend-mode: screen;"></div>
+        </div>
+      </div>
+      <div style="position: relative; padding: clamp(48px, 9vw, 110px) clamp(24px, 5vw, 80px); max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(30px, 5vw, 80px); align-items: start;">
+        <div data-inview="1" style="display: flex; flex-direction: column; gap: clamp(24px, 3.5vh, 38px); opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1);">
+          <div style="display: flex; align-items: center; gap: 9px;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #6f7ae0;"></span>
+            <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(52,58,71,0.7);">Travailler avec nuée</span>
+          </div>
+          <div>
+            <h2 style="margin: 0 0 18px; max-width: 18ch; font-size: clamp(30px, 4vw, 60px); font-weight: 500; line-height: 1.03; letter-spacing: -0.04em; color: #343a47; text-wrap: pretty;">Faisons ensemble du vrai contenu.</h2>
+            <p style="margin: 0; max-width: 44ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.6; color: #4c525f;">Dites-nous où vous en êtes — nous revenons sous 48 h ouvrées avec une première lecture, pas un devis automatique.</p>
+          </div>
+          <div onClick="{{ openBooking }}" style="position: relative; z-index: 1; cursor: pointer; align-self: flex-start; padding: 16px 32px; border-radius: 999px; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); color: #2c313d; font-size: 15px; transition: background .25s ease;" style-hover="background: #fff;">Plutôt un appel de 20 minutes →</div>
+        </div>
+        <div data-inview="1" style="padding: clamp(24px, 3vw, 40px); border-radius: 26px; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) .12s, transform .9s cubic-bezier(.2,.8,.2,1) .12s;">
+          <div style="display: flex; flex-direction: column; gap: 18px;">
+            <label style="display: flex; flex-direction: column; gap: 8px;">
+              <span style="font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: #2c313d;">Nom</span>
+              <input name="Nom" type="text" value="{{ formNom }}" onChange="{{ onField }}" placeholder="Nom" style="padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(44,49,61,0.12); background: rgba(255,255,255,0.72); font-family: inherit; font-size: 15px; color: #2c313d; outline: none; transition: border-color .2s ease;" style-focus="border-color: #6f7ae0;" />
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 8px;">
+              <span style="font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: #2c313d;">Entreprise</span>
+              <input name="Entreprise" type="text" value="{{ formEntreprise }}" onChange="{{ onField }}" placeholder="Entreprise" style="padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(44,49,61,0.12); background: rgba(255,255,255,0.72); font-family: inherit; font-size: 15px; color: #2c313d; outline: none; transition: border-color .2s ease;" style-focus="border-color: #6f7ae0;" />
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 8px;">
+              <span style="font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: #2c313d;">Email</span>
+              <input name="Email" type="email" value="{{ formEmail }}" onChange="{{ onField }}" placeholder="Email" style="padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(44,49,61,0.12); background: rgba(255,255,255,0.72); font-family: inherit; font-size: 15px; color: #2c313d; outline: none; transition: border-color .2s ease;" style-focus="border-color: #6f7ae0;" />
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 8px;">
+              <span style="font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: #2c313d;">Message</span>
+              <textarea name="Message" rows="4" value="{{ formMessage }}" onChange="{{ onField }}" placeholder="Votre objectif en deux lignes" style="padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(44,49,61,0.12); background: rgba(255,255,255,0.72); font-family: inherit; font-size: 15px; color: #2c313d; outline: none; transition: border-color .2s ease; resize: vertical;" style-focus="border-color: #6f7ae0;"></textarea>
+            </label>
+            <div onClick="{{ sendForm }}" style="cursor: pointer; text-align: center; padding: 17px; border-radius: 999px; background: {{ sendBg }}; color: #fff; font-size: 15px; transition: background .25s ease;" style-hover="background: #6f7ae0;">{{ sendLabel }}</div>
+            <div style="font-size: 12px; color: #8d93a3; text-align: center;">{{ sendNote }}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  </sc-if>
+
+  <!-- ————————————————— APPROCHE ————————————————— -->
+  <sc-if value="{{ isApproche }}">
+  <div data-screen-label="Approche">
+
+    <section style="position: relative; overflow: hidden; padding: clamp(120px, 15vh, 170px) clamp(20px, 5vw, 64px) clamp(90px, 14vh, 170px); background: linear-gradient(180deg, rgba(244,246,251,0) 55%, rgba(244,246,251,0.65) 82%, #f4f6fb 100%), linear-gradient(125deg, #dfe8fb 0%, #f3f2fc 50%, #fbe6f3 100%);">
+      <div style="position: absolute; inset: -30%; background: radial-gradient(38% 38% at 70% 30%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 70%); animation: drift2 28s ease-in-out infinite;"></div>
+      <div style="position: relative; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(28px, 6vw, 90px); align-items: start;">
+        <h1 style="margin: 0; font-size: clamp(36px, 5vw, 76px); font-weight: 500; line-height: 1; letter-spacing: -0.045em; color: #343a47; animation: riseBig 1s .1s cubic-bezier(.2,.8,.2,1) both;">Approche &amp; méthodes</h1>
+        <p style="margin: 0; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; color: #5b6272; animation: riseBig 1s .3s cubic-bezier(.2,.8,.2,1) both;">Remplir des feeds sans but ne nous intéresse pas. Chaque production commence par une analyse stratégique : vos messages, vos publics, vos objectifs, traduits en indicateurs de succès tangibles capables de guider la créativité.</p>
+      </div>
+    </section>
+
+    <section data-stack="1" style="position: sticky; top: 0; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh;">
+      <div style="display: flex; align-items: center; padding: 0 8% 4% 6%; background: linear-gradient(200deg, #f4f6fb 0%, #fbfcfe 42%, #ffffff 72%, #f7f9fd 100%);">
+        <div data-reveal="1" style="max-width: 500px; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.00s, transform .9s cubic-bezier(.2,.8,.2,1) 0.00s;">
+          <h2 data-reveal="1" style="margin: 0 0 16px; font-size: clamp(28px, 3vw, 40px); font-weight: 400; letter-spacing: -0.015em; color: #3d4350; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.00s, transform .9s cubic-bezier(.2,.8,.2,1) 0.00s;">La Valuence</h2>
+          <p data-reveal="1" style="margin: 0; font-size: clamp(14px, 1.18vw, 15.5px); line-height: 1.42; color: #4a5160; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.14s, transform .9s cubic-bezier(.2,.8,.2,1) 0.14s;">La performance ne vient pas uniquement de la pression publicitaire,<br>mais de la capacité d'un contenu à mériter l'attention.<br>Nous appelons Valuence le point de rencontre entre la valeur intrinsèque apportée à l'audience et la pertinence stratégique pour le diffuseur.</p>
+        </div>
+      </div>
+
+      <div data-valuence="1" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6% 6% 6% 3%; background: linear-gradient(115deg, #eef1f9 0%, #eef3fb 38%, #f7fafd 70%, #fdfeff 100%);">
+      <div data-valuence-stack="1" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; width: 100%; will-change: transform;">
+        <div data-vt="0" style="display: flex; justify-content: center; width: 100%; will-change: transform;">
+          <div data-reveal="1" style="width: 76%; text-align: center; padding: 0.6em 1em; border-radius: 999px; background: linear-gradient(155deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.22) 100%); border: 1px solid rgba(255,255,255,0.95); box-shadow: 0 14px 30px -16px rgba(60,80,130,0.3), inset 0 1px 0 rgba(255,255,255,0.85); color: #4a5160; font-size: clamp(21px, 2.45vw, 40px); font-weight: 400; letter-spacing: -0.015em; line-height: 1.15; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.00s, transform .9s cubic-bezier(.2,.8,.2,1) 0.00s;">Valeur pour l'audience</div>
+        </div>
+        <div data-vt="1" style="display: flex; justify-content: center; width: 100%; will-change: transform;">
+          <div data-reveal="1" style="width: clamp(54px, 6.2vw, 84px); height: clamp(54px, 6.2vw, 84px); display: flex; align-items: center; justify-content: center; border-radius: 50%; background: linear-gradient(155deg, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.2) 100%); border: 1px solid rgba(255,255,255,0.95); box-shadow: 0 12px 26px -14px rgba(60,80,130,0.3), inset 0 1px 0 rgba(255,255,255,0.85); color: #4a5160; font-size: clamp(26px, 3.4vw, 52px); line-height: 1; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.11s, transform .9s cubic-bezier(.2,.8,.2,1) 0.11s;">×</div>
+        </div>
+        <div data-vt="2" style="display: flex; justify-content: center; width: 100%; will-change: transform;">
+          <div data-reveal="1" style="width: 79%; text-align: center; padding: 0.6em 1em; border-radius: 999px; background: linear-gradient(155deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.22) 100%); border: 1px solid rgba(255,255,255,0.95); box-shadow: 0 14px 30px -16px rgba(60,80,130,0.3), inset 0 1px 0 rgba(255,255,255,0.85); color: #4a5160; font-size: clamp(21px, 2.45vw, 40px); font-weight: 400; letter-spacing: -0.015em; line-height: 1.15; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.22s, transform .9s cubic-bezier(.2,.8,.2,1) 0.22s;">Pertinence stratégique</div>
+        </div>
+        <div data-vt="3" style="display: flex; justify-content: center; width: 100%; will-change: transform;">
+          <div data-reveal="1" style="width: clamp(54px, 6.2vw, 84px); height: clamp(54px, 6.2vw, 84px); display: flex; align-items: center; justify-content: center; border-radius: 50%; background: linear-gradient(155deg, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.2) 100%); border: 1px solid rgba(255,255,255,0.95); box-shadow: 0 12px 26px -14px rgba(60,80,130,0.3), inset 0 1px 0 rgba(255,255,255,0.85); color: #4a5160; font-size: clamp(26px, 3.4vw, 52px); line-height: 1; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.34s, transform .9s cubic-bezier(.2,.8,.2,1) 0.34s;">=</div>
+        </div>
+        <div data-vt="4" style="display: flex; justify-content: center; width: 100%; will-change: transform;">
+          <div data-reveal="1" style="text-align: center; padding: 0.6em 1.4em; border-radius: 999px; background: linear-gradient(155deg, rgba(255,255,255,0.66) 0%, rgba(255,255,255,0.28) 100%); border: 1px solid rgba(255,255,255,0.98); box-shadow: 0 14px 30px -16px rgba(60,80,130,0.3), inset 0 1px 0 rgba(255,255,255,0.85); color: #4a5160; font-size: clamp(21px, 2.45vw, 40px); font-weight: 400; letter-spacing: -0.015em; line-height: 1.15; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.45s, transform .9s cubic-bezier(.2,.8,.2,1) 0.45s;">Valuence</div>
+        </div>
+      </div>
+      </div>
+
+      <div style="position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: linear-gradient(180deg, rgba(72,92,142,0.10) 0%, rgba(72,92,142,0.05) 60%, rgba(72,92,142,0.01) 100%); box-shadow: -10px 0 26px -8px rgba(72,92,142,0.10), -22px 0 46px -14px rgba(72,92,142,0.06);"></div>
+    </section>
+
+    <sc-if value="{{ showMatrix }}" hint-placeholder-val="{{ true }}">
+    <section data-stack="1" style="position: sticky; top: 0; overflow: hidden; min-height: 100vh; display: flex; align-items: center; padding: clamp(60px, 9vh, 120px) clamp(20px, 5vw, 64px); background: linear-gradient(170deg, #e8effc 0%, #f7f3fb 100%); box-shadow: 0 -24px 70px rgba(44,49,61,0.10);">
+      <div style="max-width: 1100px; width: 100%; margin: 0 auto;">
+        <h2 data-reveal="1" style="margin: 0 0 clamp(28px, 5vh, 54px); font-size: clamp(26px, 3.2vw, 44px); font-weight: 500; letter-spacing: -0.035em; color: #2c313d; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.00s, transform .9s cubic-bezier(.2,.8,.2,1) 0.00s;">La matrice de Valuence</h2>
+        <div style="display: grid; grid-template-columns: 42px minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: stretch;">
+          <div></div>
+          <div style="text-align: center; font-size: 13px; color: #7d8493; padding-bottom: 6px;">Forte pertinence stratégique</div>
+          <div style="text-align: center; font-size: 13px; color: #7d8493; padding-bottom: 6px;">Faible pertinence stratégique</div>
+
+          <div style="display: flex; align-items: center; justify-content: center;"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; color: #7d8493;">Forte valeur audience</span></div>
+          <div data-reveal="1" style="padding: 26px; border-radius: 16px; background: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.95); min-height: 190px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.00s, transform .9s cubic-bezier(.2,.8,.2,1) 0.00s;">
+            <div style="font-size: 17px; color: #2c313d;">Actif média à forte Valuence</div>
+            <div style="font-size: 14px; color: #7d8493;">Choisi, mémorisé et performant.</div>
+          </div>
+          <div data-reveal="1" style="padding: 26px; border-radius: 16px; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.8); min-height: 190px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.14s, transform .9s cubic-bezier(.2,.8,.2,1) 0.14s;">
+            <div style="font-size: 17px; color: #2c313d;">Contenu sans destination</div>
+            <div style="font-size: 14px; color: #7d8493;">Apprécié, mais sans impact pour le diffuseur.</div>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: center;"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; color: #7d8493;">Faible valeur audience</span></div>
+          <div data-reveal="1" style="padding: 26px; border-radius: 16px; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.8); min-height: 190px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.28s, transform .9s cubic-bezier(.2,.8,.2,1) 0.28s;">
+            <div style="font-size: 17px; color: #2c313d;">Publicité classique</div>
+            <div style="font-size: 14px; color: #7d8493;">Vue par obligation, ignorée dès que possible.</div>
+          </div>
+          <div data-reveal="1" style="padding: 26px; border-radius: 16px; background: rgba(255,255,255,0.35); border: 1px solid rgba(255,255,255,0.95); min-height: 190px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.42s, transform .9s cubic-bezier(.2,.8,.2,1) 0.42s;">
+            <div style="font-size: 17px; color: #2c313d;">Bruit</div>
+            <div style="font-size: 14px; color: #7d8493;">Ni utile à l'audience, ni utile à la stratégie.</div>
+          </div>
+        </div>
+        <p data-reveal="1" style="margin: 28px 0 0; font-size: 15px; color: #8d93a3; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.56s, transform .9s cubic-bezier(.2,.8,.2,1) 0.56s;">Sans valeur, le contenu est ignoré. Sans pertinence, il ne sert pas la stratégie. Avec les deux, il devient un actif média.</p>
+      </div>
+    </section>
+    </sc-if>
+
+    <section data-stack="1" style="position: sticky; top: 0; overflow: hidden; min-height: 100vh; display: flex; align-items: center; padding: clamp(70px, 11vh, 140px) clamp(20px, 5vw, 64px); background: linear-gradient(106deg, #dfe8fb 0%, #e7ecfa 34%, #ebeaf7 58%, #ece9f5 74%, #f0e7f1 100%); box-shadow: 0 -24px 70px rgba(44,49,61,0.10);">
+      <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none;">
+        <div style="position: absolute; left: 0; top: 0; width: 50%; height: 100%; background: radial-gradient(120% 90% at 0% 100%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.35) 42%, rgba(255,255,255,0) 72%);"></div>
+        <div style="position: absolute; top: 0; left: 50%; bottom: 0; width: 1px; background: rgba(255,255,255,0.5);"></div>
+        <div style="position: absolute; left: 51%; top: -28%; width: 46vw; height: 46vw; border-radius: 50%; background: rgba(255,255,255,0.20);"></div>
+        <div style="position: absolute; left: 44%; bottom: -32%; width: 40vw; height: 40vw; border-radius: 50%; background: rgba(255,255,255,0.22);"></div>
+        <div style="position: absolute; right: -14%; top: 6%; width: 34vw; height: 34vw; border-radius: 50%; background: rgba(250,236,246,0.45);"></div>
+        <div style="position: absolute; right: 4%; bottom: -18%; width: 30vw; height: 30vw; border-radius: 50%; background: rgba(255,255,255,0.16);"></div>
+      </div>
+      <div style="position: relative; max-width: 1240px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(32px, 6vw, 80px); align-items: center;">
+        <div>
+          <h2 data-reveal="1" style="margin: 0 0 30px; font-size: clamp(28px, 3.4vw, 48px); font-weight: 500; letter-spacing: -0.035em; color: #2c313d; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.00s, transform .9s cubic-bezier(.2,.8,.2,1) 0.00s;">Le process</h2>
+          <div style="display: flex; flex-direction: column;">
+            <sc-for list="{{ process }}" as="s" hint-placeholder-count="7">
+              <div data-reveal="1" style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgba(44,49,61,0.1); opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.00s, transform .9s cubic-bezier(.2,.8,.2,1) 0.00s;">
+                <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; color: #9aa0b0; padding-top: 4px;">{{ s.n }}</span>
+                <span style="font-size: clamp(15px, 1.15vw, 17px); line-height: 1.5; color: #4c525f;">{{ s.t }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div data-reveal="1" data-reveal-scale="1" style="position: relative; aspect-ratio: 1; width: 100%; max-width: min(52vw, 620px); justify-self: center; display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0); transition: opacity 1s cubic-bezier(.2,.8,.2,1) .15s, transform 1.1s cubic-bezier(.2,.8,.2,1) .15s;">
+          <div style="position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(closest-side at 50% 50%, rgba(240,206,232,0.7) 0%, rgba(238,214,238,0.45) 46%, rgba(235,228,246,0.2) 76%, rgba(235,235,248,0) 100%);"></div>
+          <svg viewBox="0 0 400 400" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: spinslow 40s linear infinite;">
+            <defs>
+              <path id="loopCircle" d="M 200,200 m 0,-158 a 158,158 0 1,1 0,316 a 158,158 0 1,1 0,-316"></path>
+            </defs>
+            <text style="font-family: 'Bricolage Grotesque'; font-weight: 200; font-variation-settings: 'wght' 200, 'opsz' 48; font-size: 27px; letter-spacing: 0; fill: #7b8ba7;">
+              <textPath href="#loopCircle" textLength="985" lengthAdjust="spacing">Diagnostiquer&nbsp;&nbsp;<tspan style="font-size: 17px;">→</tspan>&nbsp;&nbsp;Concevoir&nbsp;&nbsp;<tspan style="font-size: 17px;">→</tspan>&nbsp;&nbsp;Mesurer&nbsp;&nbsp;<tspan style="font-size: 17px;">→</tspan>&nbsp;&nbsp;Augmenter la Valuence&nbsp;&nbsp;<tspan style="font-size: 17px;">→</tspan>&nbsp;&nbsp;</textPath>
+            </text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section data-stack="1" style="position: sticky; top: 0; overflow: hidden; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(34px, 6vh, 70px); background: linear-gradient(172deg, #f4f7fd 0%, #e7eefc 46%, #e4ecfb 100%); box-shadow: 0 -24px 70px rgba(44,49,61,0.10);">
+      <div style="padding: 0 clamp(20px, 5vw, 64px);">
+        <div style="max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(24px, 3vw, 56px); align-items: start;">
+          <h2 data-reveal="1" style="margin: 0; font-size: clamp(28px, 3.4vw, 46px); font-weight: 400; line-height: 1.12; letter-spacing: -0.035em; color: #3d4350; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.00s, transform .9s cubic-bezier(.2,.8,.2,1) 0.00s;">L’Indice de<br>Valuence nuée</h2>
+          <div data-reveal="1" style="display: flex; flex-direction: column; gap: 1.4em; max-width: 54ch; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.14s, transform .9s cubic-bezier(.2,.8,.2,1) 0.14s;">
+            <p style="margin: 0; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.5; color: #4a5160;">Avant chaque production, nous évaluons la Valuence du concept selon sa valeur pour le public, sa pertinence, son adéquation à la plateforme, son alignement stratégique et son potentiel d’impact.</p>
+            <p style="margin: 0; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.5; color: #4a5160;">Cette évaluation s’affine ensuite grâce aux performances des contenus.<br>Notre objectif : augmenter la Valuence de chaque contenu, plutôt que produire davantage.</p>
+          </div>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); max-width: 1240px; width: 100%; margin: 0 auto; border-radius: 20px; overflow: hidden;">
+          <div data-reveal="1" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 22px; padding: clamp(26px, 4vh, 56px) 12px clamp(24px, 3.5vh, 52px); background: linear-gradient(180deg, rgba(244,239,250,0.35) 0%, rgba(238,226,246,0.85) 100%); border-left: none; opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.00s, transform .9s cubic-bezier(.2,.8,.2,1) 0.00s;">
+            <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="#8f9cb8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 27s-10-6.3-10-13a5.6 5.6 0 0 1 10-3.4A5.6 5.6 0 0 1 26 14c0 1.5-.5 2.9-1.3 4.2"/><path d="M19 21.6l2.4 2.4 4.6-4.8"/></svg>
+            <span style="font-size: clamp(11.5px, 0.85vw, 13.5px); line-height: 1.5; text-align: center; color: #6b7285;">Valeur réelle<br>apportée au public</span>
+          </div>
+          <div data-reveal="1" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 22px; padding: clamp(26px, 4vh, 56px) 12px clamp(24px, 3.5vh, 52px); background: linear-gradient(180deg, rgba(250,247,252,0.3) 0%, rgba(246,232,244,0.8) 100%); border-left: 1px solid rgba(255,255,255,0.75); opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.08s, transform .9s cubic-bezier(.2,.8,.2,1) 0.08s;">
+            <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="#8f9cb8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12.5" cy="12" r="3.4"/><path d="M6 24c0-3.3 2.9-6 6.5-6s6.5 2.7 6.5 6"/><circle cx="22" cy="13.5" r="2.6"/><path d="M21 19.2c3 .3 5 2.5 5 4.8"/></svg>
+            <span style="font-size: clamp(11.5px, 0.85vw, 13.5px); line-height: 1.5; text-align: center; color: #6b7285;">Pertinence pour<br>l’audience prioritaire</span>
+          </div>
+          <div data-reveal="1" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 22px; padding: clamp(26px, 4vh, 56px) 12px clamp(24px, 3.5vh, 52px); background: linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(248,242,250,0.7) 100%); border-left: 1px solid rgba(255,255,255,0.75); opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.16s, transform .9s cubic-bezier(.2,.8,.2,1) 0.16s;">
+            <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="#8f9cb8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="2.4"/><circle cx="21" cy="24" r="2.4"/><path d="M12 10.6c0 5.4 9 5.6 9 11"/></svg>
+            <span style="font-size: clamp(11.5px, 0.85vw, 13.5px); line-height: 1.5; text-align: center; color: #6b7285;">Adéquation aux usages<br>de la plateforme</span>
+          </div>
+          <div data-reveal="1" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 22px; padding: clamp(26px, 4vh, 56px) 12px clamp(24px, 3.5vh, 52px); background: linear-gradient(180deg, rgba(252,247,252,0.3) 0%, rgba(245,229,243,0.85) 100%); border-left: 1px solid rgba(255,255,255,0.75); opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.24s, transform .9s cubic-bezier(.2,.8,.2,1) 0.24s;">
+            <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="#8f9cb8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12h18"/><path d="M7 17h18"/><path d="M10 22h12"/></svg>
+            <span style="font-size: clamp(11.5px, 0.85vw, 13.5px); line-height: 1.5; text-align: center; color: #6b7285;">Alignement avec<br>l’objectif stratégique</span>
+          </div>
+          <div data-reveal="1" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 22px; padding: clamp(26px, 4vh, 56px) 12px clamp(24px, 3.5vh, 52px); background: linear-gradient(180deg, rgba(246,240,251,0.35) 0%, rgba(238,224,245,0.9) 100%); border-left: 1px solid rgba(255,255,255,0.75); opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1) 0.32s, transform .9s cubic-bezier(.2,.8,.2,1) 0.32s;">
+            <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="#8f9cb8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.6 24.6v-3.1c0-1 .5-1.8 1.2-2.5A7.8 7.8 0 0 0 20.2 6.6 8 8 0 0 0 9.4 14c0 1.6.5 3.1 1.4 4.3.5.7.2 1.6-.6 1.8l-1.4.4 1.6 2.3"/><path d="M14.4 13.2a2.3 2.3 0 1 1 3 2.2v1.7"/></svg>
+            <span style="font-size: clamp(11.5px, 0.85vw, 13.5px); line-height: 1.5; text-align: center; color: #6b7285;">Potentiel d’impact<br>et de mémorisation</span>
+          </div>
+      </div>
+    </section>
+
+  </div>
+  </sc-if>
+
+  <!-- ————————————————— RÉALISATIONS ————————————————— -->
+  <sc-if value="{{ isTravaux }}">
+  <div data-screen-label="Réalisations" style="background: linear-gradient(168deg, #eef1fb 0%, #f5f6fa 22%, #fbeef6 38%, #f7f8fc 58%, #f7f8fc 100%);">
+
+    <section style="position: relative; overflow: hidden; padding: clamp(120px, 16vh, 180px) clamp(20px, 5vw, 64px) 0;">
+      <div style="position: absolute; inset: -30%; background: radial-gradient(38% 38% at 22% 30%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%); animation: drift 26s ease-in-out infinite;"></div>
+      <div style="position: relative; max-width: 1240px; margin: 0 auto;">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px;">
+          <h1 style="margin: 0; font-size: clamp(48px, 8vw, 128px); font-weight: 500; line-height: 0.96; letter-spacing: -0.05em; color: #2c313d; animation: riseBig 1s .1s cubic-bezier(.2,.8,.2,1) both;">Réalisations<sup style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: clamp(14px, 1.4vw, 20px); letter-spacing: 0.06em; color: #8d93a3; vertical-align: super; margin-left: 10px;">({{ projectCount }})</sup></h1>
+          <p style="margin: 0 0 clamp(6px, 1vh, 14px); max-width: 34ch; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.55; color: #5b6272; animation: riseBig 1s .25s cubic-bezier(.2,.8,.2,1) both;">Des contenus produits pour des marques, des médias et des institutions — et regardés par choix.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(30px, 5vh, 56px); padding: 18px 0; border-top: 1px solid rgba(44,49,61,0.16); animation: riseBig 1s .35s cubic-bezier(.2,.8,.2,1) both;">
+          <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+            <div onClick="{{ f.pick }}" style="cursor: pointer; padding: 10px 20px; border-radius: 999px; font-size: 14px; background: {{ f.bg }}; color: {{ f.fg }}; border: 1px solid rgba(255,255,255,0.85); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); transition: background .25s ease, color .25s ease;">{{ f.label }}</div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: clamp(40px, 7vh, 80px) clamp(20px, 5vw, 64px) clamp(70px, 11vh, 140px);">
+      <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(40px, 6vh, 72px) clamp(20px, 2.6vw, 40px); align-items: end;">
+        <sc-for list="{{ visibleProjects }}" as="p" hint-placeholder-count="6">
+          <div onClick="{{ goProjet }}" style="cursor: pointer; grid-column: {{ p.span }}; animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 24%;">
+            <div style="position: relative; aspect-ratio: {{ p.ratio }}; border-radius: 22px; overflow: hidden; transition: transform .5s cubic-bezier(.2,.8,.2,1);" style-hover="transform: scale(0.985);">
+              <div style="position: absolute; inset: 0; background: {{ p.tint }};"></div>
+              <image-slot id="{{ p.slotId }}" shape="rect" placeholder=" " style="position: absolute; inset: 0; width: 100%; height: 100%; --slot-bg: transparent;"></image-slot>
+              <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(48px, 6vw, 92px); font-weight: 600; letter-spacing: -0.04em; color: {{ p.mark }}; pointer-events: none;">{{ p.initial }}</div>
+              <div style="position: absolute; left: 18px; bottom: 16px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: {{ p.sub }}; pointer-events: none;">{{ p.slot }}</div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(44,49,61,0.14);">
+              <div style="display: flex; align-items: baseline; gap: 14px;">
+                <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; color: #9aa0b0;">{{ p.num }}</span>
+                <span style="font-size: clamp(19px, 1.6vw, 24px); font-weight: 500; letter-spacing: -0.025em; color: #2c313d;">{{ p.client }}</span>
+              </div>
+              <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8d93a3; text-align: right;">{{ p.kind }}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; gap: 16px; margin-top: 8px;">
+              <div style="font-size: 15px; line-height: 1.5; color: #5b6272; max-width: 44ch;">{{ p.desc }}</div>
+              <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; color: #6f7ae0; white-space: nowrap;">{{ p.metric }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+  </div>
+  </sc-if>
+
+  <!-- ————————————————— PROJET ————————————————— -->
+  <sc-if value="{{ isProjet }}">
+  <div data-screen-label="Projet">
+
+    <section data-projet-hero="1" style="position: relative; height: 100svh; min-height: 480px; overflow: hidden;">
+      <div data-hero-media="1" style="position: absolute; inset: 0; transform: scale(1.25); will-change: transform;"><div style="position: absolute; inset: 0; animation: heroZoom 1.6s cubic-bezier(.2,.8,.2,1) both, fadein .8s ease both;"><image-slot id="projet-hero" shape="rect" placeholder="Visuel principal — still 16:9 de la série" style="position: absolute; inset: 0; width: 100%; height: 100%;"></image-slot></div></div>
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,23,32,0.18) 0%, rgba(20,23,32,0) 34%, rgba(20,23,32,0) 55%, rgba(20,23,32,0.5) 100%); pointer-events: none; animation: fadein 1.2s .2s ease both;"></div>
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 clamp(20px, 5vw, 64px) clamp(28px, 5vh, 54px); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; pointer-events: none; will-change: transform;" data-hero-text="1">
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.85); animation: riseBig 1s .55s cubic-bezier(.2,.8,.2,1) both;">RTS · Série documentaire · 2026</div>
+        <h1 style="margin: 0; font-size: clamp(34px, 5.4vw, 84px); font-weight: 500; line-height: 1; letter-spacing: -0.045em; color: #fff; text-shadow: 0 2px 30px rgba(20,23,32,0.35); animation: riseBig 1s .35s cubic-bezier(.2,.8,.2,1) both;">L'Éthique helvétique</h1>
+      </div>
+      </section></div>
+    
+
+    <div data-hero-follow="1" style="position: relative; z-index: 1; background: #f5f7fc;">
+
+    <section style="padding: clamp(60px, 9vh, 120px) clamp(20px, 5vw, 64px);">
+      <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(28px, 4vw, 70px); align-items: start;">
+        <div data-inview="1" style="display: flex; flex-direction: column; gap: clamp(22px, 3vh, 34px); opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+          <div>
+            <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: 10px;">Année</div>
+            <div style="font-size: clamp(17px, 1.3vw, 20px); color: #2c313d;">2026</div>
+          </div>
+          <div>
+            <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: 10px;">Services</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <span style="padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(44,49,61,0.1); font-size: 14px; color: #2c313d;">Format documentaire</span>
+              <span style="padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(44,49,61,0.1); font-size: 14px; color: #2c313d;">Production</span>
+              <span style="padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(44,49,61,0.1); font-size: 14px; color: #2c313d;">Diffusion sociale</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: 10px;">Client</div>
+            <div style="font-size: clamp(17px, 1.3vw, 20px); color: #2c313d;">RTS — Radio Télévision Suisse</div>
+          </div>
+        </div>
+        <p data-inview="1" style="margin: 0; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.45; letter-spacing: -0.02em; color: #343a47; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Service public romand, la RTS cherche à toucher une audience qui ne passe plus par le linéaire. « L’Éthique helvétique » est une série de huit épisodes courts sur les dilemmes moraux du quotidien suisse, conçue pour RTS Play et pour les plateformes sociales — dans deux grammaires distinctes.</p>
+      </div>
+    </section>
+
+    <section style="padding: clamp(60px, 9vh, 120px) clamp(20px, 5vw, 64px); background: #fff;">
+      <div style="max-width: 1240px; margin: 0 auto;">
+        <div data-inview="1" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: clamp(18px, 3vh, 30px); opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Aperçu du projet</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(22px, 4vw, 70px); align-items: start;">
+          <h2 data-split="1" data-inview="1" style="margin: 0; font-size: clamp(26px, 2.8vw, 42px); font-weight: 500; line-height: 1.12; letter-spacing: -0.035em; color: #2c313d; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Rajeunir une audience documentaire sans diluer l’exigence éditoriale</h2>
+          <div data-inview="1" style="display: flex; flex-direction: column; gap: 18px; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+            <p data-inview="1" style="margin: 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.65; color: #5b6272; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Les formats longs de la RTS performent en linéaire mais restent invisibles là où leur audience potentielle passe son temps. Plutôt que de découper l’existant, nous sommes partis d’un format natif : une question morale par épisode, une personne pour l’incarner, une durée calibrée sur l’attention réelle.</p>
+            <p data-inview="1" style="margin: 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.65; color: #5b6272; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">nuée intervient du concept à la diffusion : écriture, casting, tournage, post-production et déclinaisons plateformes, en binôme avec les équipes éditoriales de la RTS.</p>
+            <div data-inview="1" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+              <span style="padding: 8px 15px; border-radius: 999px; background: #f2f5fc; font-size: 14px; color: #2c313d;">Conception éditoriale</span>
+              <span style="padding: 8px 15px; border-radius: 999px; background: #f2f5fc; font-size: 14px; color: #2c313d;">Production &amp; tournage</span>
+              <span style="padding: 8px 15px; border-radius: 999px; background: #f2f5fc; font-size: 14px; color: #2c313d;">Déclinaisons natives</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: clamp(60px, 9vh, 120px) clamp(20px, 5vw, 64px);">
+      <div style="max-width: 1240px; margin: 0 auto;">
+        <div data-inview="1" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: clamp(18px, 3vh, 30px); opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Résultats</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(22px, 4vw, 70px); align-items: start; margin-bottom: clamp(34px, 6vh, 64px);">
+          <h2 data-split="1" data-inview="1" style="margin: 0; font-size: clamp(26px, 2.8vw, 42px); font-weight: 500; line-height: 1.12; letter-spacing: -0.035em; color: #2c313d; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Huit épisodes regardés jusqu’au bout</h2>
+          <p data-inview="1" style="margin: 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.65; color: #5b6272; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">La série dépasse les objectifs de vues dès la troisième semaine, avec une complétion supérieure aux formats courts habituels de la chaîne. L’audience médiane a dix-neuf ans — la cible que le linéaire ne touchait plus.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: clamp(18px, 2.6vw, 40px);">
+            <div data-inview="1" style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.6vw, 30px); border-radius: 20px; background: #fff; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+              <div data-count="2" data-suffix=",4M" style="font-size: clamp(38px, 4.4vw, 68px); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; color: #2c313d; font-variant-numeric: tabular-nums;">2,4M</div>
+              <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; color: #5b6272;">Vues cumulées</div>
+            </div>
+            <div data-inview="1" style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.6vw, 30px); border-radius: 20px; background: #fff; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+              <div data-count="74" data-suffix="%" style="font-size: clamp(38px, 4.4vw, 68px); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; color: #2c313d; font-variant-numeric: tabular-nums;">74%</div>
+              <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; color: #5b6272;">Complétion moyenne</div>
+            </div>
+            <div data-inview="1" style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.6vw, 30px); border-radius: 20px; background: #fff; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+              <div data-count="8" data-suffix="" style="font-size: clamp(38px, 4.4vw, 68px); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; color: #2c313d; font-variant-numeric: tabular-nums;">8</div>
+              <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; color: #5b6272;">Épisodes · saison 1</div>
+            </div>
+            <div data-inview="1" style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.6vw, 30px); border-radius: 20px; background: #fff; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+              <div data-count="19" data-suffix=" ans" style="font-size: clamp(38px, 4.4vw, 68px); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; color: #2c313d; font-variant-numeric: tabular-nums;">19 ans</div>
+              <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; color: #5b6272;">Âge médian de l’audience</div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: 0; line-height: 0;">
+      <div style="position: relative; width: 100%; aspect-ratio: 21 / 9; overflow: hidden; background: #e9eefb;"><div data-parallax="0.15" style="position: absolute; left: 0; right: 0; top: -14%; height: 128%; will-change: transform;"><image-slot id="projet-bleed" shape="rect" placeholder="Visuel large — plateau / coulisses (21:9)" style="width: 100%; height: 100%;"></image-slot></div></div>
+    </section>
+
+    <section style="padding: clamp(60px, 9vh, 120px) clamp(20px, 5vw, 64px); background: #fff;">
+      <div style="max-width: 1240px; margin: 0 auto;">
+        <div data-inview="1" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: clamp(18px, 3vh, 30px); opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Enjeux</div>
+        <h2 data-split="1" data-inview="1" style="margin: 0 0 clamp(26px, 4vh, 48px); font-size: clamp(26px, 2.8vw, 42px); font-weight: 500; line-height: 1.12; letter-spacing: -0.035em; color: #2c313d; max-width: 22ch; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Trois questions posées avant le premier tournage</h2>
+          <div data-inview="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(14px, 3vw, 60px); padding: clamp(26px, 4vh, 44px) 0; border-top: 1px solid rgba(44,49,61,0.14); opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+            <div>
+              <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: 14px;">01</div>
+              <h3 data-split="1" data-inview="1" style="margin: 0; font-size: clamp(20px, 1.9vw, 28px); font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; color: #2c313d; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Comment traiter un sujet dense dans un format que l’on choisit de regarder ?</h3>
+            </div>
+            <p style="margin: 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.65; color: #5b6272;">Les dilemmes moraux demandent du contexte ; les plateformes ne le donnent pas gratuitement. Nous avons construit chaque épisode autour d’une seule question posée à voix haute dès la première seconde, puis incarnée par une personne réelle — la complexité arrive après l’accroche, jamais avant.</p>
+          </div>
+          <div data-inview="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(14px, 3vw, 60px); padding: clamp(26px, 4vh, 44px) 0; border-top: 1px solid rgba(44,49,61,0.14); opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+            <div>
+              <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: 14px;">02</div>
+              <h3 data-split="1" data-inview="1" style="margin: 0; font-size: clamp(20px, 1.9vw, 28px); font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; color: #2c313d; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Comment garder l’exigence éditoriale de la RTS hors du linéaire ?</h3>
+            </div>
+            <p style="margin: 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.65; color: #5b6272;">Pas de voix off surplombante, pas de reformulation racoleuse. Le dispositif repose sur le témoignage direct et un montage qui laisse les silences respirer, avec une charte de sous-titrage lisible en sourdine — la norme d’écoute réelle sur mobile.</p>
+          </div>
+          <div data-inview="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(14px, 3vw, 60px); padding: clamp(26px, 4vh, 44px) 0; border-top: 1px solid rgba(44,49,61,0.14); opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+            <div>
+              <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: 14px;">03</div>
+              <h3 data-split="1" data-inview="1" style="margin: 0; font-size: clamp(20px, 1.9vw, 28px); font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; color: #2c313d; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Comment éviter le simple recadrage entre plateformes ?</h3>
+            </div>
+            <p style="margin: 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.65; color: #5b6272;">Chaque épisode est tourné et monté en deux grammaires : une version 16:9 pour RTS Play et une version verticale native, avec ses propres points d’entrée. Un même sujet, deux écritures — et non une image rognée.</p>
+          </div>
+      </div>
+    </section>
+
+    <section style="padding: clamp(60px, 9vh, 120px) clamp(20px, 5vw, 64px);">
+      <div style="max-width: 1240px; margin: 0 auto;">
+        <div data-inview="1" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: clamp(18px, 3vh, 30px); opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Parti pris</div>
+        <h2 data-split="1" data-inview="1" style="margin: 0 0 clamp(30px, 5vh, 60px); font-size: clamp(26px, 2.8vw, 42px); font-weight: 500; line-height: 1.12; letter-spacing: -0.035em; color: #2c313d; max-width: 26ch; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Un dispositif d’incarnation, décliné par plateforme</h2>
+        <div style="display: flex; flex-direction: column; gap: clamp(36px, 7vh, 80px);">
+          <div data-inview="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(20px, 3vw, 56px); align-items: center;">
+            <div style="order: 1;">
+              <h3 data-split="1" data-inview="1" style="margin: 0 0 14px; font-size: clamp(20px, 2vw, 30px); font-weight: 500; line-height: 1.18; letter-spacing: -0.03em; color: #2c313d; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Un visage, une question, douze minutes</h3>
+              <p data-inview="1" style="margin: 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.65; color: #5b6272; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">La série s’ouvre toujours sur une personne et son dilemme, filmée à hauteur de regard. Le décor reste sobre pour que l’attention se porte sur le récit — et sur les hésitations, qu’on a choisi de garder au montage.</p>
+            </div>
+            <div data-inview="1" data-inview-scale="1" style="order: 2; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: #e9eefb; opacity: 0; transform: scale(0.35); transform-origin: 50% 60%; transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);"><image-slot id="projet-strat-1" shape="rect" placeholder="Still 16:9 — dispositif d’entretien" style="width: 100%; height: 100%;"></image-slot></div>
+          </div>
+          <div data-inview="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(20px, 3vw, 56px); align-items: center;">
+            <div style="order: 2;">
+              <h3 data-split="1" data-inview="1" style="margin: 0 0 14px; font-size: clamp(20px, 2vw, 30px); font-weight: 500; line-height: 1.18; letter-spacing: -0.03em; color: #2c313d; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Une typographie qui tient dans un pouce</h3>
+              <p data-inview="1" style="margin: 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.65; color: #5b6272; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Sous-titres, cartons de chapitre et incrustations partagent une seule grille, dimensionnée pour rester lisible à bout de bras. Le rouge de la RTS sert uniquement de signal — jamais de décor.</p>
+            </div>
+            <div data-inview="1" data-inview-scale="1" style="order: 1; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: #e9eefb; opacity: 0; transform: scale(0.35); transform-origin: 50% 60%; transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);"><image-slot id="projet-strat-2" shape="rect" placeholder="Détail — système de sous-titrage" style="width: 100%; height: 100%;"></image-slot></div>
+          </div>
+          <div data-inview="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(20px, 3vw, 56px); align-items: center;">
+            <div style="order: 1;">
+              <h3 data-split="1" data-inview="1" style="margin: 0 0 14px; font-size: clamp(20px, 2vw, 30px); font-weight: 500; line-height: 1.18; letter-spacing: -0.03em; color: #2c313d; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Des déclinaisons pensées avant le tournage</h3>
+              <p data-inview="1" style="margin: 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.65; color: #5b6272; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Les plans verticaux ne sont pas des chutes : ils figurent au découpage. Chaque journée de tournage produit les deux formats, ce qui divise le coût de déclinaison par trois.</p>
+            </div>
+            <div data-inview="1" data-inview-scale="1" style="order: 2; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: #e9eefb; opacity: 0; transform: scale(0.35); transform-origin: 50% 60%; transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);"><image-slot id="projet-strat-3" shape="rect" placeholder="Planche — découpage double format" style="width: 100%; height: 100%;"></image-slot></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: clamp(60px, 9vh, 120px) clamp(20px, 5vw, 64px); background: #fff;">
+      <div style="max-width: 1240px; margin: 0 auto;">
+        <div data-inview="1" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: clamp(18px, 3vh, 30px); opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Déclinaisons</div>
+        <h2 data-split="1" data-inview="1" style="margin: 0 0 clamp(26px, 4vh, 48px); font-size: clamp(26px, 2.8vw, 42px); font-weight: 500; line-height: 1.12; letter-spacing: -0.035em; color: #2c313d; max-width: 24ch; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Une version native par plateforme, pas un recadrage</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: clamp(16px, 2.4vw, 34px); align-items: start;">
+            <div data-inview="1" style="position: relative; aspect-ratio: 980 / 2019; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+              <div style="position: absolute; top: 1.24%; right: 2.76%; bottom: 1.34%; left: 3.37%; border-radius: 12.4%/6%; overflow: hidden; background: #e9eefb;"><image-slot id="projet-decl-1" shape="rect" placeholder="Vertical — épisode 1" style="width: 100%; height: 100%;"></image-slot></div>
+              <img src="assets/iphone-frame.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;" />
+            </div>
+            <div data-inview="1" style="position: relative; aspect-ratio: 980 / 2019; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+              <div style="position: absolute; top: 1.24%; right: 2.76%; bottom: 1.34%; left: 3.37%; border-radius: 12.4%/6%; overflow: hidden; background: #e9eefb;"><image-slot id="projet-decl-2" shape="rect" placeholder="Vertical — épisode 3" style="width: 100%; height: 100%;"></image-slot></div>
+              <img src="assets/iphone-frame.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;" />
+            </div>
+            <div data-inview="1" style="position: relative; aspect-ratio: 980 / 2019; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+              <div style="position: absolute; top: 1.24%; right: 2.76%; bottom: 1.34%; left: 3.37%; border-radius: 12.4%/6%; overflow: hidden; background: #e9eefb;"><image-slot id="projet-decl-3" shape="rect" placeholder="Vertical — épisode 5" style="width: 100%; height: 100%;"></image-slot></div>
+              <img src="assets/iphone-frame.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;" />
+            </div>
+            <div data-inview="1" style="position: relative; aspect-ratio: 980 / 2019; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+              <div style="position: absolute; top: 1.24%; right: 2.76%; bottom: 1.34%; left: 3.37%; border-radius: 12.4%/6%; overflow: hidden; background: #e9eefb;"><image-slot id="projet-decl-4" shape="rect" placeholder="Vertical — épisode 8" style="width: 100%; height: 100%;"></image-slot></div>
+              <img src="assets/iphone-frame.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;" />
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: clamp(60px, 9vh, 120px) clamp(20px, 5vw, 64px);">
+      <div style="max-width: 1240px; margin: 0 auto;">
+        <div data-inview="1" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: clamp(18px, 3vh, 30px); opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Paroles d’équipe</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(16px, 2.4vw, 30px);">
+            <div data-inview="1" style="display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 3vw, 36px); border-radius: 22px; background: #fff; box-shadow: 0 10px 34px rgba(44,49,61,0.07); opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+              <p data-inview="1" style="margin: 0; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; letter-spacing: -0.015em; color: #343a47; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">« Huit questions, huit visages. Le plus dur n’a pas été d’écrire les épisodes, mais d’accepter de ne pas conclure à leur place. »</p>
+              <div data-inview="1" style="display: flex; align-items: center; gap: 14px; margin-top: auto; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+                <div style="width: 48px; height: 48px; border-radius: 50%; overflow: hidden; flex: none; background: #e9eefb;"><image-slot id="projet-temo-1" shape="circle" placeholder="Portrait" style="width: 100%; height: 100%;"></image-slot></div>
+                <div>
+                  <div style="font-size: 15px; font-weight: 500; color: #2c313d;">Laurent Dikondo</div>
+                  <div style="font-size: 13px; color: #8d93a3;">nuée | Direction de création</div>
+                </div>
+              </div>
+            </div>
+            <div data-inview="1" style="display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 3vw, 36px); border-radius: 22px; background: #fff; box-shadow: 0 10px 34px rgba(44,49,61,0.07); opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+              <p data-inview="1" style="margin: 0; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; letter-spacing: -0.015em; color: #343a47; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">« On a monté chaque épisode deux fois, dans deux grammaires. C’est ce qui fait que la version verticale ne ressemble pas à un reste. »</p>
+              <div data-inview="1" style="display: flex; align-items: center; gap: 14px; margin-top: auto; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+                <div style="width: 48px; height: 48px; border-radius: 50%; overflow: hidden; flex: none; background: #e9eefb;"><image-slot id="projet-temo-2" shape="circle" placeholder="Portrait" style="width: 100%; height: 100%;"></image-slot></div>
+                <div>
+                  <div style="font-size: 15px; font-weight: 500; color: #2c313d;">Noémie Bapst</div>
+                  <div style="font-size: 13px; color: #8d93a3;">nuée | Montage & post-production</div>
+                </div>
+              </div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: 0 clamp(20px, 5vw, 64px) clamp(70px, 10vh, 130px);">
+      <div style="max-width: 1240px; margin: 0 auto;">
+        <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: clamp(24px, 4vh, 40px);">
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3;">05 — Crédits</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0 clamp(24px, 4vw, 60px);">
+          <sc-for list="{{ projetCredits }}" as="c" hint-placeholder-count="8">
+            <div data-inview="1" style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(44,49,61,0.1); font-size: 14px; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+              <span style="color: #8d93a3;">{{ c.role }}</span>
+              <span style="color: #2c313d; text-align: right;">{{ c.name }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section onClick="{{ goTravaux }}" style="cursor: pointer; position: relative; overflow: hidden; padding: clamp(60px, 10vh, 120px) clamp(20px, 5vw, 64px); background: linear-gradient(118deg, #cbdcfb 0%, #eef1fd 40%, #fbd4e9 100%);">
+      <div data-inview="1" style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+        <div>
+          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(52,58,71,0.55); margin-bottom: 16px;">Projet suivant</div>
+          <div style="font-size: clamp(30px, 4vw, 60px); font-weight: 500; letter-spacing: -0.04em; color: #343a47;">Toutes les réalisations</div>
+        </div>
+        <div style="font-size: clamp(26px, 3vw, 44px); color: #343a47;">→</div>
+      </div>
+    </section>
+    </div>
+
+  </sc-if></div>
+  
+
+  <!-- ————————————————— STUDIO ————————————————— -->
+  <sc-if value="{{ isStudio }}">
+  <div data-screen-label="Studio">
+
+    
+
+    
+
+    <section style="position: relative; overflow: hidden; background: linear-gradient(168deg, #eef1fb 0%, #f7f8fc 52%, #fbeef6 100%); padding: clamp(104px, 15vh, 160px) clamp(20px, 5vw, 64px) clamp(44px, 7vh, 96px);">
+      <div data-parallax-x="0.22" style="position: absolute; bottom: 0; right: -6%; width: min(1020px, 82vw); height: 108%; pointer-events: none; will-change: transform;">
+        <img src="assets/n-glass-trim.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0.45;" />
+        <img data-drift-blur="1" src="assets/n-glass-trim.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0; filter: blur(14px); will-change: opacity;" />
+      </div>
+      <div data-team-poster="1" style="position: relative; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 26px); align-items: start;">
+        <div style="grid-area: 1 / 1 / 2 / 2; display: flex; flex-direction: column; justify-content: flex-start; padding-top: clamp(4px, 1vh, 14px);">
+          <h2 data-split="1" style="margin: 0; font-size: clamp(30px, 3.6vw, 56px); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em; color: #2c313d;">Rencontrez<br />l’équipe</h2>
+        </div>
+        <div data-poster-cell="1" data-inview="1" onMouseEnter="{{ teamEnter }}" onMouseLeave="{{ teamLeave }}" style="opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1) 0.00s, transform .85s cubic-bezier(.2,.8,.2,1) 0.00s; grid-area: 2 / 1 / 3 / 2; display: flex; flex-direction: column; gap: 10px; padding-top: 0;">
+          <div style="position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; background: #e7ecf8; animation: wiggle 5.2s 0.00s ease-in-out infinite; will-change: transform;"><img data-base-img="1" src="assets/laurent.png?v=3" alt="Laurent Dikondo" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .35s ease;" /><img data-hover-img="1" src="assets/laurent-knight.png?v=3" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .45s cubic-bezier(.2,.8,.2,1), transform .5s cubic-bezier(.2,.8,.2,1);" /></div>
+          <div data-team-cap="1" style="opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .3s ease;">
+            <div style="font-size: clamp(13px, 1vw, 15px); letter-spacing: -0.02em; color: #2c313d;">Laurent Dikondo</div>
+            <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #8d93a3; margin-top: 3px;">Direction artistique</div>
+          </div>
+        </div>
+        <div data-poster-cell="1" data-inview="1" onMouseEnter="{{ teamEnter }}" onMouseLeave="{{ teamLeave }}" style="opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1) 0.11s, transform .85s cubic-bezier(.2,.8,.2,1) 0.11s; grid-area: 1 / 3 / 2 / 4; display: flex; flex-direction: column; gap: 10px; padding-top: 0;">
+          <div style="position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; background: #e7ecf8; animation: wiggle 6.3s 0.50s ease-in-out infinite; will-change: transform;"><img data-base-img="1" src="assets/romain.png" alt="Romain Rousseau" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .35s ease;" /><img data-hover-img="1" src="assets/romain-alt.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .45s cubic-bezier(.2,.8,.2,1), transform .5s cubic-bezier(.2,.8,.2,1);" /></div>
+          <div data-team-cap="1" style="opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .3s ease;">
+            <div style="font-size: clamp(13px, 1vw, 15px); letter-spacing: -0.02em; color: #2c313d;">Romain Rousseau</div>
+            <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #8d93a3; margin-top: 3px;">Direction générale et stratégique</div>
+          </div>
+        </div>
+        <div data-poster-cell="1" data-inview="1" onMouseEnter="{{ teamEnter }}" onMouseLeave="{{ teamLeave }}" style="opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1) 0.22s, transform .85s cubic-bezier(.2,.8,.2,1) 0.22s; grid-area: 1 / 4 / 2 / 5; display: flex; flex-direction: column; gap: 10px; padding-top: 0;">
+          <div style="position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; background: #e7ecf8; animation: wiggle 7.4s 1.00s ease-in-out infinite; will-change: transform;"><image-slot id="team-2" shape="rect" placeholder="portrait" style="position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .5s cubic-bezier(.2,.8,.2,1);"></image-slot></div>
+          <div data-team-cap="1" style="opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .3s ease;">
+            <div style="font-size: clamp(13px, 1vw, 15px); letter-spacing: -0.02em; color: #2c313d;">Noémie Bapst</div>
+            <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #8d93a3; margin-top: 3px;">Montage & post-production</div>
+          </div>
+        </div>
+        <div data-poster-cell="1" data-inview="1" onMouseEnter="{{ teamEnter }}" onMouseLeave="{{ teamLeave }}" style="opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1) 0.33s, transform .85s cubic-bezier(.2,.8,.2,1) 0.33s; grid-area: 2 / 2 / 3 / 3; display: flex; flex-direction: column; gap: 10px; padding-top: 0;">
+          <div style="position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; background: #e7ecf8; animation: wiggle 5.2s 1.50s ease-in-out infinite; will-change: transform;"><img data-base-img="1" src="assets/michel.png?v=2" alt="Michel Di Fede" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .35s ease;" /><img data-hover-img="1" src="assets/michel-alt.png?v=2" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .45s cubic-bezier(.2,.8,.2,1), transform .5s cubic-bezier(.2,.8,.2,1);" /></div>
+          <div data-team-cap="1" style="opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .3s ease;">
+            <div style="font-size: clamp(13px, 1vw, 15px); letter-spacing: -0.02em; color: #2c313d;">Michel Di Fede</div>
+            <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #8d93a3; margin-top: 3px;">Diffusion & data</div>
+          </div>
+        </div>
+        <div data-poster-cell="1" data-inview="1" onMouseEnter="{{ teamEnter }}" onMouseLeave="{{ teamLeave }}" style="opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1) 0.44s, transform .85s cubic-bezier(.2,.8,.2,1) 0.44s; grid-area: 2 / 4 / 3 / 5; display: flex; flex-direction: column; gap: 10px; padding-top: 0;">
+          <div style="position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; background: #e7ecf8; animation: wiggle 6.3s 2.00s ease-in-out infinite; will-change: transform;"><image-slot id="team-4" shape="rect" placeholder="portrait" style="position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .5s cubic-bezier(.2,.8,.2,1);"></image-slot></div>
+          <div data-team-cap="1" style="opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .3s ease;">
+            <div style="font-size: clamp(13px, 1vw, 15px); letter-spacing: -0.02em; color: #2c313d;">Benoît Koller</div>
+            <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #8d93a3; margin-top: 3px;">Direction de la production</div>
+          </div>
+        </div>
+        <div data-poster-cell="1" data-inview="1" onMouseEnter="{{ teamEnter }}" onMouseLeave="{{ teamLeave }}" style="opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1) 0.55s, transform .85s cubic-bezier(.2,.8,.2,1) 0.55s; grid-area: 3 / 1 / 4 / 2; display: flex; flex-direction: column; gap: 10px; padding-top: 0;">
+          <div style="position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; background: #e7ecf8; animation: wiggle 7.4s 2.50s ease-in-out infinite; will-change: transform;"><image-slot id="team-5" shape="rect" placeholder="portrait" style="position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .5s cubic-bezier(.2,.8,.2,1);"></image-slot></div>
+          <div data-team-cap="1" style="opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .3s ease;">
+            <div style="font-size: clamp(13px, 1vw, 15px); letter-spacing: -0.02em; color: #2c313d;">Sarah Meylan</div>
+            <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #8d93a3; margin-top: 3px;">Production éditoriale</div>
+          </div>
+        </div>
+                      </div>
+    </section>
+
+    <section style="padding: clamp(50px, 8vh, 100px) clamp(20px, 5vw, 64px) clamp(60px, 10vh, 120px); background: linear-gradient(168deg, #fbeef6 0%, #f7f8fc 48%, #fbeef6 100%); display: flex; justify-content: flex-start; flex-direction: row">
+      <div style="max-width: 2000px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: clamp(32px, 6vw, 90px); align-items: start; justify-content: flex-start; align-self: auto">
+        
+
+        
+      <div>
+          <div style="display: flex; flex-direction: column; width: 100%;">
+          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: 20px;">Ce que ça donne</div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: clamp(18px, 2.6vw, 40px);">
+            <div data-inview="1" style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.6vw, 30px); border-radius: 20px; background: #fff; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+              <div data-count="2023" style="font-size: clamp(38px, 4.4vw, 68px); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; color: #2c313d; font-variant-numeric: tabular-nums;">2023</div>
+              <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #5b6272;">Fondé à Lausanne</div>
+            </div>
+            <div data-inview="1" style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.6vw, 30px); border-radius: 20px; background: #fff; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+              <div data-count="120" data-prefix="+" style="font-size: clamp(38px, 4.4vw, 68px); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; color: #2c313d; font-variant-numeric: tabular-nums;">+120</div>
+              <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #5b6272;">Productions par an</div>
+            </div>
+            <div data-inview="1" style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.6vw, 30px); border-radius: 20px; background: #fff; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+              <div data-count="8" style="font-size: clamp(38px, 4.4vw, 68px); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; color: #2c313d; font-variant-numeric: tabular-nums;">8</div>
+              <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #5b6272;">Collaborateurs permanents</div>
+            </div>
+            <div data-inview="1" style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.6vw, 30px); border-radius: 20px; background: #fff; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+              <div data-count="40" data-suffix="M" style="font-size: clamp(38px, 4.4vw, 68px); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; color: #2c313d; font-variant-numeric: tabular-nums;">40M</div>
+              <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #5b6272;">Vues cumulées</div>
+            </div>
+          </div>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-direction: column;">
+            
+            
+            
+          </div>
+        </div><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: 20px;">Comment nous travaillons</div>
+          <div style="box-sizing: border-box"><h2 data-split="1" style="margin: 0 0 22px; font-size: clamp(26px, 3vw, 42px); font-weight: 500; line-height: 1.08; letter-spacing: -0.035em; color: #2c313d; text-wrap: pretty;">Une structure légère, des engagements tenus.</h2></div><div style="box-sizing: border-box; display: grid; flex-direction: row; gap: 12px; justify-content: flex-start; grid-template-columns: 1fr 1fr"></div>
+          
+          <div data-studio-copy="1" style="box-sizing: border-box; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 2.6vw, 40px); align-items: start; margin-bottom: 26px; justify-content: flex-start"><p data-inview="1" style="margin: 0; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.65; color: #5b6272; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Nous sommes une équipe restreinte et volontairement stable : les personnes qui vous répondent en réunion sont celles qui tournent, montent et diffusent. Pas de sous-traitance en cascade, pas d'intermédiaire qui dilue l'intention.</p><p data-inview="1" style="margin: 0; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.65; color: #5b6272 opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Chaque projet s'ouvre sur des objectifs chiffrés et se clôt sur un bilan honnête — y compris quand les résultats nous contredisent. C'est la seule façon d'apprendre assez vite pour rester pertinents sur des plateformes qui changent tous les six mois.</p>
+</div>
+          <div onClick="{{ goApproche }}" style="display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 15px; color: #2c313d; border-bottom: 1px solid rgba(44,49,61,0.3); padding-bottom: 3px;" style-hover="border-color: #2c313d;">Découvrir notre approche →</div>
+        </div>
+    </section>
+
+    <section style="padding: clamp(60px, 9vh, 110px) clamp(20px, 5vw, 64px) clamp(80px, 12vh, 140px); background: linear-gradient(168deg, #fbeef6 0%, #f7f8fc 55%, #eef1fb 100%);">
+      <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;">
+        <div style="padding: 30px 28px; border-radius: 20px; background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.9);">
+          <h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500; letter-spacing: -0.025em; color: #2c313d;">Production mutualisée</h3>
+          <p data-inview="1" style="margin: 0; font-size: 15px; line-height: 1.6; color: #5b6272; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Un tournage, plusieurs actifs. La qualité d'une campagne au rythme d'un feed.</p>
+        </div>
+        <div style="padding: 30px 28px; border-radius: 20px; background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.9);">
+          <h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500; letter-spacing: -0.025em; color: #2c313d;">User centric</h3>
+          <p data-inview="1" style="margin: 0; font-size: 15px; line-height: 1.6; color: #5b6272; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Nous partons des besoins médiatiques de l'audience, pas du brief interne.</p>
+        </div>
+        <div style="padding: 30px 28px; border-radius: 20px; background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.9);">
+          <h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500; letter-spacing: -0.025em; color: #2c313d;">Transparence</h3>
+          <p data-inview="1" style="margin: 0; font-size: 15px; line-height: 1.6; color: #5b6272; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">KPI et objectifs SMART définis ensemble, revus à chaque cycle.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  </sc-if>
+
+
+  <!-- ————————————————— JOBS ————————————————— -->
+  <sc-if value="{{ isJobs }}">
+  <div data-screen-label="Jobs" style="background: linear-gradient(172deg, #eef1fb 0%, #f7f8fc 26%, #fbeef6 42%, #f7f8fc 62%, #f7f8fc 100%);">
+
+    <section style="padding: clamp(120px, 15vh, 170px) clamp(20px, 5vw, 64px) clamp(70px, 11vh, 120px);">
+      <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(24px, 4vw, 70px); align-items: end;">
+        <div>
+          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: 18px;">Nous rejoindre</div>
+          <h1 data-split="1" style="margin: 0; font-size: clamp(36px, 5vw, 72px); font-weight: 500; line-height: 1; letter-spacing: -0.045em; color: #2c313d; text-wrap: pretty;">Huit personnes, et de la place pour la suivante.</h1>
+        </div>
+        <p data-inview="1" style="margin: 0; max-width: 46ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.6; color: #4c525f; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">Nous recrutons peu, et lentement. Ce que nous cherchons : des gens qui tiennent un projet de bout en bout, qui assument un point de vue éditorial et qui préfèrent une idée juste à un rendu spectaculaire.</p>
+      </div>
+    </section>
+
+    <section style="padding: clamp(40px, 7vh, 90px) clamp(20px, 5vw, 64px) clamp(70px, 11vh, 130px);">
+      <div style="max-width: 1240px; margin: 0 auto;">
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8d93a3; margin-bottom: clamp(18px, 3vh, 30px);">Postes ouverts</div>
+          <div data-inview="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(14px, 3vw, 56px); align-items: start; padding: clamp(24px, 3.4vh, 38px) 0; border-top: 1px solid rgba(44,49,61,0.14); opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+            <div>
+              <h3 style="margin: 0 0 12px; font-size: clamp(20px, 2vw, 28px); font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; color: #2c313d; text-wrap: pretty;">Monteur·se — formats courts</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <span style="padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(44,49,61,0.1); font-size: 14px; color: #2c313d;">CDI 80–100 %</span>
+                <span style="padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(44,49,61,0.1); font-size: 14px; color: #2c313d;">Lausanne</span>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start;">
+              <p style="margin: 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.65; color: #5b6272;">Vous montez deux à trois épisodes par semaine, en horizontal et en vertical, et vous tenez la charte de sous-titrage de bout en bout.</p>
+              <a href="mailto:{{ contactEmail }}?subject=Monteur%C2%B7se%20%E2%80%94%20formats%20courts" style="padding: 13px 26px; border-radius: 999px; background: #2c313d; color: #fff; font-size: 15px; transition: background .25s ease;" style-hover="background: #6f7ae0;">Postuler</a>
+            </div>
+          </div>
+          <div data-inview="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(14px, 3vw, 56px); align-items: start; padding: clamp(24px, 3.4vh, 38px) 0; border-top: 1px solid rgba(44,49,61,0.14); opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+            <div>
+              <h3 style="margin: 0 0 12px; font-size: clamp(20px, 2vw, 28px); font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; color: #2c313d; text-wrap: pretty;">Producteur·rice de contenu</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <span style="padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(44,49,61,0.1); font-size: 14px; color: #2c313d;">CDI 100 %</span>
+                <span style="padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(44,49,61,0.1); font-size: 14px; color: #2c313d;">Lausanne</span>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start;">
+              <p style="margin: 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.65; color: #5b6272;">Du cadrage client au plan de tournage : vous tenez les budgets, les plannings et la qualité éditoriale des séries que nous livrons.</p>
+              <a href="mailto:{{ contactEmail }}?subject=Producteur%C2%B7rice%20de%20contenu" style="padding: 13px 26px; border-radius: 999px; background: #2c313d; color: #fff; font-size: 15px; transition: background .25s ease;" style-hover="background: #6f7ae0;">Postuler</a>
+            </div>
+          </div>
+          <div data-inview="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(14px, 3vw, 56px); align-items: start; padding: clamp(24px, 3.4vh, 38px) 0; border-top: 1px solid rgba(44,49,61,0.14); opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+            <div>
+              <h3 style="margin: 0 0 12px; font-size: clamp(20px, 2vw, 28px); font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; color: #2c313d; text-wrap: pretty;">Stage — production éditoriale</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <span style="padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(44,49,61,0.1); font-size: 14px; color: #2c313d;">Stage 6 mois</span>
+                <span style="padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(44,49,61,0.1); font-size: 14px; color: #2c313d;">Lausanne</span>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start;">
+              <p style="margin: 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.65; color: #5b6272;">Six mois pour apprendre le métier sur des projets réels : recherche, casting, plateau, dérushage, diffusion.</p>
+              <a href="mailto:{{ contactEmail }}?subject=Stage%20%E2%80%94%20production%20%C3%A9ditoriale" style="padding: 13px 26px; border-radius: 999px; background: #2c313d; color: #fff; font-size: 15px; transition: background .25s ease;" style-hover="background: #6f7ae0;">Postuler</a>
+            </div>
+          </div>
+        <div data-inview="1" style="margin-top: clamp(40px, 6vh, 70px); padding: clamp(26px, 3.4vw, 44px); border-radius: 26px; background: #fff; box-shadow: 0 24px 60px rgba(44,49,61,0.08); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(18px, 3vw, 50px); align-items: center; opacity: 0; transform: translateY(26px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);">
+          <div>
+            <h3 style="margin: 0 0 10px; font-size: clamp(19px, 1.8vw, 26px); font-weight: 500; letter-spacing: -0.03em; color: #2c313d;">Rien qui vous corresponde ?</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5b6272;">Envoyez-nous trois liens et deux lignes sur ce que vous voudriez faire ici. Nous lisons tout.</p>
+          </div>
+          <a href="mailto:{{ contactEmail }}?subject=Candidature%20spontan%C3%A9e" style="justify-self: start; padding: 15px 30px; border-radius: 999px; background: #2c313d; color: #fff; font-size: 15px; transition: background .25s ease;" style-hover="background: #6f7ae0;">Candidature spontanée</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  </sc-if>
+
+  <!-- ————————————————— CONTACT ————————————————— -->
+  <sc-if value="{{ isContact }}">
+  <div data-screen-label="Contact">
+
+    <section style="position: relative; overflow: hidden; padding: clamp(120px, 15vh, 170px) clamp(20px, 5vw, 64px) clamp(70px, 11vh, 130px); background: linear-gradient(125deg, #cbdcfb 0%, #f0f1fd 48%, #fbd4e9 100%);">
+      <div style="position: absolute; inset: -30%; background: radial-gradient(40% 40% at 60% 30%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%); animation: drift 24s ease-in-out infinite;"></div>
+      <div style="position: relative; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(30px, 5vw, 80px); align-items: start;">
+
+        <div style="display: flex; flex-direction: column; gap: clamp(26px, 4vh, 44px);">
+          <div style="display: flex; align-items: center; gap: 9px;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #6f7ae0;"></span>
+            <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #5b6272;">Contact</span>
+          </div>
+          <div>
+            <h1 style="margin: 0 0 18px; font-size: clamp(34px, 4.4vw, 62px); font-weight: 500; line-height: 1.02; letter-spacing: -0.045em; color: #2c313d; text-wrap: pretty;">Parlons de votre prochain actif média.</h1>
+            <p style="margin: 0; max-width: 46ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.6; color: #4c525f;">Une question, un format à cadrer, un calendrier à tenir ? Dites-nous où vous en êtes — nous revenons vers vous sous 48 h ouvrées avec une première lecture, pas un devis automatique.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 18px; padding: clamp(22px, 2.6vw, 30px); border-radius: 22px; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%);">
+            <div>
+              <div style="font-size: clamp(17px, 1.5vw, 21px); font-weight: 500; letter-spacing: -0.03em; color: #2c313d;">Plutôt un appel de 20 minutes ?</div>
+              <div style="margin-top: 8px; font-size: 14px; line-height: 1.55; color: #5b6272;">Un créneau avec un responsable de production, sans préparation nécessaire.</div>
+            </div>
+            <div onClick="{{ openBooking }}" style="cursor: pointer; text-align: center; padding: 15px; border-radius: 999px; background: #2c313d; color: #fff; font-size: 15px; transition: background .25s ease;" style-hover="background: #6f7ae0;">Réserver un créneau</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #4c525f;">
+            <a href="mailto:{{ contactEmail }}" style="align-self: flex-start; border-bottom: 1px solid rgba(76,82,95,0.35); color: #4c525f;">{{ contactEmail }}</a>
+            <span>19 chemin de Montolivet, 1006 Lausanne</span>
+          </div>
+        </div>
+
+        <div style="padding: clamp(24px, 3vw, 40px); border-radius: 26px; background: #fff; box-shadow: 0 24px 60px rgba(44,49,61,0.10);">
+          <div style="display: flex; flex-direction: column; gap: 18px;">
+            <label style="display: flex; flex-direction: column; gap: 8px;">
+              <span style="font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: #2c313d;">Nom</span>
+              <input name="Nom" type="text" value="{{ formNom }}" onChange="{{ onField }}" placeholder="Nom" style="padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(44,49,61,0.12); background: #fff; font-family: inherit; font-size: 15px; color: #2c313d; outline: none; transition: border-color .2s ease;" style-focus="border-color: #6f7ae0;" />
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 8px;">
+              <span style="font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: #2c313d;">Entreprise</span>
+              <input name="Entreprise" type="text" value="{{ formEntreprise }}" onChange="{{ onField }}" placeholder="Entreprise" style="padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(44,49,61,0.12); background: #fff; font-family: inherit; font-size: 15px; color: #2c313d; outline: none; transition: border-color .2s ease;" style-focus="border-color: #6f7ae0;" />
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 8px;">
+              <span style="font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: #2c313d;">Email</span>
+              <input name="Email" type="email" value="{{ formEmail }}" onChange="{{ onField }}" placeholder="Email" style="padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(44,49,61,0.12); background: #fff; font-family: inherit; font-size: 15px; color: #2c313d; outline: none; transition: border-color .2s ease;" style-focus="border-color: #6f7ae0;" />
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 8px;">
+              <span style="font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: #2c313d;">Message</span>
+              <textarea name="Message" rows="5" value="{{ formMessage }}" onChange="{{ onField }}" placeholder="Votre objectif en deux lignes" style="padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(44,49,61,0.12); background: #fff; font-family: inherit; font-size: 15px; color: #2c313d; outline: none; transition: border-color .2s ease; resize: vertical;" style-focus="border-color: #6f7ae0;"></textarea>
+            </label>
+            <div onClick="{{ sendForm }}" style="cursor: pointer; text-align: center; padding: 17px; border-radius: 999px; background: {{ sendBg }}; color: #fff; font-size: 15px; transition: background .25s ease;" style-hover="background: #6f7ae0;">{{ sendLabel }}</div>
+            <div style="font-size: 12px; color: #8d93a3; text-align: center;">{{ sendNote }}</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+  </sc-if>
+
+  <footer style="padding: clamp(50px, 8vh, 90px) clamp(20px, 5vw, 64px) 40px; background: #2c313d; color: rgba(255,255,255,0.7);">
+    <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; align-items: start;">
+      <div>
+        <img src="assets/nuee-wordmark-white.png" alt="nuée" style="height: 34px; width: auto; display: block; margin-bottom: 20px; color: transparent; font-size: 0;">
+        <div style="font-size: 14px; line-height: 1.6;">Petits écrans, grandes idées.<br>Lausanne, Suisse.</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
+        <div onClick="{{ goApproche }}" style="cursor: pointer;" style-hover="color: #fff;">Approche</div>
+        <div onClick="{{ goTravaux }}" style="cursor: pointer;" style-hover="color: #fff;">Réalisations</div>
+        <div onClick="{{ goStudio }}" style="cursor: pointer;" style-hover="color: #fff;">Studio</div>
+        <div onClick="{{ goJobs }}" style="cursor: pointer;" style-hover="color: #fff;">Jobs</div>
+        <div onClick="{{ goContact }}" style="cursor: pointer;" style-hover="color: #fff;">Contact</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
+        <a href="mailto:{{ contactEmail }}" style="color: rgba(255,255,255,0.7);" style-hover="color: #fff;">{{ contactEmail }}</a>
+        <span>19 chemin de Montolivet<br>1006 Lausanne</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <a href="https://www.instagram.com/" aria-label="Instagram" style="display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.72); transition: background .25s ease, color .25s ease, border-color .25s ease;" style-hover="background: #fff; color: #2c313d; border-color: #fff;"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="https://www.linkedin.com/" aria-label="LinkedIn" style="display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.72); transition: background .25s ease, color .25s ease, border-color .25s ease;" style-hover="background: #fff; color: #2c313d; border-color: #fff;"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M4.9 3.5a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2zM3.2 9.3h3.4V21H3.2V9.3zm5.6 0h3.3v1.6h.05c.46-.83 1.6-1.7 3.28-1.7 3.5 0 4.15 2.2 4.15 5.05V21h-3.45v-5.1c0-1.22-.02-2.78-1.75-2.78-1.76 0-2.03 1.32-2.03 2.7V21H8.8V9.3z"></path></svg></a>
+          <a href="https://www.tiktok.com/" aria-label="TikTok" style="display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.72); transition: background .25s ease, color .25s ease, border-color .25s ease;" style-hover="background: #fff; color: #2c313d; border-color: #fff;"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M14.1 3h2.6c.18 1.5.98 2.83 2.16 3.66.75.53 1.65.85 2.62.9v2.63a7.9 7.9 0 0 1-4.62-1.6v6.34a5.94 5.94 0 1 1-5.94-5.94c.3 0 .6.02.89.07v2.72a3.28 3.28 0 1 0 2.29 3.13V3z"></path></svg></a>
+        </div>
+        <a href="https://nuee.ch/mentions-legales" style="color: rgba(255,255,255,0.7); margin-top: 6px;" style-hover="color: #fff;">Mentions légales</a>
+      </div>
+    </div>
+    <div style="max-width: 1240px; margin: 48px auto 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 12px; color: rgba(255,255,255,0.45);">© 2026 nuée. Tous droits réservés.</div>
+  </footer>
+
+
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showLogos&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Contenu&quot;},&quot;showMatrix&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Contenu&quot;},&quot;contactEmail&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;info@nuee.ch&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenu&quot;}}">
+class Component extends DCLogic {
+  state = { page: "home", filter: "Tout", menuOpen: false, narrow: typeof window !== "undefined" && window.innerWidth < 860,
+    booking: false, bookM: null, bookDay: null, bookSlot: null, bookDone: false, loaded: false };
+
+  bookMonthStart() {
+    const t = new Date();
+    const base = new Date(t.getFullYear(), t.getMonth(), 1);
+    base.setMonth(base.getMonth() + (this.state.bookM || 0));
+    return base;
+  }
+  bookAvailable(d) {
+    const t = new Date(); t.setHours(0, 0, 0, 0);
+    const wd = d.getDay();
+    return d >= t && wd !== 0 && wd !== 6;
+  }
+
+  componentDidMount() {
+    // écran de chargement : il se retire dès que le « n » de verre a fini son tour
+    // (pas de temporisation arbitraire ; filet de sécurité si la 3D échoue)
+    this._onSpinDone = () => { this._loaderDone = true; this.hideLoader(); };
+    document.addEventListener('nuee-ready', this._onSpinDone);
+    this._loadT = setTimeout(() => { this._loaderDone = true; this.hideLoader(); }, 3500);
+    this._pt = { x: 0.5, y: 0.5, cx: 0.5, cy: 0.5 };
+    this._onMove = (e) => {
+      this._raw = { x: e.clientX, y: e.clientY };
+      const host = document.querySelector('[data-hero]');
+      if (!host) return;
+      const r = host.getBoundingClientRect();
+      this._pt.x = (e.clientX - r.left) / r.width;
+      this._pt.y = (e.clientY - r.top) / r.height;
+      this._inside = e.clientY > r.top && e.clientY < r.bottom;
+    };
+    window.addEventListener('pointermove', this._onMove, { passive: true });
+    this._onResize = () => {
+      this._dirty = 3;
+      this._drifts = null;
+      const n = window.innerWidth < 860;
+      if (n !== this.state.narrow) this.setState({ narrow: n, menuOpen: false });
+    };
+    window.addEventListener('resize', this._onResize, { passive: true });
+    this._onResize();
+    const tick = () => {
+      const p = this._pt;
+      // n'exécuter le travail lié au défilement que lorsque la page a bougé :
+      // sinon on recalculait des dizaines de rectangles à chaque image
+      const sy = window.scrollY;
+      const scrolled = sy !== this._lsy || this._dirty > 0;
+      if (sy !== this._lsy) this._dirty = 3; else if (this._dirty > 0) this._dirty--;
+      this._lsy = sy;
+      const pg = this.state.page;
+      const moving = Math.abs(p.x - p.cx) > 0.0015 || Math.abs(p.y - p.cy) > 0.0015;
+      if (this._heroOn !== false && (moving || scrolled)) {
+        p.cx += (p.x - p.cx) * 0.035;
+        p.cy += (p.y - p.cy) * 0.035;
+        if (!this._orbs) this._orbs = Array.from(document.querySelectorAll('[data-orb-wrap]')).map((el) => ({ el, d: parseFloat(el.dataset.depth) || 0 }));
+        for (const o of this._orbs) {
+          o.el.style.transform = 'translate3d(' + ((p.cx - 0.5) * o.d * 0.35).toFixed(2) + 'px,' + ((p.cy - 0.5) * o.d * 0.2).toFixed(2) + 'px,0)';
+        }
+        if (this._cur === undefined) this._cur = document.querySelector('[data-cursor-orb]');
+        if (this._cur) {
+          this._cur.style.transform = 'translate3d(' + ((p.cx - 0.5) * 55).toFixed(2) + '%,' + ((p.cy - 0.5) * 45).toFixed(2) + '%,0)';
+          this._cur.style.opacity = this._inside ? '0.45' : '0';
+        }
+      }
+      // horloges propres (défilé, inertie) : chaque image ; le reste suit le défilement
+      if (pg === "home") { this.updateArc(); this.updateValuenceTilt(); }
+      if (pg === "studio") this.updateTeamTicker();
+      this.updateDrift();
+      if (scrolled) {
+        if (pg === "home") this.updateHeroParallax();
+        this.updateInfoSteps();
+        this.updateStackReveal();
+      }
+      if (scrolled) this.updateParallax();
+      this.updateNavPill();
+      if (sy !== this._hdrY) { this.updateHeader(sy); this._hdrY = sy; }
+      if (this._loaderDone) this.hideLoader();
+      if (this._inviewPage !== this.state.page) {
+        this._inviewPage = this.state.page; this._dirty = 3; this._drifts = null;
+        if (pg === "studio") this.shuffleTeam();
+        this.setupInview();
+      }
+      this._raf = requestAnimationFrame(tick);
+    };
+    this._raf = requestAnimationFrame(tick);
+    this.setupArc();
+    this.setupCounters();
+  }
+
+  // le bloc Valuence s'incline vers le curseur, amorti image par image
+  updateValuenceTilt() {
+    const panel = document.querySelector('[data-valuence]');
+    if (!panel) { this._vt = null; return; }
+    const stack = panel.querySelector('[data-valuence-stack]');
+    if (!stack) return;
+    const r = panel.getBoundingClientRect();
+    if (!r.width || !r.height || r.bottom < 0 || r.top > window.innerHeight) return;
+    const items = stack.querySelectorAll('[data-vt]');
+    if (!items.length) return;
+    if (!this._vt || this._vt.length !== items.length) this._vt = Array.from(items, () => 0);
+    const raw = this._raw;
+    let nx = 0;
+    if (raw) nx = Math.max(-1.5, Math.min(1.5, (raw.x - (r.left + r.width / 2)) / (r.width / 2)));
+    // chaque pastille a sa propre amplitude et sa propre inertie : le bloc s'incline en décalé
+    const amp = [5.4, 2.2, 4.2, 1.6, 6.2];
+    const ease = [0.085, 0.032, 0.055, 0.024, 0.042];
+    for (let i = 0; i < items.length; i++) {
+      const target = nx * (amp[i] || 4);
+      this._vt[i] += (target - this._vt[i]) * (ease[i] || 0.05);
+      items[i].style.transform = 'rotate(' + this._vt[i].toFixed(2) + 'deg)';
+    }
+  }
+
+  // ticker portraits du studio : défilement continu + glisser à la souris/au doigt
+  updateTeamTicker() {
+    const vp = document.querySelector('[data-team-viewport]');
+    if (!vp) { this._tt = null; return; }
+    const track = vp.querySelector('[data-team-track]');
+    if (!track) return;
+    if (!this._tt || this._tt.vp !== vp) {
+      const t = { vp, track, x: 0, loop: 0, drag: false, lastX: 0, vel: 0, last: performance.now() };
+      this._tt = t;
+      const down = (e) => { t.drag = true; t.lastX = e.clientX; t.vel = 0; vp.style.cursor = 'grabbing'; };
+      const move = (e) => {
+        if (!t.drag) return;
+        const dx = e.clientX - t.lastX;
+        t.lastX = e.clientX;
+        t.x += dx; t.vel = dx;
+      };
+      const up = () => { if (!t.drag) return; t.drag = false; vp.style.cursor = 'grab'; };
+      vp.addEventListener('pointerdown', down);
+      window.addEventListener('pointermove', move, { passive: true });
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+      t.off = () => {
+        vp.removeEventListener('pointerdown', down);
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+      };
+      this._ttOff = t.off;
+    }
+    const t = this._tt;
+    const row = track.firstElementChild;
+    t.loop = row ? row.offsetWidth : 0;
+    if (!t.loop) return;
+    const now = performance.now();
+    const dt = Math.min(64, now - t.last) / 1000;
+    t.last = now;
+    if (t.drag) {
+      // rien de plus : le pointeur pilote
+    } else {
+      t.vel *= 0.92;
+      t.x += t.vel - 26 * dt; // dérive lente vers la gauche
+    }
+    if (t.x <= -t.loop) t.x += t.loop;
+    if (t.x > 0) t.x -= t.loop;
+    track.style.transform = 'translate3d(' + t.x.toFixed(2) + 'px,0,0)';
+  }
+
+  componentDidUpdate() {
+    this.setupCounters();
+  }
+
+  setupArc() {
+    const ticker = document.querySelector('[data-ticker]');
+    if (!ticker) return;
+    this._ticker = ticker;
+    ticker.style.animation = 'none';
+    // fresh mount: never inherit shift/transform from a previous instance
+    this._shift = 0;
+    ticker.style.transform = '';
+    const measure = () => {
+      const rows = ticker.children;
+      this._loop = rows[0] ? rows[0].offsetWidth : 0;
+      this._cards = Array.from(ticker.querySelectorAll('[data-arc-card]')).map((el) => ({
+        el,
+        cx: el.offsetLeft + el.offsetWidth / 2,
+        last: null,
+      }));
+      this._left = ticker.getBoundingClientRect().left - (this._shift || 0);
+    };
+    measure();
+    this._arcOn = false;
+    this._arcIo = new IntersectionObserver((e) => { this._arcOn = e[0].isIntersecting; }, { rootMargin: '250px 0px' });
+    this._arcIo.observe(ticker);
+    this._onResizeArc = () => { this._shift = 0; measure(); };
+    window.addEventListener('resize', this._onResizeArc, { passive: true });
+    this._elapsed = 0;
+    this._lastT = performance.now();
+    this._shift = 0;
+    let curCard = null;
+    const clearCard = () => {
+      if (!curCard) return;
+      const l = curCard.querySelector('[data-card-label]');
+      if (l) { l.style.opacity = '0'; l.style.transform = 'translateY(6px)'; }
+      curCard.firstElementChild.style.transform = '';
+      curCard = null;
+    };
+    this._clearCard = clearCard;
+    // pointer tracked globally: the tick loop re-checks the hover every frame,
+    // so a missed pointerleave can never leave the ticker stuck in pause
+    this._px = -1; this._py = -1;
+    this._onPtrMove = (e) => { this._px = e.clientX; this._py = e.clientY; };
+    window.addEventListener('pointermove', this._onPtrMove, { passive: true });
+    if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
+      this._noHover = true;
+      ticker.querySelectorAll('[data-card-label]').forEach((l) => { l.style.opacity = '1'; l.style.transform = 'translateY(0)'; });
+    }
+    this._setCard = (card) => {
+      if (card === curCard) return;
+      clearCard();
+      if (!card) { this._paused = false; return; }
+      curCard = card;
+      this._paused = true;
+      const l = card.querySelector('[data-card-label]');
+      if (l) { l.style.opacity = '1'; l.style.transform = 'translateY(0)'; }
+      card.firstElementChild.style.transform = 'scale(1.05)';
+    };
+    this._getCurCard = () => curCard;
+    const hero = document.querySelector('[data-hero]');
+    if (hero) {
+      this._heroIo = new IntersectionObserver((e) => { this._heroOn = e[0].isIntersecting; });
+      this._heroIo.observe(hero);
+    }
+  }
+
+  updateHeroParallax() {
+    const follow = document.querySelector('[data-hero-follow]');
+    if (!follow) { this._heroMedia = null; return; }
+    if (!this._heroMedia || !this._heroMedia.isConnected) {
+      this._heroMedia = document.querySelector('[data-hero-media]');
+      this._heroText = document.querySelector('[data-hero-text]');
+      this._lastHeroP = null;
+    }
+    if (!this._heroMedia) return;
+    const vh = window.innerHeight;
+    const p = Math.max(0, Math.min(1, 1 - follow.getBoundingClientRect().top / vh));
+    const k = Math.round(p * 400) / 400;
+    if (k === this._lastHeroP) return;
+    this._lastHeroP = k;
+    // scale 1.25 covers ±12.5% — never translate beyond, or the section bg shows through
+    this._heroMedia.style.transform = 'translateY(' + (-12 * k).toFixed(2) + '%) scale(1.25)';
+    if (this._heroText) {
+      // no downward drift: the title must never get clipped by the hero edge
+      this._heroText.style.opacity = String(Math.max(0, Math.min(1, (0.9 - k) / 0.4)));
+    }
+  }
+
+  updateInfoSteps() {
+    const sec = document.querySelector('[data-info-section]');
+    if (!sec) { this._infoSteps = null; return; }
+    if (window.innerWidth <= 900) { this._infoSteps = null; this._infoO = null; return; }
+    if (!this._infoSteps || !this._infoSteps[0] || !this._infoSteps[0].isConnected) {
+      this._infoSteps = Array.from(document.querySelectorAll('[data-info-step]'));
+      this._lastSeg = null;
+    }
+    const n = this._infoSteps.length;
+    if (!n) return;
+    const vh = window.innerHeight;
+    const r = sec.getBoundingClientRect();
+    const span = Math.max(1, r.height - vh);
+    const p = Math.max(0, Math.min(1, -r.top / span));
+    const seg = Math.min(n - 0.5, Math.max(0.5, p * n));
+    // discrete active step: scroll picks WHICH step, time drives the fade — no stuck in-between state
+    const active = Math.max(0, Math.min(n - 1, Math.floor(seg)));
+    if (!this._infoO || this._infoO.length !== n) this._infoO = this._infoSteps.map((_, i) => (i === active ? 1 : 0));
+    for (let i = 0; i < n; i++) {
+      const el = this._infoSteps[i];
+      const target = i === active ? 1 : 0;
+      let o = this._infoO[i];
+      o += (target - o) * 0.14;
+      if (Math.abs(target - o) < 0.005) o = target;
+      if (o === this._infoO[i] && o === target) continue;
+      this._infoO[i] = o;
+      const gone = 1 - o;
+      const dir = i < active ? 1 : (i > active ? -1 : (this._infoLast != null && i < this._infoLast ? -1 : 1));
+      el.style.opacity = o.toFixed(3);
+      el.style.transform = 'translateY(' + (dir * gone * gone * 34).toFixed(1) + 'px)';
+      el.style.filter = gone > 0.02 ? 'blur(' + (gone * 3).toFixed(2) + 'px)' : '';
+      el.style.pointerEvents = o > 0.5 ? 'auto' : 'none';
+    }
+    this._infoLast = active;
+  }
+
+  // stacked-panel reveal: when a pinned panel is mostly on screen, play its children's
+  // staggered entrances; reset when it leaves downward so it replays on the way back
+  updateStackReveal() {
+    const secs = document.querySelectorAll('[data-stack]');
+    if (!secs.length) return;
+    const vh = window.innerHeight;
+    secs.forEach((sec) => {
+      const r = sec.getBoundingClientRect();
+      const on = r.top < vh * 0.55;
+      const off = r.top > vh * 0.92;
+      if (on && sec._revealed !== true) {
+        sec._revealed = true;
+        sec.querySelectorAll('[data-reveal]').forEach((el) => { el.style.opacity = '1'; el.style.transform = el.hasAttribute('data-reveal-scale') ? 'scale(1)' : 'translateY(0)'; });
+      } else if (off && sec._revealed !== false) {
+        sec._revealed = false;
+        sec.querySelectorAll('[data-reveal]').forEach((el) => { el.style.opacity = '0'; el.style.transform = el.hasAttribute('data-reveal-scale') ? 'scale(0)' : 'translateY(30px)'; });
+      }
+    });
+  }
+
+  updateArc() {
+    if (!this._arcOn || document.hidden || !this._cards || !this._loop) return;
+    // per-frame hover hit-test: pause only while the pointer is truly over a card
+    if (this._setCard && this._px >= 0 && !this._noHover) {
+      const tr = this._ticker.getBoundingClientRect();
+      if (this._py < tr.top - 4 || this._py > tr.bottom + 4 || this._px < 0) {
+        this._setCard(null);
+      } else {
+        const hit = document.elementFromPoint(this._px, this._py);
+        this._setCard(hit ? hit.closest('[data-arc-card]') : null);
+      }
+    }
+    const now = performance.now();
+    const dt = Math.min(64, now - this._lastT);
+    this._lastT = now;
+    if (!this._paused) this._elapsed += dt;
+    this._shift = -((this._elapsed * (this._loop / 42000)) % this._loop);
+    this._ticker.style.transform = 'translate3d(' + this._shift.toFixed(1) + 'px,0,0)';
+    const vw = window.innerWidth;
+    const base = this._left + this._shift;
+    for (const c of this._cards) {
+      const x = base + c.cx;
+      if (x < -340 || x > vw + 340) continue;
+      const d = Math.max(-1.4, Math.min(1.4, (x / vw - 0.5) * 2));
+      const k = Math.round(d * 240) / 240;
+      if (c.last === k) continue;
+      c.last = k;
+      // concave cylinder: centre farthest, edges come toward the viewer and face inward
+      const z = k * k * 190;
+      c.el.style.transform = 'perspective(1250px) translateZ(' + z.toFixed(1) + 'px) rotateY(' + (-k * 30).toFixed(2) + 'deg)';
+    }
+  }
+
+  setupCounters() {
+    if (!this._io) {
+      this._io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            this._io.unobserve(e.target);
+            this.runCount(e.target);
+          }
+        });
+      }, { threshold: 0.4 });
+    }
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      if (el.dataset.counted) return;
+      el.dataset.counted = '1';
+      const pre = el.dataset.prefix || '';
+      const suf = el.dataset.suffix || '';
+      el.textContent = pre + '0' + suf;
+      this._io.observe(el);
+    });
+  }
+
+  runCount(el) {
+    // slot-machine digit scramble: each digit spins, then locks left to right
+    const final = (el.dataset.prefix || '') + el.dataset.count + (el.dataset.suffix || '');
+    const chars = Array.from(final);
+    const digitIdx = chars.map((c, i) => (/\d/.test(c) ? i : -1)).filter((i) => i >= 0);
+    if (!digitIdx.length) { el.textContent = final; return; }
+    el.style.fontVariantNumeric = 'tabular-nums';
+    const dur = 1400, stag = 420;
+    const t0 = performance.now();
+    let lastFrame = 0;
+    const step = (now) => {
+      const t = now - t0;
+      if (now - lastFrame > 50) {
+        lastFrame = now;
+        const out = chars.slice();
+        let done = true;
+        digitIdx.forEach((idx, di) => {
+          const lockAt = dur - stag + (stag * (di + 1)) / digitIdx.length;
+          if (t < lockAt) { out[idx] = String(Math.floor(Math.random() * 10)); done = false; }
+        });
+        el.textContent = out.join('');
+        if (done) { el.textContent = final; return; }
+      }
+      if (t < dur + 60) requestAnimationFrame(step); else el.textContent = final;
+    };
+    requestAnimationFrame(step);
+  }
+
+  componentWillUnmount() {
+    if (this._ttOff) this._ttOff();
+    window.removeEventListener('pointermove', this._onMove);
+    window.removeEventListener('resize', this._onResize);
+    if (this._onResizeArc) window.removeEventListener('resize', this._onResizeArc);
+    if (this._arcIo) this._arcIo.disconnect();
+    if (this._heroIo) this._heroIo.disconnect();
+    if (this._io) this._io.disconnect();
+    cancelAnimationFrame(this._raf);
+  }
+
+  go(page) {
+    this.setState({ page, menuOpen: false });
+    window.scrollTo({ top: 0, behavior: "instant" });
+    // the ticker is remounted when we come back home: rebind the arc to the new nodes
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const t = document.querySelector('[data-ticker]');
+      if (t && t !== this._ticker) {
+        if (this._arcIo) this._arcIo.disconnect();
+        if (this._onResizeArc) window.removeEventListener('resize', this._onResizeArc);
+        if (this._onPtrMove) window.removeEventListener('pointermove', this._onPtrMove);
+        this.setupArc();
+      }
+    }));
+  }
+
+  bookingVals() {
+    const MONTHS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+    const start = this.bookMonthStart();
+    const y = start.getFullYear(), m = start.getMonth();
+    const lead = (start.getDay() + 6) % 7; // semaine commençant lundi
+    const days = new Date(y, m + 1, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < lead; i++) cells.push({ key: "b" + i, blank: true, label: "", avail: false, sel: false, pick: null });
+    for (let d = 1; d <= days; d++) {
+      const date = new Date(y, m, d);
+      const avail = this.bookAvailable(date);
+      const sel = this.state.bookDay === d && !!avail;
+      cells.push({
+        key: "d" + d, blank: false, label: String(d), avail, sel,
+        bg: sel ? "#2c313d" : (avail ? "#eef1fd" : "transparent"),
+        color: sel ? "#ffffff" : (avail ? "#3f4756" : "#c2c7d2"),
+        weight: avail ? 500 : 400,
+        cursor: avail ? "pointer" : "default",
+        pick: avail ? () => this.setState({ bookDay: d, bookSlot: null }) : null,
+      });
+    }
+    const dayDate = this.state.bookDay ? new Date(y, m, this.state.bookDay) : null;
+    const DAYNAMES = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+    const slotTimes = ["09:00","09:30","10:00","11:00","14:00","14:30","15:30","16:30"];
+    return {
+      booking: this.state.booking,
+      openBooking: () => this.setState({ booking: true, bookM: 0, bookDay: null, bookSlot: null, bookDone: false }),
+      closeBooking: () => this.setState({ booking: false }),
+      stopProp: (e) => e.stopPropagation(),
+      bookMonthLabel: MONTHS[m] + " " + y,
+      bookCells: cells,
+      bookWeekdays: [{ k: "l", n: "lun." }, { k: "ma", n: "mar." }, { k: "me", n: "mer." }, { k: "j", n: "jeu." }, { k: "v", n: "ven." }, { k: "s", n: "sam." }, { k: "d", n: "dim." }],
+      bookPrev: () => this.setState((s) => ({ bookM: Math.max(0, (s.bookM || 0) - 1), bookDay: null, bookSlot: null })),
+      bookNext: () => this.setState((s) => ({ bookM: Math.min(11, (s.bookM || 0) + 1), bookDay: null, bookSlot: null })),
+      bookPrevOpacity: (this.state.bookM || 0) > 0 ? 1 : 0.25,
+      bookHasDay: !!dayDate,
+      bookDayLabel: dayDate ? DAYNAMES[dayDate.getDay()] + " " + dayDate.getDate() + " " + MONTHS[m] : "",
+      bookSlots: slotTimes.map((t) => ({
+        key: t, label: t,
+        sel: this.state.bookSlot === t,
+        bg: this.state.bookSlot === t ? "#2c313d" : "rgba(255,255,255,0.7)",
+        color: this.state.bookSlot === t ? "#ffffff" : "#2c313d",
+        border: this.state.bookSlot === t ? "1px solid #2c313d" : "1px solid rgba(44,49,61,0.16)",
+        pick: () => this.setState({ bookSlot: t }),
+      })),
+      bookCanConfirm: !!(dayDate && this.state.bookSlot),
+      bookConfirmBg: dayDate && this.state.bookSlot ? "#2c313d" : "rgba(44,49,61,0.18)",
+      bookConfirmCursor: dayDate && this.state.bookSlot ? "pointer" : "default",
+      bookConfirm: () => { if (this.state.bookDay && this.state.bookSlot) this.setState({ bookDone: true }); },
+      bookDone: this.state.bookDone,
+      bookRecap: dayDate && this.state.bookSlot ? DAYNAMES[dayDate.getDay()] + " " + dayDate.getDate() + " " + MONTHS[m] + " à " + this.state.bookSlot : "",
+    };
+  }
+
+  // l'élément défile à 80% de la vitesse de la page
+  // révélation une seule fois, à l'entrée dans le viewport
+  // titres : révélation mot à mot (montée + défloutage), déclenchée à l'entrée en vue
+  splitWords(el) {
+    if (el._split || el.children.length) return;
+    const words = el.textContent.split(/(\s+)/);
+    el.textContent = '';
+    words.forEach((w) => {
+      if (!w.trim()) { el.appendChild(document.createTextNode(w)); return; }
+      const sp = document.createElement('span');
+      sp.textContent = w;
+      sp.style.cssText = 'display: inline-block; opacity: 0; transform: translateY(0.5em); filter: blur(3px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1), filter .7s cubic-bezier(.2,.8,.2,1);';
+      el.appendChild(sp);
+    });
+    el._split = true;
+  }
+
+  setupInview() {
+    if (this._inviewIo) this._inviewIo.disconnect();
+    if (this._splitIo) this._splitIo.disconnect();
+    this._splitIo = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const spans = en.target.querySelectorAll('span');
+        spans.forEach((sp, i) => {
+          sp.style.transitionDelay = (i * 0.045).toFixed(3) + 's';
+          sp.style.opacity = '1';
+          sp.style.transform = 'translateY(0)';
+          sp.style.filter = 'blur(0px)';
+        });
+        this._splitIo.unobserve(en.target);
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('[data-split]').forEach((el) => {
+      this.splitWords(el);
+      if (el._split) this._splitIo.observe(el);
+    });
+    this._inviewIo = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.style.opacity = '1';
+        en.target.style.transform = en.target.hasAttribute('data-inview-scale') ? 'scale(1)' : 'translateY(0)';
+        this._inviewIo.unobserve(en.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-inview]').forEach((el) => this._inviewIo.observe(el));
+  }
+
+  hideLoader() {
+    const l = document.querySelector('[data-loader]');
+    if (!l || l.dataset.hidden === '1') return;
+    l.dataset.hidden = '1';
+    const bar = l.querySelector('[style*="loadBar"]');
+    if (bar) { bar.style.transition = 'transform .2s ease-out'; bar.style.transform = 'scaleX(1)'; }
+    l.style.opacity = '0';
+    l.style.visibility = 'hidden';
+    l.style.pointerEvents = 'none';
+  }
+
+  // dérive horizontale amortie : appelée à chaque image pour rester fluide
+  updateDrift() {
+    const vh = window.innerHeight;
+    const sy = window.scrollY;
+    if (!this._drifts || !this._drifts.length || !this._drifts[0].el.isConnected) {
+      this._drifts = Array.from(document.querySelectorAll('[data-parallax-x]')).map((el) => {
+        const r = el.getBoundingClientRect();
+        return { el, k: parseFloat(el.dataset.parallaxX) || 0, mid: r.top + sy + r.height / 2,
+                 blur: el.querySelector('[data-drift-blur]'), dx: undefined, o: 0 };
+      });
+    }
+    // progression calculée depuis scrollY et un centre mis en cache : aucun rect par image
+    for (const d of this._drifts) {
+      const p = (d.mid - sy - vh / 2) / vh;
+      if (p > 1.6 || p < -1.6) continue;
+      const target = p * d.k * vh;
+      if (d.dx === undefined) d.dx = target;
+      // défilement rapide : on colle à la valeur cible plutôt que de la rattraper
+      // (le lissage donnait un effet de rebond)
+      const gap = target - d.dx;
+      d.dx = Math.abs(gap) > 40 ? target : d.dx + gap * 0.25;
+      d.el.style.transform = 'translate3d(' + d.dx.toFixed(2) + 'px,0,0)';
+      // le flou est une seconde image pré-floutée : on ne fait varier que son opacité
+      if (d.blur) {
+        const o = Math.min(1, Math.abs(p) * 1.1) * 0.45;
+        d.o += (o - d.o) * 0.1;
+        d.blur.style.opacity = d.o.toFixed(3);
+      }
+    }
+  }
+
+  updateParallax() {
+    const vh = window.innerHeight;
+    // dérive horizontale : l'élément glisse latéralement au fil du défilement
+    document.querySelectorAll('[data-parallax-x]').forEach((el) => {
+      const k = parseFloat(el.dataset.parallaxX) || 0;
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const p = (r.top + r.height / 2 - vh / 2) / vh;
+      el.style.transform = 'translate3d(' + (p * k * vh).toFixed(1) + 'px,0,0)';
+      // flou au début du mouvement, net une fois arrivé au centre de l'écran
+      const img = el.firstElementChild;
+      if (img) {
+        const bl = Math.round(Math.min(1, Math.abs(p)) * 12 / 2) * 2;
+        if (img._bl !== bl) { img._bl = bl; img.style.filter = bl ? 'blur(' + bl + 'px)' : 'none'; }
+      }
+    });
+    document.querySelectorAll('[data-parallax]').forEach((el) => {
+      const k = parseFloat(el.dataset.parallax) || 0.2;
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      // le déplacement ne dépasse jamais la marge offerte par le surdimensionnement :
+      // l'image couvre donc toujours entièrement son conteneur
+      const over = Math.max(0, (r.height - el.parentElement.getBoundingClientRect().height) / 2);
+      let d = (r.top + r.height / 2 - vh / 2) * k;
+      d = Math.max(-over, Math.min(over, d));
+      el.style.transform = 'translate3d(0,' + d.toFixed(1) + 'px,0)';
+    });
+  }
+
+  // mosaïque d'équipe : placement tiré au sort à chaque chargement
+  shuffleTeam() {
+    const cells = document.querySelectorAll('[data-poster-cell]');
+    if (!cells.length) return;
+    const slots = [[1,2],[1,3],[1,4],[2,1],[2,2],[2,3],[2,4],[3,1],[3,2]];
+    for (let i = slots.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [slots[i], slots[j]] = [slots[j], slots[i]]; }
+    const order = Array.from(cells.keys());
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    order.forEach((cellIdx, k) => {
+      const [r, c] = slots[k];
+      const el = cells[cellIdx];
+      el.style.gridArea = r + ' / ' + c + ' / ' + (r + 1) + ' / ' + (c + 1);
+      el.style.transitionDelay = (k * 0.11).toFixed(2) + 's';
+    });
+  }
+
+  // la barre se rétracte quand on descend, revient dès qu'on remonte
+  updateHeader(sy) {
+    const el = document.querySelector('[data-header]');
+    if (!el) return;
+    const prev = this._hdrY || 0;
+    const down = sy > prev && sy > 140;
+    if (down === this._hdrHidden) return;
+    this._hdrHidden = down;
+    el.style.transform = down ? 'translateY(-160%)' : 'translateY(0)';
+    el.style.opacity = down ? '0' : '1';
+  }
+
+  updateNavPill() {
+    // références mises en cache : la boucle interrogeait le DOM à chaque image
+    let c = this._navCache;
+    if (!c || !c.wrap.isConnected) {
+      const wrap = document.querySelector('[data-navpills]');
+      if (!wrap) { this._navCache = null; return; }
+      c = this._navCache = { wrap, pill: wrap.querySelector('[data-navpill]'), items: wrap.querySelectorAll('[data-np]') };
+    }
+    const wrap = c.wrap, pill = c.pill, items = c.items;
+    // indexation par identité : l'ordre DOM des liens ne doit plus compter
+    const map = { home: 'home', approche: 'approche', travaux: 'travaux', projet: 'travaux', studio: 'studio', jobs: 'jobs' };
+    const key = this._navHover || map[this.state.page];
+    const el = key ? wrap.querySelector('[data-np="' + key + '"]') : null;
+    if (!el) { pill.style.opacity = '0'; return; }
+    const sig = key + ':' + el.offsetLeft + ':' + el.offsetWidth;
+    if (sig === this._navPillKey) return;
+    this._navPillKey = sig;
+    pill.style.opacity = '1';
+    pill.style.width = el.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + el.offsetLeft + 'px)';
+  }
+
+  renderVals() {
+    const p = this.state.page;
+    const projects = [
+      { client: "RTS", kind: "Série documentaire", desc: "L'Éthique helvétique — format court pour RTS Play.", metric: "8 épisodes · 2.4M vues", ratio: "16 / 9", slot: "still 16:9", tag: "Médias" },
+      { client: "Migros", kind: "Social vertical", desc: "Série native pensée pour les usages de la plateforme.", metric: "+38% de complétion", ratio: "9 / 13", slot: "still 9:16", tag: "Marques" },
+      { client: "BCV", kind: "Contenu de marque", desc: "Vulgarisation financière sans jargon ni publicité.", metric: "Coût par vue −41%", ratio: "16 / 9", slot: "still 16:9", tag: "Marques" },
+      { client: "Ville de Genève", kind: "Institutionnel", desc: "Information publique traduite en formats mobiles.", metric: "12 langues de sous-titres", ratio: "9 / 13", slot: "still 9:16", tag: "Institutions" },
+      { client: "20 Minutes", kind: "Éditorial", desc: "Rubrique vidéo quotidienne produite en mutualisé.", metric: "220 pièces / an", ratio: "16 / 9", slot: "still 16:9", tag: "Médias" },
+      { client: "Groupe Mutuel", kind: "Influence", desc: "Campagne créateurs calibrée sur des données d'audience.", metric: "14 créateurs · 1.1M reach", ratio: "9 / 13", slot: "still 9:16", tag: "Influence" },
+    ];
+    const filters = ["Tout", "Marques", "Médias", "Institutions", "Influence"].map((label) => ({
+      label,
+      pick: () => this.setState({ filter: label }),
+      bg: this.state.filter === label ? "#2c313d" : "rgba(255,255,255,0.45)",
+      fg: this.state.filter === label ? "#ffffff" : "#4c525f",
+    }));
+    const open = this.state.menuOpen;
+    return {
+      isMobile: this.state.narrow,
+      isDesktop: !this.state.narrow,
+      menuOpen: this.state.narrow && open,
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      burgerTop: open ? "translateY(6.5px) rotate(45deg)" : "none",
+      burgerBottom: open ? "translateY(-6.5px) rotate(-45deg)" : "none",
+      burgerMidOpacity: open ? "0" : "1",
+      isHome: p === "home",
+      navHover: (e) => { this._navHover = e.currentTarget.dataset.np; },
+      navLeave: () => { this._navHover = null; },
+      navHomeFw: p === "home" ? 600 : 450,
+      navHomeBg: p === "home" ? "linear-gradient(180deg, #ffffff 0%, #f7f8fc 100%)" : "transparent",
+      navHomeBd: p === "home" ? "rgba(255,255,255,1)" : "transparent",
+      navHomeShadow: p === "home" ? "0 6px 14px rgba(44,49,61,0.14), 0 1px 3px rgba(44,49,61,0.10), inset 0 1px 0 #fff" : "none",
+      navHomeFg: p === "home" ? "#2c313d" : "#4c525f",
+      navApprocheFw: p === "approche" ? 600 : 450,
+      navApprocheBg: p === "approche" ? "linear-gradient(180deg, #ffffff 0%, #f7f8fc 100%)" : "transparent",
+      navApprocheBd: p === "approche" ? "rgba(255,255,255,1)" : "transparent",
+      navApprocheShadow: p === "approche" ? "0 6px 14px rgba(44,49,61,0.14), 0 1px 3px rgba(44,49,61,0.10), inset 0 1px 0 #fff" : "none",
+      navApprocheFg: p === "approche" ? "#2c313d" : "#4c525f",
+      navTravauxFw: (p === "travaux" || p === "projet") ? 600 : 450,
+      navTravauxBg: (p === "travaux" || p === "projet") ? "linear-gradient(180deg, #ffffff 0%, #f7f8fc 100%)" : "transparent",
+      navTravauxBd: (p === "travaux" || p === "projet") ? "rgba(255,255,255,1)" : "transparent",
+      navTravauxShadow: (p === "travaux" || p === "projet") ? "0 6px 14px rgba(44,49,61,0.14), 0 1px 3px rgba(44,49,61,0.10), inset 0 1px 0 #fff" : "none",
+      navTravauxFg: (p === "travaux" || p === "projet") ? "#2c313d" : "#4c525f",
+      navStudioFw: p === "studio" ? 600 : 450,
+      navStudioBg: p === "studio" ? "linear-gradient(180deg, #ffffff 0%, #f7f8fc 100%)" : "transparent",
+      navStudioBd: p === "studio" ? "rgba(255,255,255,1)" : "transparent",
+      navStudioShadow: p === "studio" ? "0 6px 14px rgba(44,49,61,0.14), 0 1px 3px rgba(44,49,61,0.10), inset 0 1px 0 #fff" : "none",
+      navStudioFg: p === "studio" ? "#2c313d" : "#4c525f",
+      isApproche: p === "approche",
+      isTravaux: p === "travaux",
+      isProjet: p === "projet",
+      goProjet: () => this.go("projet"),
+      projetCredits: [
+        { role: "Direction de création", name: "Laurent Dikondo" },
+        { role: "Stratégie", name: "Romain Rousseau" },
+        { role: "Production exécutive", name: "Julien Girardin" },
+        { role: "Réalisation", name: "Pascal Forney" },
+        { role: "Image", name: "Thibaud Maury" },
+        { role: "Montage", name: "Pascal Millet Rivero" },
+        { role: "Motion design", name: "Aurélien Malagoli" },
+        { role: "Son", name: "Marc Thill" },
+        { role: "Rédaction en chef RTS", name: "Julien Rameau" },
+        { role: "Diffusion & data", name: "Michel Di Fede" },
+      ],
+      isStudio: p === "studio",
+      isJobs: p === "jobs",
+      goJobs: () => this.go("jobs"),
+      navJobsFw: p === "jobs" ? 600 : 450,
+      navJobsFg: p === "jobs" ? "#2c313d" : "#4c525f",
+      teamEnter: (e) => {
+        const c = e.currentTarget.querySelector('[data-team-cap]'); if (c) { c.style.opacity = '1'; c.style.transform = 'translateY(0)'; }
+        const s = e.currentTarget.querySelector('image-slot, [data-base-img]');
+        if (s) { const dy = +(s.dataset.fy || 0), sc = +(s.dataset.fs || 1); s.style.transform = 'translateY(' + dy + 'px) scale(' + (sc * 1.06).toFixed(3) + ')'; }
+        const ov = e.currentTarget.querySelector('[data-hover-img]');
+        const bs = e.currentTarget.querySelector('[data-base-img]');
+        if (ov && bs) bs.style.opacity = '0';
+        if (ov) { ov.style.opacity = '1'; ov.style.transform = 'scale(' + (+(ov.dataset.fs || 1) * 1.06).toFixed(3) + ')'; }
+      },
+      teamLeave: (e) => {
+        const c = e.currentTarget.querySelector('[data-team-cap]'); if (c) { c.style.opacity = '0'; c.style.transform = 'translateY(-4px)'; }
+        const s = e.currentTarget.querySelector('image-slot, [data-base-img]');
+        if (s) { const dy = +(s.dataset.fy || 0), sc = +(s.dataset.fs || 1); s.style.transform = 'translateY(' + dy + 'px) scale(' + sc + ')'; }
+        const ov = e.currentTarget.querySelector('[data-hover-img]');
+        const bs = e.currentTarget.querySelector('[data-base-img]');
+        if (bs) bs.style.opacity = '1';
+        if (ov) { ov.style.opacity = '0'; ov.style.transform = 'scale(' + (ov.dataset.fs || 1) + ')'; }
+      },
+      isContact: p === "contact",
+      formNom: this.state.formNom || "",
+      formEntreprise: this.state.formEntreprise || "",
+      formEmail: this.state.formEmail || "",
+      formMessage: this.state.formMessage || "",
+      onField: (e) => this.setState({ ["form" + e.target.name]: e.target.value }),
+      sendBg: this.state.sent ? "#6f7ae0" : "#2c313d",
+      sendLabel: this.state.sent ? "Message envoyé" : "Envoyer le message",
+      sendNote: this.state.sent ? "Merci — nous revenons vers vous sous 48 h ouvrées." : "Réponse sous 48 h ouvrées.",
+      sendForm: () => {
+        if (!this.state.formEmail || !this.state.formMessage) { this.setState({ sent: false }); return; }
+        this.setState({ sent: true });
+      },
+      goHome: () => this.go("home"),
+      goApproche: () => this.go("approche"),
+      goTravaux: () => this.go("travaux"),
+      goStudio: () => this.go("studio"),
+      goContact: () => this.go("contact"),
+      ...this.bookingVals(),
+      showLogos: this.props.showLogos ?? true,
+      showMatrix: this.props.showMatrix ?? true,
+      contactEmail: this.props.contactEmail || "info@nuee.ch",
+      featured: projects.map((x, i) => {
+        const looks = [
+          { bg: "linear-gradient(165deg, #c9b394 0%, #a98e6c 100%)", text: "#fff", sub: "rgba(255,255,255,0.65)", mark: "rgba(255,255,255,0.28)" },
+          { bg: "linear-gradient(165deg, #5e1f2c 0%, #431520 100%)", text: "#fff", sub: "rgba(255,255,255,0.55)", mark: "rgba(255,255,255,0.16)" },
+          { bg: "#f2f2f0", text: "#2c313d", sub: "rgba(44,49,61,0.5)", mark: "#181a20" },
+          { bg: "linear-gradient(165deg, #8ba0ae 0%, #6d8492 100%)", text: "#fff", sub: "rgba(255,255,255,0.6)", mark: "rgba(255,255,255,0.24)" },
+          { bg: "linear-gradient(165deg, #262f63 0%, #1a2148 100%)", text: "#fff", sub: "rgba(255,255,255,0.55)", mark: "rgba(255,255,255,0.2)" },
+          { bg: "linear-gradient(165deg, #9c2732 0%, #6e1a24 100%)", text: "#fff", sub: "rgba(255,255,255,0.55)", mark: "rgba(255,255,255,0.16)" },
+        ];
+        return { ...x, ...looks[i % looks.length], initial: x.client.charAt(0) };
+      }),
+      visibleProjects: (this.state.filter === "Tout" ? projects : projects.filter((x) => x.tag === this.state.filter)).map((x, i) => {
+        const looks = [
+          { tint: "linear-gradient(165deg, #c9b394 0%, #a98e6c 100%)", sub: "rgba(255,255,255,0.7)", mark: "rgba(255,255,255,0.28)" },
+          { tint: "linear-gradient(165deg, #5e1f2c 0%, #431520 100%)", sub: "rgba(255,255,255,0.55)", mark: "rgba(255,255,255,0.16)" },
+          { tint: "linear-gradient(165deg, #f2efe7 0%, #e6e1d3 100%)", sub: "rgba(44,49,61,0.5)", mark: "rgba(44,49,61,0.7)" },
+          { tint: "linear-gradient(165deg, #8ea4b8 0%, #6f879d 100%)", sub: "rgba(255,255,255,0.7)", mark: "rgba(255,255,255,0.3)" },
+          { tint: "linear-gradient(165deg, #1f2a5e 0%, #151d43 100%)", sub: "rgba(255,255,255,0.55)", mark: "rgba(255,255,255,0.18)" },
+          { tint: "linear-gradient(165deg, #a02433 0%, #7c1a26 100%)", sub: "rgba(255,255,255,0.6)", mark: "rgba(255,255,255,0.2)" },
+        ];
+        const wide = i % 4 === 0 || i % 4 === 3;
+        return {
+          ...x,
+          ...looks[i % looks.length],
+          initial: x.client.charAt(0),
+          num: String(i + 1).padStart(2, "0"),
+          span: this.state.narrow ? "1 / -1" : (wide ? "span 7" : "span 5"),
+          ratio: wide ? "16 / 10" : "4 / 3.2",
+          slotId: "real-" + x.client.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        };
+      }),
+      projectCount: String(projects.length).padStart(2, "0"),
+      filters,
+      process: [
+        { n: "01", t: "Analyse stratégique, objectifs et indicateurs de succès" },
+        { n: "02", t: "Identification et qualification du public cible prioritaire" },
+        { n: "03", t: "Besoins médiatiques et thématiques porteuses" },
+        { n: "04", t: "Format et plateforme choisis selon ses usages" },
+        { n: "05", t: "Évaluation de la Valuence du concept avant production" },
+        { n: "06", t: "Production mutualisée, diffusion et analyse" },
+        { n: "07", t: "Optimisation itérative via les KPI et les signaux d'audience" },
+      ],
+      dims: [
+        { n: "01", t: "Valeur réelle apportée au public" },
+        { n: "02", t: "Pertinence pour l'audience prioritaire" },
+        { n: "03", t: "Adéquation aux usages de la plateforme" },
+        { n: "04", t: "Alignement avec l'objectif stratégique" },
+        { n: "05", t: "Potentiel d'attention et de mémorisation" },
+      ],
+      team: [
+        { name: "Laurent Dikondo", role: "Direction artistique" },
+        { name: "Romain Rousseau", role: "Direction générale et stratégique" },
+        { name: "Julien Girardin", role: "Responsable production exécutive" },
+        { name: "Benoît Koller", role: "Direction de la production" },
+      ],
+      _teamTickerLegacy: (() => {
+        const base = [
+          { name: "Laurent Dikondo", role: "Direction artistique" },
+          { name: "Romain Rousseau", role: "Direction générale" },
+          { name: "Julien Girardin", role: "Production exécutive" },
+          { name: "Benoît Koller", role: "Direction de production" },
+          { name: "Alix Ferrand", role: "Montage" },
+          { name: "Nora Bettini", role: "Stratégie éditoriale" },
+        ];
+        const offs = [64, 0, 96, 24, 72, 8];
+        return base.map((m, i) => ({
+          name: m.name, role: m.role,
+          slotId: "team-" + i,
+          offset: offs[i % offs.length] + "px",
+          // 4 portraits maxi dans la largeur : la carte se déduit de la fenêtre moins les gouttières
+          w: i % 3 === 1
+            ? "calc((100vw - 3 * clamp(20px, 2.6vw, 44px)) / 4)"
+            : "calc((100vw - 3 * clamp(20px, 2.6vw, 44px)) / 4 - 30px)",
+        }));
+      })(),
+    };
+  }
+}
+</script>
+</body>
+</html>
