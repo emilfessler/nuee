@@ -2257,7 +2257,7 @@ class Component extends DCLogic {
       sendBg: s === "sent" ? "var(--nuee-accent)" : "var(--nuee-ink)",
       sendCursor: s === "sending" ? "progress" : "pointer",
       sendLabel: s === "sending" ? "Envoi…" : s === "sent" ? "Message envoyé" : "Envoyer le message",
-      sendNote: notes[s] || "Réponse sous 48 h ouvrées.",
+      sendNote: notes[s] || "",
       noteColor: s === "invalid" || s === "error" ? "var(--nuee-error)" : "var(--nuee-slate-2)",
       sendForm: () => this.submitForm()
     };
