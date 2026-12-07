@@ -2054,7 +2054,7 @@ class Component extends DCLogic {
     const src = NUEE_W ? (NUEE_W.jobs || []) : Component.defaultJobs;
     const list = src.map((j) => { const d = Component.jobDetails[j.t] || {}; return { id: j.id || slug(j.t), pdf: j.pdf || "", t: j.t, d: j.d, tags: j.tags || [], intro: j.intro || d.intro || j.d || "", missions: j.missions || d.missions || [], profil: j.profil || d.profil || [], offre: j.offre || d.offre || [] }; });
     const sp = Component.jobDetails["Candidature spontanée"];
-    list.push({ id: "candidature-spontanee", spont: true, t: "Candidature spontanée", tags: ["Lausanne"], intro: (NUEE_W && NUEE_W.spontIntro) || sp.intro, missions: [], profil: [], offre: [] });
+    list.push({ id: "candidature-spontanee", spont: true, t: "Candidature spontanée", tags: [], intro: (NUEE_W && NUEE_W.spontIntro) || sp.intro, missions: [], profil: [], offre: [] });
     return list;
   }
   jobsOn() { return (this.props.showJobs ?? true) && !(NUEE_W && NUEE_W.hideJobs); }
