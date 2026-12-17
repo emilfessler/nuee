@@ -3,7 +3,7 @@ import { FilterChips } from '../../components/navigation/Header.jsx';
 import { ProjectCard } from '../../components/content/ProjectCard.jsx';
 
 const PROJECTS = [
-  { client: 'Fedpol', kind: "Campagne d'impact", desc: 'Dans la tête des complotistes — avec Les Infiltrés.', metric: 'Plusieurs centaines de milliers de vues', img: window.NUEE_ASSETS + 'fedpol-duo.jpg', ratio: '16 / 9', span: '1 / span 7', tag: 'Marques' },
+  { client: 'Fedpol', kind: "Campagne d'impact", desc: 'Dans la tête des complotistes — avec Les Infiltrés.', metric: 'Plusieurs centaines de milliers de vues', img: window.NUEE_ASSETS + 'projets/fedpol-duo.jpg', ratio: '16 / 9', span: '1 / span 7', tag: 'Marques' },
   { client: 'Migros', kind: 'Social vertical', desc: 'Série native pensée pour les usages de la plateforme.', metric: '+38% de complétion', ratio: '9 / 13', span: 'span 5', slot: 'still 9:16', tint: '#e9effb', tag: 'Marques' },
   { client: 'BCV', kind: 'Contenu de marque', desc: 'Vulgarisation financière sans jargon ni publicité.', metric: 'Coût par vue −41%', ratio: '16 / 9', span: '1 / span 7', slot: 'still 16:9', tint: '#efedfd', tag: 'Marques' },
   { client: 'Ville de Genève', kind: 'Institutionnel', desc: 'Information publique traduite en formats mobiles.', metric: '12 langues de sous-titres', ratio: '9 / 13', span: 'span 5', slot: 'still 9:16', tint: '#f8e6f4', tag: 'Marques' },

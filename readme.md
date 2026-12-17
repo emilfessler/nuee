@@ -43,13 +43,13 @@ Sources : code du site dans ce projet, `docs/DESIGN.md` (extraction visuelle d'o
 
 ## Iconography
 - Pas de système d'icônes : le site n'en utilise presque pas. Seules icônes = **Instagram, LinkedIn, TikTok** (SVG inline extraits du code, dans `IconButton`), en pastille ronde à trait 1.6.
-- Les « icônes » Services sont des **objets en verre 3D** (`assets/glass-obj.js`, shapes play / social / chat), pas des pictos.
+- Les « icônes » Services sont des **objets en verre 3D** (`assets/scripts/glass-obj.js`, shapes play / social / chat), pas des pictos.
 - Caractères : « → » pour les liens, « · » comme séparateur. Pas d'emoji, pas de police d'icônes.
 - Si une icône d'interface est indispensable, utiliser Lucide (trait 1.5–1.6, `currentColor`) — *substitution, à valider*.
 
 ## Logos & assets
-- `assets/nuee-wordmark-dark.png` / `-white.png` (logotype), `n-glass-trim.webp` (« n » en verre). Pas de SVG du logotype : **à fournir**.
-- Logos clients HD dans `assets/logo-*.png` (sources SVG dans `assets/logos-sources/`). MB&F encore en basse définition.
+- `assets/marque/nuee-wordmark-dark.png` / `-white.png` (logotype), `n-glass-trim.webp` (« n » en verre). Pas de SVG du logotype : **à fournir**.
+- Logos clients HD dans `assets/logo-*.png` (sources SVG dans `assets/logos-clients/sources/`). MB&F encore en basse définition.
 
 ## Intentional additions
 - `GlassPanel` et `Meta` : factorisent des motifs répétés en ligne dans le site.

@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#f5f7fc">
 <link rel="preconnect" href="https://esm.sh" crossorigin="">
 <link rel="modulepreload" href="https://esm.sh/three@0.169.0">
-<link rel="preload" href="./assets/gt-flexa-extended-bold.otf" as="fetch" crossorigin="">
+<link rel="preload" href="./assets/polices/gt-flexa-extended-bold.otf" as="fetch" crossorigin="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet">
@@ -163,8 +163,8 @@
   @keyframes wiggle { 0%, 100% { transform: translateY(0) rotate(-0.9deg); } 50% { transform: translateY(-8px) rotate(0.9deg); } }
   @keyframes loadBar { from { transform: scaleX(0); } to { transform: scaleX(0.88); } }
 </style>
-<script src="./assets/image-slot.js"></script>
-<script src="./assets/glass-3d.js?v=45"></script>
+<script src="./assets/scripts/image-slot.js"></script>
+<script src="./assets/scripts/glass-3d.js?v=45"></script>
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect width="100%" height="100%" fill="#f2f3f7"></rect><text x="50%" y="55%" font-family="Georgia,serif" font-style="italic" font-size="26" text-anchor="middle" fill="#c9cdd8">n</text></svg></template>
 </helmet>
 
@@ -178,7 +178,7 @@
 <div style="position: relative; overflow-x: clip;">
 
   <header data-header="1" style="position: fixed; top: 14px; left: 0; right: 0; z-index: 90; display: flex; align-items: center; justify-content: space-between; gap: 24px; width: min(1240px, calc(100% - clamp(20px, 4vw, 48px))); margin: 0 auto; padding: 10px 10px 10px clamp(16px, 3vw, 26px); border-radius: var(--radius-pill); flex-wrap: wrap; row-gap: 8px; backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); transition: transform .45s var(--ease), opacity .3s ease; will-change: transform;">
-    <sc-if value="{{ logoIri }}" hint-placeholder-val="{{ true }}"><span onClick="{{ goHome }}" role="link" tabIndex="0" onKeyDown="{{ kbAct }}" aria-label="nuée — accueil" style="cursor: pointer; display: block; height: clamp(17px, 2vw, 22px); aspect-ratio: 1934 / 538; background: linear-gradient(100deg, #4f74e0 0%, #8a5fd8 25%, #d4589f 50%, #3a9fb8 75%, #4f74e0 100%); background-size: 200% 100%; animation: gradSlide 7s linear infinite; -webkit-mask: url(assets/nuee-wordmark-dark.png) center / contain no-repeat; mask: url(assets/nuee-wordmark-dark.png) center / contain no-repeat; transform-origin: left center; transition: transform .35s var(--ease);" style-hover="transform: scale(1.05);"></span></sc-if><sc-if value="{{ logoDark }}" hint-placeholder-val="{{ false }}"><img onClick="{{ goHome }}" role="link" tabIndex="0" onKeyDown="{{ kbAct }}" src="assets/nuee-wordmark-dark.png" alt="nuée — accueil" style="cursor: pointer; display: block; height: clamp(17px, 2vw, 22px); width: auto; color: transparent; font-size: 0; transform-origin: left center; transition: transform .35s var(--ease);" style-hover="transform: scale(1.05);"></sc-if>
+    <sc-if value="{{ logoIri }}" hint-placeholder-val="{{ true }}"><span onClick="{{ goHome }}" role="link" tabIndex="0" onKeyDown="{{ kbAct }}" aria-label="nuée — accueil" style="cursor: pointer; display: block; height: clamp(17px, 2vw, 22px); aspect-ratio: 1934 / 538; background: linear-gradient(100deg, #4f74e0 0%, #8a5fd8 25%, #d4589f 50%, #3a9fb8 75%, #4f74e0 100%); background-size: 200% 100%; animation: gradSlide 7s linear infinite; -webkit-mask: url(assets/marque/nuee-wordmark-dark.png) center / contain no-repeat; mask: url(assets/marque/nuee-wordmark-dark.png) center / contain no-repeat; transform-origin: left center; transition: transform .35s var(--ease);" style-hover="transform: scale(1.05);"></span></sc-if><sc-if value="{{ logoDark }}" hint-placeholder-val="{{ false }}"><img onClick="{{ goHome }}" role="link" tabIndex="0" onKeyDown="{{ kbAct }}" src="assets/marque/nuee-wordmark-dark.png" alt="nuée — accueil" style="cursor: pointer; display: block; height: clamp(17px, 2vw, 22px); width: auto; color: transparent; font-size: 0; transform-origin: left center; transition: transform .35s var(--ease);" style-hover="transform: scale(1.05);"></sc-if>
     <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
     <nav style="display: flex; align-items: center; gap: clamp(14px, 2.2vw, 34px); font-size: clamp(13px, 1.15vw, 15px); letter-spacing: -0.01em;">
       <div data-navpills="1" onMouseLeave="{{ navLeave }}" style="position: relative; display: flex; align-items: center; gap: clamp(6px, 1.2vw, 18px);">
@@ -216,7 +216,7 @@
 
         <div style="display: flex; flex-direction: column; border-right: 1px solid rgba(44,49,61,0.1);">
           <div style="display: flex; align-items: center; justify-content: center; padding: clamp(30px, 4vw, 46px) 32px; background: linear-gradient(135deg, #dfe8fb 0%, #f4f2fc 52%, #fbe4f2 100%);">
-            <img src="assets/nuee-wordmark-dark.png" alt="nuée" style="display: block; height: 40px; width: auto;">
+            <img src="assets/marque/nuee-wordmark-dark.png" alt="nuée" style="display: block; height: 40px; width: auto;">
           </div>
           <div style="display: flex; flex-direction: column; gap: 18px; padding: clamp(24px, 3vw, 34px) clamp(24px, 3vw, 34px) clamp(24px, 3vw, 34px);">
             <div>
@@ -296,7 +296,7 @@
   <sc-if value="{{ menuOpen }}">
   <div style="position: fixed; inset: 0; z-index: 95; display: flex; flex-direction: column; padding: clamp(20px, 6vw, 40px) clamp(20px, 6vw, 40px) clamp(28px, 8vw, 48px); background: linear-gradient(150deg, #cbdcfb 0%, #f0f1fd 45%, #fbd4e9 100%); animation: menuCircle 1.3s cubic-bezier(.7,0,.2,1) both;">
     <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 6px;">
-      <img onClick="{{ goHome }}" role="link" tabIndex="0" onKeyDown="{{ kbAct }}" src="assets/nuee-wordmark-dark.png" alt="nuée — accueil" style="cursor: pointer; display: block; height: 22px; width: auto; color: transparent; font-size: 0;">
+      <img onClick="{{ goHome }}" role="link" tabIndex="0" onKeyDown="{{ kbAct }}" src="assets/marque/nuee-wordmark-dark.png" alt="nuée — accueil" style="cursor: pointer; display: block; height: 22px; width: auto; color: transparent; font-size: 0;">
       <div onClick="{{ toggleMenu }}" role="button" tabIndex="0" onKeyDown="{{ kbAct }}" style="cursor: pointer; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 30px; line-height: 1; color: var(--nuee-ink);">×</div>
     </div>
     <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(6px, 2vw, 14px);">
@@ -347,7 +347,7 @@
 
       <div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;">
         <div style="position: absolute; inset: 0; background: radial-gradient(42% 30% at 50% 52%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 70%); animation: fadein 1.6s .15s both;" data-hero-glow="1"></div><div data-m-hero3d-home="1" style="width: 100%; height: 100%; animation: fadein 1.6s .15s both;">
-          <x-import component-from-global-scope="nuee-3d" from="./assets/nuee-3d.js?v=58" style="display: block; width: 100%; height: 100%;" hint-size="100%,100%"></x-import>
+          <x-import component-from-global-scope="nuee-3d" from="./assets/scripts/nuee-3d.js?v=58" style="display: block; width: 100%; height: 100%;" hint-size="100%,100%"></x-import>
         </div>
       </div>
     </section>
@@ -380,7 +380,7 @@
           <div data-svc-card="1" style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: clamp(480px, 46vw, 620px); padding: clamp(30px, 3.4vw, 48px) clamp(22px, 2.4vw, 34px) clamp(30px, 3vw, 42px); border-radius: clamp(28px, 2.8vw, 40px); background: linear-gradient(165deg, #f3f4f8 0%, #eceef3 50%, #e2e6ef 100%); overflow: hidden; transition: transform .5s var(--ease);" style-hover="transform: translateY(-6px);">
             <div data-svc-vis="1" style="position: relative; z-index: 1; font-family: var(--font-sans); font-weight: 300; font-size: 11px; letter-spacing: 0.14em; color: rgba(44,49,61,0.45); margin-bottom: 14px;">01</div>
             <h3 data-svc-vis="1" style="position: relative; z-index: 1; margin: 0; max-width: 16ch; font-size: clamp(22px, 1.7vw, 27px); font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; color: var(--nuee-ink); text-wrap: balance;">Production de contenu audiovisuel social-first</h3>
-            <div data-svc-vis="1" style="position: absolute; inset: 0; z-index: 0;"><x-import component-from-global-scope="glass-obj" from="./assets/glass-obj.js?v=47" shape="play" bg="#f3f4f8,#eceef3,#e2e6ef" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
+            <div data-svc-vis="1" style="position: absolute; inset: 0; z-index: 0;"><x-import component-from-global-scope="glass-obj" from="./assets/scripts/glass-obj.js?v=47" shape="play" bg="#f3f4f8,#eceef3,#e2e6ef" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
             <div data-svc-text="1" style="position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: clamp(28px, 3vw, 44px);">
               <p style="margin: 0; max-width: 30ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.55; color: var(--nuee-slate); text-wrap: pretty;">Chaque production combine valeur pour le public, exigence créative et pertinence stratégique pour générer attention, engagement et mémorisation.</p>
               <div style="margin-top: 14px; max-width: 34ch; font-size: 12.5px; line-height: 1.6; color: rgba(44,49,61,0.45);">Information · Divertissement · Vulgarisation</div>
@@ -389,7 +389,7 @@
           <div data-svc-card="2" style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: clamp(480px, 46vw, 620px); padding: clamp(30px, 3.4vw, 48px) clamp(22px, 2.4vw, 34px) clamp(30px, 3vw, 42px); border-radius: clamp(28px, 2.8vw, 40px); background: linear-gradient(165deg, #e9effb 0%, #dee6f6 50%, #d2ddf3 100%); overflow: hidden; transition: transform .5s var(--ease);" style-hover="transform: translateY(-6px);">
             <div data-svc-vis="1" style="position: relative; z-index: 1; font-family: var(--font-sans); font-weight: 300; font-size: 11px; letter-spacing: 0.14em; color: rgba(44,49,61,0.45); margin-bottom: 14px;">02</div>
             <h3 data-svc-vis="1" style="position: relative; z-index: 1; margin: 0; max-width: 16ch; font-size: clamp(22px, 1.7vw, 27px); font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; color: var(--nuee-ink); text-wrap: balance;">Stratégie et social media management</h3>
-            <div data-svc-vis="1" style="position: absolute; inset: 0; z-index: 0;"><x-import component-from-global-scope="glass-obj" from="./assets/glass-obj.js?v=47" shape="social" bg="#e9effb,#dee6f6,#d2ddf3" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
+            <div data-svc-vis="1" style="position: absolute; inset: 0; z-index: 0;"><x-import component-from-global-scope="glass-obj" from="./assets/scripts/glass-obj.js?v=47" shape="social" bg="#e9effb,#dee6f6,#d2ddf3" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
             <div data-svc-text="1" style="position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: clamp(28px, 3vw, 44px);">
               <p style="margin: 0; max-width: 30ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.55; color: var(--nuee-slate); text-wrap: pretty;">ous transformons les objectifs de marque en écosystèmes éditoriaux clairs, cohérents et performants. Nous pilotons les réseaux sociaux comme de véritables actifs médias.&nbsp;Stratégie éditoriale, planification, production, publication, animation des communautés et analyse des performances, chaque prise de parole est pensée pour atteindre le bon public et construire une présence durable.</p>
               <div style="margin-top: 14px; max-width: 34ch; font-size: 12.5px; line-height: 1.6; color: rgba(44,49,61,0.45);">Stratégie éditoriale · Planification · Publication · Communautés · Analyse</div>
@@ -398,7 +398,7 @@
           <div data-svc-card="3" style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: clamp(480px, 46vw, 620px); padding: clamp(30px, 3.4vw, 48px) clamp(22px, 2.4vw, 34px) clamp(30px, 3vw, 42px); border-radius: clamp(28px, 2.8vw, 40px); background: linear-gradient(165deg, #efedfd 0%, #e4e1fb 50%, #d9d4f7 100%); overflow: hidden; transition: transform .5s var(--ease);" style-hover="transform: translateY(-6px);">
             <div data-svc-vis="1" style="position: relative; z-index: 1; font-family: var(--font-sans); font-weight: 300; font-size: 11px; letter-spacing: 0.14em; color: rgba(44,49,61,0.45); margin-bottom: 14px;">03</div>
             <h3 data-svc-vis="1" style="position: relative; z-index: 1; margin: 0; max-width: 16ch; font-size: clamp(22px, 1.7vw, 27px); font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; color: var(--nuee-ink); text-wrap: balance;">Collaborations créateurs·trices</h3>
-            <div data-svc-vis="1" style="position: absolute; inset: 0; z-index: 0;"><x-import component-from-global-scope="glass-obj" from="./assets/glass-obj.js?v=47" shape="chat" bg="#efedfd,#e4e1fb,#d9d4f7" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
+            <div data-svc-vis="1" style="position: absolute; inset: 0; z-index: 0;"><x-import component-from-global-scope="glass-obj" from="./assets/scripts/glass-obj.js?v=47" shape="chat" bg="#efedfd,#e4e1fb,#d9d4f7" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
             <div data-svc-text="1" style="position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: clamp(28px, 3vw, 44px);">
               <p style="margin: 0; max-width: 30ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.55; color: var(--nuee-slate); text-wrap: pretty;">Nous réunissons les marques et les talents autour de collaborations crédibles et&nbsp;créativementfortes. Sélection des profils, conception du dispositif, négociation, production et suivi des résultats : nous privilégions la justesse du&nbsp;matching&nbsp;et la qualité du contenu plutôt que la portée seule.</p>
               <div style="margin-top: 14px; max-width: 34ch; font-size: 12.5px; line-height: 1.6; color: rgba(44,49,61,0.45);">Sélection des profils · Dispositif · Négociation · Suivi des résultats</div>
@@ -469,34 +469,34 @@
       </div>
       <div style="display: flex; width: max-content; animation: marquee 38s linear infinite reverse;">
         <div style="display: flex; align-items: center; gap: clamp(40px, 6vw, 90px); padding-right: clamp(40px, 6vw, 90px);">
-          <img decoding="async" src="assets/logo-rts.png?v=2" alt="RTS" style="height: 59px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-migros.png?v=2" alt="Migros" style="height: 44px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-bcv.png?v=2" alt="BCV" style="height: 59px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-20min.png?v=2" alt="20 Minutes" style="height: 45px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-groupe-mutuel.png?v=2" alt="Groupe Mutuel" style="height: 30px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-benu.png?v=2" alt="Benu" style="height: 49px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-ville-geneve.png?v=2" alt="Ville de Genève" style="height: 62px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-tl.png?v=2" alt="TL Lausanne" style="height: 50px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-mbf.png" alt="MBF" style="height: 42px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-ssa.png" alt="SSA" style="height: 44px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-swissskills.svg" alt="SwissSkills" style="height: 34px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-fedpol-sm.png" alt="fedpol" style="height: 66px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-dfae.png" alt="DFAE" style="height: 50px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-rts.png?v=2" alt="RTS" style="height: 59px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-migros.png?v=2" alt="Migros" style="height: 44px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-bcv.png?v=2" alt="BCV" style="height: 59px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-20min.png?v=2" alt="20 Minutes" style="height: 45px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-groupe-mutuel.png?v=2" alt="Groupe Mutuel" style="height: 30px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-benu.png?v=2" alt="Benu" style="height: 49px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-ville-geneve.png?v=2" alt="Ville de Genève" style="height: 62px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-tl.png?v=2" alt="TL Lausanne" style="height: 50px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-mbf.png" alt="MBF" style="height: 42px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-ssa.png" alt="SSA" style="height: 44px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-swissskills.svg" alt="SwissSkills" style="height: 34px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-fedpol-sm.png" alt="fedpol" style="height: 66px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-dfae.png" alt="DFAE" style="height: 50px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
         </div>
         <div style="display: flex; align-items: center; gap: clamp(40px, 6vw, 90px); padding-right: clamp(40px, 6vw, 90px);">
-          <img decoding="async" src="assets/logo-rts.png?v=2" alt="" style="height: 59px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-migros.png?v=2" alt="" style="height: 44px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-bcv.png?v=2" alt="" style="height: 59px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-20min.png?v=2" alt="" style="height: 45px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-groupe-mutuel.png?v=2" alt="" style="height: 30px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-benu.png?v=2" alt="" style="height: 49px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-ville-geneve.png?v=2" alt="" style="height: 62px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-tl.png?v=2" alt="" style="height: 50px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-mbf.png" alt="" style="height: 42px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-ssa.png" alt="" style="height: 44px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-swissskills.svg" alt="" style="height: 34px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-fedpol-sm.png" alt="" style="height: 66px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
-          <img decoding="async" src="assets/logo-dfae.png" alt="" style="height: 50px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-rts.png?v=2" alt="" style="height: 59px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-migros.png?v=2" alt="" style="height: 44px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-bcv.png?v=2" alt="" style="height: 59px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-20min.png?v=2" alt="" style="height: 45px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-groupe-mutuel.png?v=2" alt="" style="height: 30px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-benu.png?v=2" alt="" style="height: 49px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-ville-geneve.png?v=2" alt="" style="height: 62px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-tl.png?v=2" alt="" style="height: 50px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-mbf.png" alt="" style="height: 42px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-ssa.png" alt="" style="height: 44px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-swissskills.svg" alt="" style="height: 34px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-fedpol-sm.png" alt="" style="height: 66px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
+          <img decoding="async" src="assets/logos-clients/logo-dfae.png" alt="" style="height: 50px; opacity: 0.85; filter: grayscale(1) brightness(0.45) contrast(1.15);">
         </div>
       </div>
     </section>
@@ -505,8 +505,8 @@
     <section style="position: relative; overflow: hidden; background: linear-gradient(180deg, var(--nuee-paper) 0%, rgba(245,247,252,0.85) 18%, rgba(245,247,252,0) 45%), linear-gradient(118deg, #cbdcfb 0%, #eef1fd 40%, #fbd4e9 100%);">
       <div style="position: absolute; inset: -30%; background: radial-gradient(40% 40% at 30% 30%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%); animation: drift 24s ease-in-out infinite; -webkit-mask-image: linear-gradient(180deg, transparent 18%, #000 45%); mask-image: linear-gradient(180deg, transparent 18%, #000 45%);"></div>
       <div data-parallax-x="-0.18" style="position: absolute; bottom: 0; left: 8%; width: min(330px, 30vw); height: 40%; pointer-events: none; z-index: 0; will-change: transform;">
-        <img src="assets/n-glass-trim.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 1;">
-        <div style="position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: url(assets/n-glass-trim.webp); mask-image: url(assets/n-glass-trim.webp); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-position: 50% 100%; mask-position: 50% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;">
+        <img src="assets/marque/n-glass-trim.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 1;">
+        <div style="position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: url(assets/marque/n-glass-trim.webp); mask-image: url(assets/marque/n-glass-trim.webp); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-position: 50% 100%; mask-position: 50% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;">
           <div style="position: absolute; top: -50%; left: 0; width: 26%; height: 200%; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); animation: sweepBar 5s cubic-bezier(.45,0,.55,1) infinite; mix-blend-mode: screen;"></div>
         </div>
       </div>
@@ -556,7 +556,7 @@
 
     <section style="position: relative; overflow: hidden; min-height: 93vh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: clamp(120px, 15vh, 170px) clamp(20px, 5vw, 64px) clamp(90px, 14vh, 170px); background: linear-gradient(180deg, rgba(244,246,251,0) 55%, rgba(244,246,251,0.65) 82%, #f4f6fb 100%), linear-gradient(125deg, #dfe8fb 0%, #f3f2fc 50%, #fbe6f3 100%);">
       <div style="position: absolute; inset: -30%; background: radial-gradient(38% 38% at 70% 30%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 70%); animation: drift2 28s ease-in-out infinite;"></div>
-      <div aria-hidden="true" data-m-hero3d="1" style="position: absolute; top: 4%; bottom: -30%; right: 0; width: min(80vw, 1320px); pointer-events: none; mask-image: linear-gradient(to right, transparent 0%, #000 24%); -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 24%);"><x-import component-from-global-scope="approach-spiral" from="./assets/approach-spiral.js?v=66" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
+      <div aria-hidden="true" data-m-hero3d="1" style="position: absolute; top: 4%; bottom: -30%; right: 0; width: min(80vw, 1320px); pointer-events: none; mask-image: linear-gradient(to right, transparent 0%, #000 24%); -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 24%);"><x-import component-from-global-scope="approach-spiral" from="./assets/scripts/approach-spiral.js?v=66" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
       <div style="position: relative; max-width: 1240px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(22px, 3vh, 36px); align-items: flex-start;">
         <h1 style="margin: 0; max-width: 9ch; font-size: clamp(36px, 5vw, 76px); font-weight: 500; line-height: 1; letter-spacing: -0.045em; color: var(--nuee-ink-2); animation: riseBig 1s .1s var(--ease) both;">Approche &amp; méthodes</h1>
         <p style="margin: 0; max-width: 44ch; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; color: var(--nuee-slate-2); animation: riseBig 1s .3s var(--ease) both;"><span style="display: block; color: var(--nuee-ink); margin-bottom: 0.9em;">Remplir des feeds sans but ne nous intéresse pas.</span>Notre démarche de production commence toujours par une analyse stratégique. Nous cherchons à comprendre vos messages, vos publics et vos objectifs, puis à les traduire en indicateurs de succès tangibles capables de guider la créativité.</p>
@@ -668,7 +668,7 @@
         </div>
         <div data-reveal="1" data-m-pb="1" style="position: relative; height: 93vh; margin: calc(-1 * clamp(70px, 11vh, 140px)) 0; width: 100%; justify-self: center; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(30px); transition: opacity 1s var(--ease) .15s, transform 1.1s var(--ease) .15s;">
           <div style="position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(closest-side at 50% 50%, rgba(240,206,232,0.7) 0%, rgba(238,214,238,0.45) 46%, rgba(235,228,246,0.2) 76%, rgba(235,235,248,0) 100%);"></div>
-          <div data-m-pbw="1" style="position: absolute; top: -3vh; bottom: 3vh; left: -15%; right: -30%; pointer-events: none;"><x-import component-from-global-scope="process-bands" from="./assets/process-bands.js?v=61" style="display: block; position: absolute; inset: 0; width: 826px; height: 956px; left: -110px" hint-size="100%,100%"></x-import></div>
+          <div data-m-pbw="1" style="position: absolute; top: -3vh; bottom: 3vh; left: -15%; right: -30%; pointer-events: none;"><x-import component-from-global-scope="process-bands" from="./assets/scripts/process-bands.js?v=61" style="display: block; position: absolute; inset: 0; width: 826px; height: 956px; left: -110px" hint-size="100%,100%"></x-import></div>
         </div>
       </div>
     </section>
@@ -688,23 +688,23 @@
       <div style="padding: 0 clamp(20px, 5vw, 64px);">
           <div style="max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); column-gap: clamp(16px, 2vw, 32px); row-gap: 28px;">
             <div data-layer="rise" style="opacity: 0; transform: translate3d(0, 24px, 0); will-change: transform, opacity; transition: opacity 1.4s cubic-bezier(.16,1,.3,1) 0.50s, transform 1.6s cubic-bezier(.16,1,.3,1) 0.50s; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: clamp(18px, 1.8vw, 26px); border-radius: 20px; background: rgba(255,255,255,0.4);">
-              <div style="position: relative; width: clamp(100px, 9vw, 132px); aspect-ratio: 1; mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);"><x-import component-from-global-scope="glass-obj" from="./assets/glass-obj.js?v=47" shape="coin-heart" data-delay="0.0" bg="#e6edfb" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
+              <div style="position: relative; width: clamp(100px, 9vw, 132px); aspect-ratio: 1; mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);"><x-import component-from-global-scope="glass-obj" from="./assets/scripts/glass-obj.js?v=47" shape="coin-heart" data-delay="0.0" bg="#e6edfb" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
               <span style="font-size: clamp(14px, 1.05vw, 16px); line-height: 1.45; color: #3d4350; text-wrap: pretty;">Valeur réelle apportée au public</span>
             </div>
             <div data-layer="rise" style="opacity: 0; transform: translate3d(0, 24px, 0); will-change: transform, opacity; transition: opacity 1.4s cubic-bezier(.16,1,.3,1) 0.60s, transform 1.6s cubic-bezier(.16,1,.3,1) 0.60s; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: clamp(18px, 1.8vw, 26px); border-radius: 20px; background: rgba(255,255,255,0.4);">
-              <div style="position: relative; width: clamp(100px, 9vw, 132px); aspect-ratio: 1; mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);"><x-import component-from-global-scope="glass-obj" from="./assets/glass-obj.js?v=47" shape="coin-people" data-delay="0.1" bg="#e6edfb" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
+              <div style="position: relative; width: clamp(100px, 9vw, 132px); aspect-ratio: 1; mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);"><x-import component-from-global-scope="glass-obj" from="./assets/scripts/glass-obj.js?v=47" shape="coin-people" data-delay="0.1" bg="#e6edfb" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
               <span style="font-size: clamp(14px, 1.05vw, 16px); line-height: 1.45; color: #3d4350; text-wrap: pretty;">Pertinence pour l’audience prioritaire</span>
             </div>
             <div data-layer="rise" style="opacity: 0; transform: translate3d(0, 24px, 0); will-change: transform, opacity; transition: opacity 1.4s cubic-bezier(.16,1,.3,1) 0.70s, transform 1.6s cubic-bezier(.16,1,.3,1) 0.70s; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: clamp(18px, 1.8vw, 26px); border-radius: 20px; background: rgba(255,255,255,0.4);">
-              <div style="position: relative; width: clamp(100px, 9vw, 132px); aspect-ratio: 1; mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);"><x-import component-from-global-scope="glass-obj" from="./assets/glass-obj.js?v=47" shape="coin-path" data-delay="0.2" bg="#e6edfb" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
+              <div style="position: relative; width: clamp(100px, 9vw, 132px); aspect-ratio: 1; mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);"><x-import component-from-global-scope="glass-obj" from="./assets/scripts/glass-obj.js?v=47" shape="coin-path" data-delay="0.2" bg="#e6edfb" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
               <span style="font-size: clamp(14px, 1.05vw, 16px); line-height: 1.45; color: #3d4350; text-wrap: pretty;">Adéquation aux usages de la plateforme</span>
             </div>
             <div data-layer="rise" style="opacity: 0; transform: translate3d(0, 24px, 0); will-change: transform, opacity; transition: opacity 1.4s cubic-bezier(.16,1,.3,1) 0.80s, transform 1.6s cubic-bezier(.16,1,.3,1) 0.80s; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: clamp(18px, 1.8vw, 26px); border-radius: 20px; background: rgba(255,255,255,0.4);">
-              <div style="position: relative; width: clamp(100px, 9vw, 132px); aspect-ratio: 1; mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);"><x-import component-from-global-scope="glass-obj" from="./assets/glass-obj.js?v=47" shape="coin-lines" data-delay="0.3" bg="#e6edfb" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
+              <div style="position: relative; width: clamp(100px, 9vw, 132px); aspect-ratio: 1; mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);"><x-import component-from-global-scope="glass-obj" from="./assets/scripts/glass-obj.js?v=47" shape="coin-lines" data-delay="0.3" bg="#e6edfb" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
               <span style="font-size: clamp(14px, 1.05vw, 16px); line-height: 1.45; color: #3d4350; text-wrap: pretty;">Alignement avec l’objectif stratégique</span>
             </div>
             <div data-layer="rise" style="opacity: 0; transform: translate3d(0, 24px, 0); will-change: transform, opacity; transition: opacity 1.4s cubic-bezier(.16,1,.3,1) 0.90s, transform 1.6s cubic-bezier(.16,1,.3,1) 0.90s; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: clamp(18px, 1.8vw, 26px); border-radius: 20px; background: rgba(255,255,255,0.4);">
-              <div style="position: relative; width: clamp(100px, 9vw, 132px); aspect-ratio: 1; mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);"><x-import component-from-global-scope="glass-obj" from="./assets/glass-obj.js?v=47" shape="coin-bulb" data-delay="0.4" bg="#e6edfb" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
+              <div style="position: relative; width: clamp(100px, 9vw, 132px); aspect-ratio: 1; mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);"><x-import component-from-global-scope="glass-obj" from="./assets/scripts/glass-obj.js?v=47" shape="coin-bulb" data-delay="0.4" bg="#e6edfb" style="display: block; position: absolute; inset: 0;" hint-size="100%,100%"></x-import></div>
               <span style="font-size: clamp(14px, 1.05vw, 16px); line-height: 1.45; color: #3d4350; text-wrap: pretty;">Potentiel d’attention, de mémorisation et d’action</span>
             </div>
           </div>
@@ -767,7 +767,7 @@
   <div data-screen-label="Projet">
 
     <section data-projet-hero="1" style="position: relative; height: 100svh; min-height: 480px; overflow: hidden;">
-      <div data-hero-media="1" style="position: absolute; inset: 0; transform: scale(1.6); will-change: transform;"><div style="position: absolute; inset: 0; animation: heroZoom 1.6s var(--ease) both, fadein .8s ease both;"><image-slot id="projet-fedpol-hero" src="assets/fedpol-hero.jpg" shape="rect" placeholder="Visuel principal — Dans la tête des complotistes" style="position: absolute; inset: 0; width: 100%; height: 100%;"></image-slot></div></div>
+      <div data-hero-media="1" style="position: absolute; inset: 0; transform: scale(1.6); will-change: transform;"><div style="position: absolute; inset: 0; animation: heroZoom 1.6s var(--ease) both, fadein .8s ease both;"><image-slot id="projet-fedpol-hero" src="assets/projets/fedpol-hero.jpg" shape="rect" placeholder="Visuel principal — Dans la tête des complotistes" style="position: absolute; inset: 0; width: 100%; height: 100%;"></image-slot></div></div>
       <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,23,32,0.18) 0%, rgba(20,23,32,0) 34%, rgba(20,23,32,0) 55%, rgba(20,23,32,0.5) 100%); pointer-events: none; animation: fadein 1.2s .2s ease both;"></div>
       <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 clamp(20px, 5vw, 64px) clamp(28px, 5vh, 54px); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; pointer-events: none; will-change: transform;" data-hero-text="1">
         <div style="font-family: var(--font-sans); font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.85); animation: riseBig 1s .55s var(--ease) both;">Fedpol · Campagne d’impact</div>
@@ -822,7 +822,7 @@
     </section>
 
     <section style="padding: 0; line-height: 0;">
-      <div style="position: relative; width: 100%; aspect-ratio: 21 / 9; overflow: hidden; background: #e9eefb;"><div data-parallax="0.15" style="position: absolute; left: 0; right: 0; top: -14%; height: 128%; will-change: transform;"><image-slot id="projet-fedpol-bleed" src="assets/fedpol-salle.jpg" shape="rect" placeholder="Visuel large — plateau / coulisses (21:9)" style="width: 100%; height: 100%;"></image-slot></div></div>
+      <div style="position: relative; width: 100%; aspect-ratio: 21 / 9; overflow: hidden; background: #e9eefb;"><div data-parallax="0.15" style="position: absolute; left: 0; right: 0; top: -14%; height: 128%; will-change: transform;"><image-slot id="projet-fedpol-bleed" src="assets/projets/fedpol-salle.jpg" shape="rect" placeholder="Visuel large — plateau / coulisses (21:9)" style="width: 100%; height: 100%;"></image-slot></div></div>
     </section>
 
     <section style="padding: clamp(60px, 9vh, 120px) clamp(20px, 5vw, 64px);">
@@ -853,7 +853,7 @@
           <sc-if value="{{ videoIframe }}" hint-placeholder-val="{{ false }}">
             <sc-if value="{{ vidStarted }}" hint-placeholder-val="{{ false }}"><iframe data-yt="1" ref="{{ vidRef }}" src="{{ videoIframeAuto }}" title="Dans la tête des complotistes" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" style="position: absolute; left: 0; top: -60px; width: 100%; height: calc(100% + 120px); border: 0; pointer-events: none;"></iframe></sc-if>
             <div onClick="{{ vidToggle }}" role="button" tabIndex="0" onKeyDown="{{ kbAct }}" style="position: absolute; inset: 0; cursor: pointer;"></div>
-            <div onClick="{{ vidToggle }}" role="button" tabIndex="0" onKeyDown="{{ kbAct }}" style="position: absolute; inset: 0; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(20px, 3vw, 40px); opacity: {{ vidCoverOpacity }}; pointer-events: {{ vidCoverEvents }}; transition: opacity .5s var(--ease); background: center / cover no-repeat url(assets/fedpol-hero.jpg);">
+            <div onClick="{{ vidToggle }}" role="button" tabIndex="0" onKeyDown="{{ kbAct }}" style="position: absolute; inset: 0; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(20px, 3vw, 40px); opacity: {{ vidCoverOpacity }}; pointer-events: {{ vidCoverEvents }}; transition: opacity .5s var(--ease); background: center / cover no-repeat url(assets/projets/fedpol-hero.jpg);">
               <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,23,32,0.15) 0%, rgba(20,23,32,0.35) 55%, rgba(20,23,32,0.75) 100%);"></div>
               <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: clamp(76px, 8vw, 112px); height: clamp(76px, 8vw, 112px); border-radius: 50%; background: rgba(255,255,255,0.16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.45); display: flex; align-items: center; justify-content: center; transition: transform .4s var(--ease), background .3s ease;" style-hover="transform: translate(-50%, -50%) scale(1.08); background: rgba(255,255,255,0.26);"><div style="width: 0; height: 0; border-top: 13px solid transparent; border-bottom: 13px solid transparent; border-left: 21px solid #fff; margin-left: 6px;"></div></div>
               <div style="position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;">
@@ -883,7 +883,7 @@
             </sc-if>
           </sc-if>
           <sc-if value="{{ videoFile }}" hint-placeholder-val="{{ false }}"><video ref="{{ videoRef }}" controls="true" playsinline="true" preload="metadata" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--nuee-media);"></video></sc-if>
-          <sc-if value="{{ videoEmpty }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: rgba(255,255,255,0.7); background: center / cover no-repeat url(assets/fedpol-hero.jpg);"><div style="position: absolute; inset: 0; background: rgba(20,23,32,0.55);"></div><div style="position: relative; width: 72px; height: 72px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center;"><div style="width: 0; height: 0; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 18px solid #fff; margin-left: 5px;"></div></div><div style="position: relative; font-family: var(--font-sans); font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #fff;">Vidéo 16:9 — lien à ajouter dans les réglages</div></div></sc-if>
+          <sc-if value="{{ videoEmpty }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: rgba(255,255,255,0.7); background: center / cover no-repeat url(assets/projets/fedpol-hero.jpg);"><div style="position: absolute; inset: 0; background: rgba(20,23,32,0.55);"></div><div style="position: relative; width: 72px; height: 72px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center;"><div style="width: 0; height: 0; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 18px solid #fff; margin-left: 5px;"></div></div><div style="position: relative; font-family: var(--font-sans); font-weight: 300; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #fff;">Vidéo 16:9 — lien à ajouter dans les réglages</div></div></sc-if>
         </div>
       </div>
     </section>
@@ -928,22 +928,22 @@
 
     <section style="position: relative; overflow: hidden; background: linear-gradient(168deg, #eef1fb 0%, #f7f8fc 52%, #fbeef6 100%); padding: clamp(104px, 15vh, 160px) clamp(20px, 5vw, 64px) clamp(44px, 7vh, 96px);">
       <div data-parallax-x="0.22" style="position: absolute; bottom: 0; right: -6%; width: min(1020px, 82vw); height: 108%; pointer-events: none; will-change: transform;">
-        <img src="assets/n-glass-trim.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0.45;">
-        <img data-drift-blur="1" src="assets/n-glass-trim.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0; filter: blur(14px); will-change: opacity;">
+        <img src="assets/marque/n-glass-trim.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0.45;">
+        <img data-drift-blur="1" src="assets/marque/n-glass-trim.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0; filter: blur(14px); will-change: opacity;">
       </div>
       <div data-team-poster="1" style="position: relative; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 26px); align-items: start;">
         <div style="grid-area: 1 / 1 / 2 / 2; display: flex; flex-direction: column; justify-content: flex-start; padding-top: clamp(4px, 1vh, 14px);">
           <h2 data-split="1" style="margin: 0; font-size: clamp(30px, 3.6vw, 56px); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em; color: var(--nuee-ink);">Rencontrez<br>l’équipe</h2>
         </div>
         <div data-poster-cell="1" data-inview="1" onMouseEnter="{{ teamEnter }}" onMouseLeave="{{ teamLeave }}" style="opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease) 0.00s, transform .85s var(--ease) 0.00s; grid-area: 2 / 1 / 3 / 2; display: flex; flex-direction: column; gap: 10px; padding-top: 0;">
-          <div style="position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; background: #e7ecf8; animation: wiggle 5.2s 0.00s ease-in-out infinite; will-change: transform;"><img data-base-img="1" loading="lazy" decoding="async" src="assets/laurent.webp" alt="Laurent Dikondo" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease), opacity .35s ease;"><img data-hover-img="1" loading="lazy" decoding="async" src="assets/laurent-knight.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .45s var(--ease), transform .5s var(--ease);"></div>
+          <div style="position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; background: #e7ecf8; animation: wiggle 5.2s 0.00s ease-in-out infinite; will-change: transform;"><img data-base-img="1" loading="lazy" decoding="async" src="assets/equipe/anciens/laurent.webp" alt="Laurent Dikondo" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease), opacity .35s ease;"><img data-hover-img="1" loading="lazy" decoding="async" src="assets/equipe/anciens/laurent-knight.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .45s var(--ease), transform .5s var(--ease);"></div>
           <div data-team-cap="1" style="opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .3s ease;">
             <div style="font-size: clamp(13px, 1vw, 15px); letter-spacing: -0.02em; color: var(--nuee-ink);">Laurent Dikondo</div>
             <div style="font-family: var(--font-sans); font-weight: 300; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--nuee-mist); margin-top: 3px;">Founder et Producteur</div>
           </div>
         </div>
         <div data-poster-cell="1" data-inview="1" onMouseEnter="{{ teamEnter }}" onMouseLeave="{{ teamLeave }}" style="opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease) 0.11s, transform .85s var(--ease) 0.11s; grid-area: 1 / 3 / 2 / 4; display: flex; flex-direction: column; gap: 10px; padding-top: 0;">
-          <div style="position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; background: #e7ecf8; animation: wiggle 6.3s 0.50s ease-in-out infinite; will-change: transform;"><img data-base-img="1" loading="lazy" decoding="async" src="assets/romain.webp" alt="Romain Rousseau" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease), opacity .35s ease;"><img data-hover-img="1" loading="lazy" decoding="async" src="assets/romain-alt.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .45s var(--ease), transform .5s var(--ease);"></div>
+          <div style="position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; background: #e7ecf8; animation: wiggle 6.3s 0.50s ease-in-out infinite; will-change: transform;"><img data-base-img="1" loading="lazy" decoding="async" src="assets/equipe/anciens/romain.webp" alt="Romain Rousseau" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease), opacity .35s ease;"><img data-hover-img="1" loading="lazy" decoding="async" src="assets/equipe/anciens/romain-alt.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .45s var(--ease), transform .5s var(--ease);"></div>
           <div data-team-cap="1" style="opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .3s ease;">
             <div style="font-size: clamp(13px, 1vw, 15px); letter-spacing: -0.02em; color: var(--nuee-ink);">Romain Rousseau</div>
             <div style="font-family: var(--font-sans); font-weight: 300; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--nuee-mist); margin-top: 3px;">Founder, CEO et expert digital</div>
@@ -957,7 +957,7 @@
           </div>
         </div>
         <div data-poster-cell="1" data-inview="1" onMouseEnter="{{ teamEnter }}" onMouseLeave="{{ teamLeave }}" style="opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease) 0.33s, transform .85s var(--ease) 0.33s; grid-area: 2 / 2 / 3 / 3; display: flex; flex-direction: column; gap: 10px; padding-top: 0;">
-          <div style="position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; background: #e7ecf8; animation: wiggle 5.2s 1.50s ease-in-out infinite; will-change: transform;"><img data-base-img="1" loading="lazy" decoding="async" src="assets/michel.webp" alt="Benoît Koller" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease), opacity .35s ease;"><img data-hover-img="1" loading="lazy" decoding="async" src="assets/michel-alt.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .45s var(--ease), transform .5s var(--ease);"></div>
+          <div style="position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; background: #e7ecf8; animation: wiggle 5.2s 1.50s ease-in-out infinite; will-change: transform;"><img data-base-img="1" loading="lazy" decoding="async" src="assets/equipe/anciens/michel.webp" alt="Benoît Koller" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease), opacity .35s ease;"><img data-hover-img="1" loading="lazy" decoding="async" src="assets/equipe/anciens/michel-alt.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .45s var(--ease), transform .5s var(--ease);"></div>
           <div data-team-cap="1" style="opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .3s ease;">
             <div style="font-size: clamp(13px, 1vw, 15px); letter-spacing: -0.02em; color: var(--nuee-ink);">Benoît Koller</div>
             <div style="font-family: var(--font-sans); font-weight: 300; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--nuee-mist); margin-top: 3px;">Founder, Producteur et Réalisateur</div>
@@ -1194,7 +1194,7 @@
   <footer style="padding: clamp(50px, 8vh, 90px) clamp(20px, 5vw, 64px) 40px; background: var(--nuee-ink); color: rgba(255,255,255,0.7);">
     <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; align-items: start;">
       <div>
-        <img src="assets/nuee-wordmark-white.png" alt="nuée" style="height: 34px; width: auto; display: block; margin-bottom: 20px; color: transparent; font-size: 0;">
+        <img src="assets/marque/nuee-wordmark-white.png" alt="nuée" style="height: 34px; width: auto; display: block; margin-bottom: 20px; color: transparent; font-size: 0;">
         <div style="font-size: 14px; line-height: 1.6;">Petits écrans, grandes idées.<br>Lausanne, Suisse.</div>
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
@@ -1325,7 +1325,7 @@ class Component extends DCLogic {
   prefetchLater() {
     if (this._prefetched) return; this._prefetched = true;
     const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) return;
-    const urls = ["./assets/glass-3d.js?v=45","./assets/glass-obj.js?v=47","./assets/approach-spiral.js?v=66","./assets/process-bands.js?v=61"].concat(["assets/laurent.webp", "assets/romain.webp", "assets/michel.webp", "assets/laurent-knight.webp", "assets/romain-alt.webp", "assets/michel-alt.webp", "assets/n-glass-trim.webp", "assets/fedpol-hero.jpg", "assets/fedpol-salle.jpg", "assets/fedpol-duo.jpg"]);
+    const urls = ["./assets/scripts/glass-3d.js?v=45","./assets/scripts/glass-obj.js?v=47","./assets/scripts/approach-spiral.js?v=66","./assets/scripts/process-bands.js?v=61"].concat(["assets/equipe/anciens/laurent.webp", "assets/equipe/anciens/romain.webp", "assets/equipe/anciens/michel.webp", "assets/equipe/anciens/laurent-knight.webp", "assets/equipe/anciens/romain-alt.webp", "assets/equipe/anciens/michel-alt.webp", "assets/marque/n-glass-trim.webp", "assets/projets/fedpol-hero.jpg", "assets/projets/fedpol-salle.jpg", "assets/projets/fedpol-duo.jpg"]);
     const go = () => urls.forEach((u) => { const l = document.createElement("link"); l.rel = "prefetch"; l.href = u; document.head.appendChild(l); });
     const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
     const start = () => setTimeout(() => idle(go, { timeout: 4000 }), 2500);
@@ -2252,7 +2252,7 @@ class Component extends DCLogic {
   renderVals() {
     const p = this.state.page;
     const projects = [
-      { client: "Fedpol", kind: "Campagne d'impact", desc: "Dans la tête des complotistes — avec Les Infiltrés.", metric: "Plusieurs centaines de milliers de vues", img: "assets/fedpol-duo.jpg", ratio: "16 / 9", slot: "still 16:9", tag: "Productions originales" },
+      { client: "Fedpol", kind: "Campagne d'impact", desc: "Dans la tête des complotistes — avec Les Infiltrés.", metric: "Plusieurs centaines de milliers de vues", img: "assets/projets/fedpol-duo.jpg", ratio: "16 / 9", slot: "still 16:9", tag: "Productions originales" },
       { client: "Migros", kind: "Social vertical", desc: "Série native pensée pour les usages de la plateforme.", metric: "+38% de complétion", ratio: "9 / 13", slot: "still 9:16", tag: "Marques" },
       { client: "BCV", kind: "Contenu de marque", desc: "Vulgarisation financière sans jargon ni publicité.", metric: "Coût par vue −41%", ratio: "16 / 9", slot: "still 16:9", tag: "Marques" },
       { client: "Ville de Genève", kind: "Institutionnel", desc: "Information publique traduite en formats mobiles.", metric: "12 langues de sous-titres", ratio: "9 / 13", slot: "still 9:16", tag: "Marques" },

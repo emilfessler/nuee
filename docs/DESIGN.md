@@ -67,7 +67,7 @@ Règles : `text-wrap: pretty` partout (et `balance` pour les gros chiffres). Les
 - **Loader** : « n » en verre qui tourne, barre de 2px `loadBar 1.1s`.
 
 ## Verre 3D
-La recette fait autorité dans `skills/verre-dichroique-3d.md`, avec `assets/nuee-3d.js` (mot) et `assets/glass-obj.js` (icônes) comme références. Points non négociables :
+La recette fait autorité dans `skills/verre-dichroique-3d.md`, avec `assets/scripts/nuee-3d.js` (mot) et `assets/scripts/glass-obj.js` (icônes) comme références. Points non négociables :
 - `NoToneMapping`
 - fond réfracté porté par la scène
 - environnement noir avec éclats spectraux

@@ -223,8 +223,8 @@
     let font;
     const AB = host.getAttribute('assets') || './assets/';
     const TTF_URLS = [
-      AB + 'gt-flexa-extended-bold.otf',
-      AB + 'manrope-extrabold.ttf'
+      AB + 'polices/gt-flexa-extended-bold.otf',
+      AB + 'polices/manrope-extrabold.ttf'
     ];
     try {
       const { TTFLoader } = await import('https://esm.sh/three@0.169.0/examples/jsm/loaders/TTFLoader.js');
