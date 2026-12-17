@@ -4,7 +4,7 @@ Studio de contenu vidéo court, basé à Lausanne (19A chemin de Montolivet, 100
 
 Produit couvert : **le site vitrine** (`Nuee Site.dc.html`, 6 pages : Accueil, Approche, Réalisations, Projet, Studio/Who, Jobs, Contact), également exporté en thème WordPress (`export/wordpress/nuee/`).
 
-Sources : code du site dans ce projet, `DESIGN.md` (extraction visuelle d'oct. 2026), `skills/verre-dichroique-3d.md` (recette du verre 3D). Pas de Figma ni de dépôt Git.
+Sources : code du site dans ce projet, `docs/DESIGN.md` (extraction visuelle d'oct. 2026), `skills/verre-dichroique-3d.md` (recette du verre 3D). Pas de Figma ni de dépôt Git.
 
 ## Index
 - `styles.css` — point d'entrée unique (imports seulement).
@@ -56,4 +56,4 @@ Sources : code du site dans ce projet, `DESIGN.md` (extraction visuelle d'oct. 2
 - `ds/loader.js` : nécessaire pour prévisualiser les .jsx sans build.
 
 ## Dettes connues
-Voir `DESIGN.md` § Dettes : contraste des méta `#8d93a3`/`#9aa0b0` sous AA à 11–12px ; contrôles en `<div onClick>` dans le site (les composants du DS utilisent `button`/`a`).
+Voir `docs/DESIGN.md` § Dettes : contraste des méta `#8d93a3`/`#9aa0b0` sous AA à 11–12px ; contrôles en `<div onClick>` dans le site (les composants du DS utilisent `button`/`a`).
