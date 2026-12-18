@@ -86,8 +86,9 @@ function nuee_sections($content) {
 				$v = []; $p = [];
 				foreach ((array) $g('videos', []) as $x) {
 					$f = !empty($x['fichier']) ? wp_get_attachment_url((int) $x['fichier']) : '';
+					if (!$f && !empty($x['url']) && preg_match('~^https?://~', $x['url'])) $f = esc_url_raw($x['url']);
 					if (!$f && !empty($x['short']) && preg_match('~(?:shorts/|youtu\.be/|watch\?v=|embed/)([\w-]{6,})~', $x['short'], $mm)) $f = 'yt:' . $mm[1];
-					if ($f) { $v[] = $f; $p[] = nuee_img($x['apercu'] ?? 0, 'large'); }
+					if ($f) { $v[] = $f; $p[] = nuee_img($x['apercu'] ?? 0, 'large') ?: (!empty($x['apercuUrl']) ? esc_url_raw($x['apercuUrl']) : ''); }
 				}
 				if ($v) $out[] = ['type' => 'verticales', 'label' => $g('label'), 'videos' => $v, 'posters' => $p, 'lien' => $g('lien')];
 				break;
@@ -330,6 +331,39 @@ add_action('admin_init', function () {
 	update_option('nuee_content_v2', 1);
 });
 
+// Vidéos verticales lues depuis GitHub Pages (décembre 2026) : seed/reels-github.json donne, par projet,
+// la liste complète des vidéos. Elle remplace la section « Vidéos verticales » du projet, ou en ajoute une
+// avant la galerie. Une seule fois ; l'ancien contenu reste dans les révisions du projet.
+define('NUEE_MEDIA_BASE', 'https://emilfessler.github.io/nuee/');
+function nuee_reels_github() {
+	$file = get_template_directory() . '/seed/reels-github.json';
+	$map = file_exists($file) ? (json_decode(file_get_contents($file), true) ?: []) : [];
+	$n = 0;
+	foreach ($map as $slug => $items) {
+		$videos = array_map(function ($x) {
+			if (empty($x['url'])) return ['fichier' => 0, 'short' => (string) ($x['short'] ?? ''), 'apercu' => 0];
+			return ['fichier' => 0, 'short' => '', 'apercu' => 0, 'url' => NUEE_MEDIA_BASE . $x['url'], 'apercuUrl' => empty($x['apercuUrl']) ? '' : NUEE_MEDIA_BASE . $x['apercuUrl']];
+		}, $items);
+		foreach (get_posts(['post_type' => 'projet', 'name' => $slug, 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true, 'lang' => '']) as $post) {
+			$blocks = parse_blocks($post->post_content);
+			$at = null; $gal = count($blocks);
+			foreach ($blocks as $k => $b) {
+				if ($b['blockName'] === 'nuee/verticales' && $at === null) $at = $k;
+				if ($b['blockName'] === 'nuee/galerie' && $gal === count($blocks)) $gal = $k;
+			}
+			if ($at !== null) $blocks[$at]['attrs']['videos'] = $videos;
+			else array_splice($blocks, $gal, 0, [['blockName' => 'nuee/verticales', 'attrs' => ['videos' => $videos], 'innerBlocks' => [], 'innerHTML' => '', 'innerContent' => []], ['blockName' => null, 'attrs' => [], 'innerBlocks' => [], 'innerHTML' => "\n", 'innerContent' => ["\n"]]]);
+			wp_update_post(wp_slash(['ID' => $post->ID, 'post_content' => serialize_blocks($blocks)]));
+			$n++;
+		}
+	}
+	return $n;
+}
+add_action('admin_init', function () {
+	if (get_option('nuee_reels_github_v1') || !current_user_can('manage_options')) return;
+	update_option('nuee_reels_github_v1', nuee_reels_github() ?: -1, false);
+});
+
 function nuee_seed_media($rel) {
 	if (!$rel) return 0;
 	$map = get_option('nuee_seed_media', []);
@@ -383,7 +417,7 @@ function nuee_seed_blocks($p) {
 			list($name, $a) = $b;
 			if (isset($a['image'])) { $a['image'] = nuee_seed_media($a['image']); if (!$a['image']) continue; }
 			if (isset($a['images'])) { $a['images'] = array_values(array_filter(array_map('nuee_seed_media', $a['images']))); if (!$a['images']) continue; }
-			if (isset($a['videos'])) $a['videos'] = array_map(function ($v) { return ['fichier' => nuee_seed_media($v['fichier'] ?? ''), 'short' => $v['short'] ?? '', 'apercu' => nuee_seed_media($v['apercu'] ?? '')]; }, $a['videos']);
+			if (isset($a['videos'])) $a['videos'] = array_map(function ($v) { return ['fichier' => nuee_seed_media($v['fichier'] ?? ''), 'short' => $v['short'] ?? '', 'apercu' => nuee_seed_media($v['apercu'] ?? '')] + array_intersect_key($v, ['url' => 1, 'apercuUrl' => 1]); }, $a['videos']);
 			// serialize_block_attributes échappe --, <, > et & : un texte ne peut pas casser le commentaire du bloc
 			$content .= '<!-- wp:nuee/' . $name . ' ' . serialize_block_attributes($a) . ' /-->' . "\n";
 		}

@@ -1,0 +1,163 @@
+{
+ "hymnes-cantons": [
+  {
+   "url": "assets/projets/hymnes-hymne-national-short.mp4",
+   "apercuUrl": "assets/projets/hymnes-hymne-national-short.jpg"
+  }
+ ],
+ "ethique-helvetique": [
+  {
+   "url": "assets/projets/ethique-helvetique-ep03-short.mp4",
+   "apercuUrl": "assets/projets/ethique-helvetique-ep03-short.jpg"
+  },
+  {
+   "url": "assets/projets/ethique-helvetique-ep03-missionnaires.mp4",
+   "apercuUrl": "assets/projets/ethique-helvetique-ep03-missionnaires.jpg"
+  },
+  {
+   "url": "assets/projets/ethique-helvetique-ep04-cicr.mp4",
+   "apercuUrl": "assets/projets/ethique-helvetique-ep04-cicr.jpg"
+  }
+ ],
+ "migros-infiltres": [
+  {
+   "url": "assets/projets/migros-les-riches-sac-guccini.mp4",
+   "apercuUrl": "assets/projets/migros-les-riches-sac-guccini.jpg"
+  }
+ ],
+ "swissskills-infiltres": [
+  {
+   "short": "https://youtube.com/shorts/eH385hhxFis"
+  },
+  {
+   "url": "assets/projets/swissskills-infiltres-ep1.mp4",
+   "apercuUrl": "assets/projets/swissskills-infiltres-ep1.jpg"
+  }
+ ],
+ "swissskills-lord-betterave": [
+  {
+   "url": "assets/projets/swissskills-lord-betterave-ep01.mp4",
+   "apercuUrl": "assets/projets/swissskills-lord-betterave-ep01.jpg"
+  }
+ ],
+ "infiltres-le-club": [
+  {
+   "url": "assets/projets/infiltres-club-meta-ads-03.mp4",
+   "apercuUrl": "assets/projets/infiltres-club-meta-ads-03.jpg"
+  }
+ ],
+ "garder-millions": [
+  {
+   "url": "assets/projets/millions-reel.mp4",
+   "apercuUrl": "assets/projets/millions-reel.jpg"
+  },
+  {
+   "url": "assets/projets/bcv-millions-ep02.mp4",
+   "apercuUrl": "assets/projets/bcv-millions-ep02.jpg"
+  }
+ ],
+ "dorian-louis-paleo": [
+  {
+   "url": "assets/projets/bcv-paleo-ep04-conseiller.mp4",
+   "apercuUrl": "assets/projets/bcv-paleo-ep04-conseiller.jpg"
+  }
+ ],
+ "pharmacien-ne": [
+  {
+   "url": "assets/projets/benu-mythes-concombre.mp4",
+   "apercuUrl": "assets/projets/benu-mythes-concombre.jpg"
+  }
+ ],
+ "fedpol": [
+  {
+   "url": "assets/projets/complotistes-teaser-pathe.mp4",
+   "apercuUrl": "assets/projets/complotistes-teaser-pathe.jpg"
+  }
+ ],
+ "tiktok-sante": [
+  {
+   "url": "assets/projets/gm-tiktok-sante-05.mp4",
+   "apercuUrl": "assets/projets/gm-tiktok-sante-05.jpg"
+  },
+  {
+   "url": "assets/projets/gm-tiktok-sante-alcool.mp4",
+   "apercuUrl": "assets/projets/gm-tiktok-sante-alcool.jpg"
+  }
+ ],
+ "papi-belle-vie": [
+  {
+   "url": "assets/projets/gm-papi-la-belle-vie-07.mp4",
+   "apercuUrl": "assets/projets/gm-papi-la-belle-vie-07.jpg"
+  }
+ ],
+ "mieux-transports": [
+  {
+   "url": "assets/projets/tl-reel.mp4",
+   "apercuUrl": "assets/projets/tl-reel.jpg"
+  },
+  {
+   "url": "assets/projets/tl-reel-2.mp4",
+   "apercuUrl": "assets/projets/tl-reel-2.jpg"
+  },
+  {
+   "url": "assets/projets/tl-reel-3.mp4",
+   "apercuUrl": "assets/projets/tl-reel-3.jpg"
+  },
+  {
+   "url": "assets/projets/tl-microtrottoir-ep01.mp4",
+   "apercuUrl": "assets/projets/tl-microtrottoir-ep01.jpg"
+  }
+ ],
+ "dorian-parkour": [
+  {
+   "url": "assets/projets/fondation-cub-dorian.mp4",
+   "apercuUrl": "assets/projets/fondation-cub-dorian.jpg"
+  }
+ ],
+ "explore-demain": [
+  {
+   "url": "assets/projets/explore-immersion.mp4",
+   "apercuUrl": "assets/projets/explore-immersion.jpg"
+  },
+  {
+   "url": "assets/projets/explore-aftermovie-v2.mp4",
+   "apercuUrl": "assets/projets/explore-aftermovie-v2.jpg"
+  }
+ ],
+ "room-41": [
+  {
+   "url": "assets/projets/room41-al-walid.mp4",
+   "apercuUrl": "assets/projets/room41-al-walid.jpg"
+  }
+ ],
+ "automnales": [
+  {
+   "url": "assets/projets/automnales-capsule-2.mp4",
+   "apercuUrl": "assets/projets/automnales-capsule-2.jpg"
+  }
+ ],
+ "mcdonalds-infiltres": [
+  {
+   "url": "assets/projets/mcdonalds-infiltres-labo.mp4",
+   "apercuUrl": "assets/projets/mcdonalds-infiltres-labo.jpg"
+  }
+ ],
+ "mines-de-sel-bex": [
+  {
+   "url": "assets/projets/mines-de-sel-dorian.mp4",
+   "apercuUrl": "assets/projets/mines-de-sel-dorian.jpg"
+  }
+ ],
+ "mbf-calabrese": [
+  {
+   "url": "assets/projets/mbf-hm12-guardian.mp4",
+   "apercuUrl": "assets/projets/mbf-hm12-guardian.jpg"
+  }
+ ],
+ "innovations-suisses": [
+  {
+   "url": "assets/projets/dfae-innovations-firedrone.mp4",
+   "apercuUrl": "assets/projets/dfae-innovations-firedrone.jpg"
+  }
+ ]
+}

@@ -2,11 +2,10 @@
 
 ## Installation (une fois)
 1. **Extensions → Ajouter** : installer et activer **Advanced Custom Fields** (gratuit). Pour le multilingue, installer aussi **Polylang** (gratuit).
-2. **Médias → Ajouter** : téléverser les 4 vidéos du dossier `nuee-videos`, livré à part : `millions-reel.mp4`, `tl-reel.mp4`, `tl-reel-2.mp4`, `tl-reel-3.mp4`. Garder les noms de fichiers.
+2. Vidéos verticales : rien à téléverser. Les 21 projets qui en ont les lisent depuis `https://emilfessler.github.io/nuee/assets/projets/` (liste dans `seed/reels-github.json`). Mise à jour 2.1 d'un site existant : la section « Vidéos verticales » des projets concernés est remplacée une fois, à la première visite de l'administration ; l'ancien contenu reste dans les révisions.
 3. **Apparence → Thèmes → Ajouter → Téléverser** : `nuee.zip` → Activer.
    À l'activation, les 24 projets, les logos, l'équipe, les offres et la page « Mentions légales » sont importés avec leurs images. Les vidéos de l'étape 2 sont retrouvées dans la Médiathèque par leur nom.
    - Si l'import a été interrompu : **Apparence → Contenu nuée → Importer**. Rien n'est créé en double.
-   - Vidéos oubliées à l'étape 2 : les téléverser dans la Médiathèque, puis les choisir dans le bloc « Vidéos verticales » des projets « Qui veut garder ses millions ? » et « C'est mieux en transports publics ».
 4. **Réglages → Permaliens** : choisir « Titre de la publication », puis Enregistrer. Les adresses deviennent `/realisations/nom-du-projet/`, `/approche/`, `/equipe/`, `/jobs/`, `/contact/`.
 
 ## Guide client — modifier le site
@@ -25,7 +24,7 @@ Le tableau de bord affiche un encadré **« Modifier le site nuée »** avec un 
   - Résultats : une carte par ligne.
   - Chiffres clés : 3 cartes « chiffre + légende », chacune masquable (bouton sous la carte ou barre latérale) ; la section entière peut aussi être masquée. Une carte vide n'apparaît pas.
   - Vidéo YouTube / Vimeo : lien, avec image d'aperçu facultative.
-  - Vidéos verticales (iPhone) : jusqu'à 3, en MP4 ou YouTube Short, avec un lien « voir sur le réseau ».
+  - Vidéos verticales (iPhone) : MP4 de la Médiathèque, adresse d'un MP4 en ligne ou YouTube Short, avec un lien « voir sur le réseau ».
   - Galerie défilante : images qui défilent en continu, en paysage ou en portrait.
 - *Réordonner une section* : flèches ↑ ↓ de la barre du bloc. *Supprimer* : ⋮ → Supprimer. Chaque section peut être utilisée plusieurs fois.
 - *Mise en page* : elle reste celle du site (typo, couleurs, animations). On choisit seulement quelles sections apparaissent et dans quel ordre.

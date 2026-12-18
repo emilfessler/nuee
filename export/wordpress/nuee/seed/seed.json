@@ -55,6 +55,20 @@
      }
     ],
     [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/hymnes-hymne-national-short.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/hymnes-hymne-national-short.jpg"
+       }
+      ]
+     }
+    ],
+    [
      "galerie",
      {
       "images": [
@@ -119,6 +133,34 @@
       "texte": "La RTS a reconduit la série après son lancement sur YouTube et Play RTS. TV5MONDE a ensuite programmé des épisodes sur ses réseaux, donnant à la série un relais francophone au-delà des canaux de la RTS. L’épisode « Pourquoi les Suisses sont fous des gourous ? » a également été retenu dans la sélection Explainers du Prix Farel 2024.",
       "fond": "clair"
      }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/ethique-helvetique-ep03-short.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/ethique-helvetique-ep03-short.jpg"
+       },
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/ethique-helvetique-ep03-missionnaires.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/ethique-helvetique-ep03-missionnaires.jpg"
+       },
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/ethique-helvetique-ep04-cicr.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/ethique-helvetique-ep04-cicr.jpg"
+       }
+      ]
+     }
     ]
    ]
   },
@@ -176,6 +218,20 @@
       "titre": "",
       "texte": "La série a circulé au-delà de la communauté du duo. Selon le Reel, 87 à 96,5 % des vues Instagram provenaient de personnes non abonnées.",
       "fond": "clair"
+     }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/migros-les-riches-sac-guccini.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/migros-les-riches-sac-guccini.jpg"
+       }
+      ]
      }
     ]
    ]
@@ -244,6 +300,13 @@
         "fichier": "",
         "short": "https://youtube.com/shorts/eH385hhxFis",
         "apercu": ""
+       },
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/swissskills-infiltres-ep1.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/swissskills-infiltres-ep1.jpg"
        }
       ],
       "lien": ""
@@ -284,6 +347,20 @@
       "titre": "",
       "texte": "Le premier épisode a reçu un accueil très positif chez SwissSkills. L’équipe l’a fait circuler en interne, a contribué à affiner l’accroche et a confirmé la poursuite de la série. Les trois capsules livrées donnent à SwissSkills un volet consacré aux parents, en complément de ses contenus d’orientation pour les jeunes.",
       "fond": "clair"
+     }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/swissskills-lord-betterave-ep01.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/swissskills-lord-betterave-ep01.jpg"
+       }
+      ]
      }
     ]
    ]
@@ -343,6 +420,20 @@
       "texte": "Le Club a fait passer l’univers des Infiltrés des réseaux sociaux à un rendez-vous régulier de la grille jeunesse de RTS 1. La commande 2027 prolonge aussi Les Petits Journalistes, où des enfants interviewent des professionnel·les. Le programme a rejoint l’offre jeunesse de TV5MONDE+ et le catalogue de la RTS à destination des diffuseurs.",
       "fond": "clair"
      }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/infiltres-club-meta-ads-03.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/infiltres-club-meta-ads-03.jpg"
+       }
+      ]
+     }
     ]
    ]
   },
@@ -392,9 +483,18 @@
      {
       "videos": [
        {
-        "fichier": "assets/projets/millions-reel.mp4",
+        "fichier": "",
         "short": "",
-        "apercu": ""
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/millions-reel.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/millions-reel.jpg"
+       },
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/bcv-millions-ep02.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/bcv-millions-ep02.jpg"
        }
       ],
       "lien": "https://www.instagram.com/reel/DFdGAOSNmRI/"
@@ -457,6 +557,20 @@
       "texte": "Le bilan intermédiaire indique aussi un gain de 156 abonnés pour la BCV pendant l’opération.",
       "fond": "clair"
      }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/bcv-paleo-ep04-conseiller.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/bcv-paleo-ep04-conseiller.jpg"
+       }
+      ]
+     }
     ]
    ]
   },
@@ -510,6 +624,20 @@
       "titre": "",
       "texte": "Le Reel autour du concombre pour la peau a été le plus regardé de la série.",
       "fond": "clair"
+     }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/benu-mythes-concombre.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/benu-mythes-concombre.jpg"
+       }
+      ]
      }
     ]
    ]
@@ -580,6 +708,20 @@
      "video",
      {
       "url": "https://www.youtube.com/watch?v=VRdvLChDBxg"
+     }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/complotistes-teaser-pathe.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/complotistes-teaser-pathe.jpg"
+       }
+      ]
      }
     ]
    ]
@@ -693,6 +835,27 @@
       "texte": "TikTok représente la majorité des vues mesurées dans le bilan 2026. La programmation a aussi trouvé un public sur YouTube, avec plus de 3,4 millions de vues.",
       "fond": "clair"
      }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/gm-tiktok-sante-05.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/gm-tiktok-sante-05.jpg"
+       },
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/gm-tiktok-sante-alcool.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/gm-tiktok-sante-alcool.jpg"
+       }
+      ]
+     }
     ]
    ]
   },
@@ -746,6 +909,20 @@
       "titre": "",
       "texte": "Le room tour est l’épisode le plus visionné sur TikTok, avec 224’800 vues.",
       "fond": "clair"
+     }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/gm-papi-la-belle-vie-07.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/gm-papi-la-belle-vie-07.jpg"
+       }
+      ]
      }
     ]
    ]
@@ -811,19 +988,32 @@
      {
       "videos": [
        {
-        "fichier": "assets/projets/tl-reel.mp4",
+        "fichier": "",
         "short": "",
-        "apercu": ""
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/tl-reel.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/tl-reel.jpg"
        },
        {
-        "fichier": "assets/projets/tl-reel-2.mp4",
+        "fichier": "",
         "short": "",
-        "apercu": ""
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/tl-reel-2.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/tl-reel-2.jpg"
        },
        {
-        "fichier": "assets/projets/tl-reel-3.mp4",
+        "fichier": "",
         "short": "",
-        "apercu": ""
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/tl-reel-3.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/tl-reel-3.jpg"
+       },
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/tl-microtrottoir-ep01.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/tl-microtrottoir-ep01.jpg"
        }
       ],
       "lien": ""
@@ -953,6 +1143,20 @@
       "texte": "Les six Reels ont enregistré entre 49’000 et 103’000 vues chacun.",
       "fond": "clair"
      }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/fondation-cub-dorian.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/fondation-cub-dorian.jpg"
+       }
+      ]
+     }
     ]
    ]
   },
@@ -1011,6 +1215,27 @@
       "texte": "En 2025, le Reel avec Dorian Parkour a atteint 127’300 vues, et celui avec Salomé Saqué 90’100. En 2026, la croissance nette de la communauté a atteint 17 %, au-dessus de l’objectif de 12 %.",
       "fond": "clair"
      }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/explore-immersion.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/explore-immersion.jpg"
+       },
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/explore-aftermovie-v2.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/explore-aftermovie-v2.jpg"
+       }
+      ]
+     }
     ]
    ]
   },
@@ -1047,6 +1272,20 @@
       "titre": "",
       "texte": "RTS Culture a ouvert la collection sur Play RTS avec la session de Marie Jay. La mise en ligne a été relayée en story, et un extrait court a été préparé pour orienter vers le concert complet. Quatre autres sessions ont été livrées, avec A6el, Al Walid, Lou Kaena et Sahel. Le relais court s’adapte à chaque artiste. A6el a notamment choisi de mettre en avant sa performance live.",
       "fond": "clair"
+     }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/room41-al-walid.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/room41-al-walid.jpg"
+       }
+      ]
      }
     ]
    ]
@@ -1101,6 +1340,20 @@
       "titre": "",
       "texte": "Les dégustations ont fourni les contenus les plus regardés. Les quatre capsules avec Thibaut ont cumulé 119’400 vues à elles seules.",
       "fond": "clair"
+     }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/automnales-capsule-2.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/automnales-capsule-2.jpg"
+       }
+      ]
      }
     ]
    ]
@@ -1159,6 +1412,20 @@
       "titre": "",
       "texte": "Le Reel organique a circulé auprès du public international du duo, avec 27,1 % de public suisse. L’amplification a concentré la diffusion de l’autre Reel sur le marché suisse.",
       "fond": "clair"
+     }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/mcdonalds-infiltres-labo.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/mcdonalds-infiltres-labo.jpg"
+       }
+      ]
      }
     ]
    ]
@@ -1255,6 +1522,20 @@
       "texte": "L’épisode tourné devant les mines a réalisé le meilleur score de la série. Le bilan relève un engagement stable au fil des cinq publications.",
       "fond": "clair"
      }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/mines-de-sel-dorian.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/mines-de-sel-dorian.jpg"
+       }
+      ]
+     }
     ]
    ]
   },
@@ -1292,6 +1573,20 @@
       "texte": "L’exposition consacrée à Vincent Calabrese a figuré au programme des Geneva Watch Days 2026. Pour accompagner ce rendez-vous, la M.A.D.Gallery disposait d’un film qui présente le parcours de l’horloger, livré en deux versions. Le format horizontal permet de le présenter sur les écrans de l’exposition, et le montage vertical le rend utilisable sur les réseaux sociaux.",
       "fond": "clair"
      }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/mbf-hm12-guardian.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/mbf-hm12-guardian.jpg"
+       }
+      ]
+     }
     ]
    ]
   },
@@ -1328,6 +1623,20 @@
       "titre": "",
       "texte": "Présence Suisse a décliné la collection sur des innovations très différentes, de la robotique de secours à la mobilité. Le DFAE s’est aussi appuyé sur Lighthouse pour tester deux montages sur Instagram et comparer leurs accroches. Ovomind, DePoly et Bearmind prolongent la série avec des publications programmées entre décembre 2026 et janvier 2027.",
       "fond": "clair"
+     }
+    ],
+    [
+     "verticales",
+     {
+      "videos": [
+       {
+        "fichier": "",
+        "short": "",
+        "apercu": "",
+        "url": "https://emilfessler.github.io/nuee/assets/projets/dfae-innovations-firedrone.mp4",
+        "apercuUrl": "https://emilfessler.github.io/nuee/assets/projets/dfae-innovations-firedrone.jpg"
+       }
+      ]
      }
     ]
    ]

@@ -179,28 +179,30 @@
   // ---------- Vidéos verticales (iPhone)
   function Phone(p) {
     var u = useImg(p.v.apercu, 'large');
-    var mp4 = useSelect(function (s) { var m = p.v.fichier && s('core').getMedia(p.v.fichier); return m ? m.source_url : ''; }, [p.v.fichier]);
+    var mp4 = useSelect(function (s) { var m = p.v.fichier && s('core').getMedia(p.v.fichier); return m ? m.source_url : ''; }, [p.v.fichier]) || (!p.v.fichier && p.v.url) || '';
     var y = (p.v.short || '').match(/(?:shorts\/|youtu\.be\/|watch\?v=)([\w-]{6,})/);
-    var src = u || (y ? 'https://i.ytimg.com/vi/' + y[1] + '/oar2.jpg' : '');
-    var has = p.v.fichier || p.v.short;
+    var src = u || p.v.apercuUrl || (y ? 'https://i.ytimg.com/vi/' + y[1] + '/oar2.jpg' : '');
+    var has = p.v.fichier || p.v.url || p.v.short;
     return el('div', { className: 'nb__phone', style: has ? null : { opacity: 0.45 } },
       el('div', { className: 'nb__phone-screen' }, src ? el('img', { src: src, alt: '' }) : (mp4 ? el('video', { src: mp4 + '#t=0.5', muted: true, playsInline: true, preload: 'metadata', style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' } }) : null)),
       THEME ? el('img', { className: 'nb__phone-frame', src: THEME + '/assets/iphone-frame.png', alt: '' }) : null,
-      el('span', { className: 'nb__phone-badge' }, has ? (p.v.fichier ? 'MP4' : 'YouTube Short') : 'Vidéo ' + (p.i + 1) + ' — vide'));
+      el('span', { className: 'nb__phone-badge' }, has ? (p.v.fichier ? 'MP4' : p.v.url ? 'MP4 (adresse)' : 'YouTube Short') : 'Vidéo ' + (p.i + 1) + ' — vide'));
   }
   reg('verticales', 'Vidéos verticales (iPhone)', 'smartphone', 'Jusqu’à 3 vidéos affichées dans un iPhone.', { label: S, videos: { type: 'array', default: [{}, {}, {}] }, lien: S }, function (p) {
     var a = p.attributes, set = p.setAttributes, vids = a.videos.slice();
     while (vids.length < 3) vids.push({});
     var up = function (i, patch) { var n = vids.map(function (x) { return Object.assign({}, x); }); Object.assign(n[i], patch); set({ videos: n }); };
-    var shown = vids.map(function (v, i) { return { v: v, i: i }; }).filter(function (o) { return o.v.fichier || o.v.short || p.isSelected; });
+    var shown = vids.map(function (v, i) { return { v: v, i: i }; }).filter(function (o) { return o.v.fichier || o.v.url || o.v.short || p.isSelected; });
     return el(Fragment, null,
       el(InspectorControls, null,
         vids.map(function (v, i) {
-          return el(PanelBody, { key: i, title: 'Vidéo ' + (i + 1) + (v.fichier || v.short ? ' ✓' : ''), initialOpen: i === 0 },
-            el(Pick, { label: v.fichier ? 'Changer le fichier MP4' : 'Choisir un fichier MP4', types: ['video'], value: v.fichier, onChange: function (id) { up(i, { fichier: id, short: '' }); } }),
+          return el(PanelBody, { key: i, title: 'Vidéo ' + (i + 1) + (v.fichier || v.url || v.short ? ' ✓' : ''), initialOpen: i === 0 },
+            el(Pick, { label: v.fichier ? 'Changer le fichier MP4' : 'Choisir un fichier MP4', types: ['video'], value: v.fichier, onChange: function (id) { up(i, { fichier: id, short: '', url: '' }); } }),
             v.fichier ? el(Button, { variant: 'link', isDestructive: true, onClick: function () { up(i, { fichier: 0 }); } }, 'Retirer le MP4') : null,
+            v.fichier ? null : el(TextControl, { label: 'ou adresse d’un MP4 (https://…)', type: 'url', value: v.url || '', onChange: function (s) { up(i, { url: s }); } }),
             el(TextControl, { label: 'ou lien YouTube Short', type: 'url', value: v.short || '', onChange: function (s) { up(i, { short: s }); } }),
-            el(Pick, { label: v.apercu ? 'Changer l’image d’aperçu' : 'Image d’aperçu', value: v.apercu, onChange: function (id) { up(i, { apercu: id }); } }));
+            el(Pick, { label: v.apercu ? 'Changer l’image d’aperçu' : 'Image d’aperçu', value: v.apercu, onChange: function (id) { up(i, { apercu: id }); } }),
+            v.apercu ? null : el(TextControl, { label: 'ou adresse de l’image d’aperçu', type: 'url', value: v.apercuUrl || '', onChange: function (s) { up(i, { apercuUrl: s }); } }));
         }),
         el(PanelBody, { title: 'Lien « voir sur le réseau »' }, el(TextControl, { label: 'Lien (facultatif)', type: 'url', placeholder: 'https://www.instagram.com/…', value: a.lien, onChange: function (v) { set({ lien: v }); } }))),
       el('section', useBlockProps({ className: 'nb nb--bottom', style: { paddingLeft: 0, paddingRight: 0 } }), Tag('Vidéos verticales'),
