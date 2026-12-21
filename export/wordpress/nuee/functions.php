@@ -404,6 +404,40 @@ add_action('admin_init', function () {
 	update_option('nuee_visuels_github_v1', nuee_visuels_github() ?: -1, false);
 });
 
+// Livraison de Romain du 21.12 : vidéos YouTube 16:9 des fiches, nouveaux visuels (MASC'OFF, Le Club)
+function nuee_maj_2112() {
+	$file = get_template_directory() . '/seed/maj-2112.json';
+	$map = file_exists($file) ? (json_decode(file_get_contents($file), true) ?: []) : [];
+	$n = 0;
+	foreach ($map as $slug => $x) {
+		foreach (get_posts(['post_type' => 'projet', 'name' => $slug, 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true, 'lang' => '']) as $post) {
+			if (!empty($x['carte']) && ($img = nuee_media_from_url($x['carte']))) nuee_set($post->ID, 'image_carte', $img);
+			if (!empty($x['entete']) && ($h = nuee_media_from_url($x['entete']))) nuee_set($post->ID, 'image_entete', $h);
+			if (!empty($x['cadrage'])) nuee_set($post->ID, 'cadrage_entete', $x['cadrage']);
+			if (!empty($x['video'])) {
+				$blocks = parse_blocks($post->post_content);
+				$done = false; $at = null;
+				foreach ($blocks as $i => $b) {
+					if ($b['blockName'] === 'nuee/video') { $blocks[$i]['attrs']['url'] = $x['video']; unset($blocks[$i]['attrs']['fichier']); $done = true; break; }
+					if ($at === null && in_array($b['blockName'], ['nuee/verticales', 'nuee/galerie'], true)) $at = $i;
+				}
+				if (!$done) {
+					$new = [['blockName' => 'nuee/video', 'attrs' => ['url' => $x['video']], 'innerBlocks' => [], 'innerHTML' => '', 'innerContent' => []], ['blockName' => null, 'attrs' => [], 'innerBlocks' => [], 'innerHTML' => "\n", 'innerContent' => ["\n"]]];
+					if ($at === null) array_push($blocks, ...$new); else array_splice($blocks, $at, 0, $new);
+				}
+				wp_update_post(wp_slash(['ID' => $post->ID, 'post_content' => serialize_blocks($blocks)]));
+			}
+			$n++;
+		}
+	}
+	return $n;
+}
+add_action('admin_init', function () {
+	if (get_option('nuee_maj_2112_v1') || !current_user_can('manage_options')) return;
+	@set_time_limit(300);
+	update_option('nuee_maj_2112_v1', nuee_maj_2112() ?: -1, false);
+});
+
 function nuee_seed_media($rel) {
 	if (!$rel) return 0;
 	$map = get_option('nuee_seed_media', []);
