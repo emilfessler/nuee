@@ -364,6 +364,46 @@ add_action('admin_init', function () {
 	update_option('nuee_reels_github_v1', nuee_reels_github() ?: -1, false);
 });
 
+// 2.2 — visuels des projets sans image : importés une fois depuis GitHub Pages dans la Médiathèque.
+// Ne remplit que les champs vides : une image choisie dans l'admin n'est jamais remplacée.
+function nuee_media_from_url($rel) {
+	$map = get_option('nuee_seed_media', []);
+	if (!empty($map[$rel]) && get_post($map[$rel])) return (int) $map[$rel];
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$tmp = download_url(NUEE_MEDIA_BASE . $rel, 60);
+	if (is_wp_error($tmp)) return 0;
+	$id = media_handle_sideload(['name' => basename($rel), 'tmp_name' => $tmp], 0);
+	if (is_wp_error($id)) { @unlink($tmp); return 0; }
+	$map[$rel] = $id; update_option('nuee_seed_media', $map, false);
+	return (int) $id;
+}
+function nuee_visuels_github() {
+	$file = get_template_directory() . '/seed/visuels-github.json';
+	$map = file_exists($file) ? (json_decode(file_get_contents($file), true) ?: []) : [];
+	$n = 0;
+	foreach ($map as $slug => $x) {
+		foreach (get_posts(['post_type' => 'projet', 'name' => $slug, 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true, 'lang' => '']) as $post) {
+			if ((int) get_post_meta($post->ID, 'image_carte', true)) continue;
+			$img = nuee_media_from_url($x['carte']);
+			if (!$img) continue;
+			nuee_set($post->ID, 'image_carte', $img);
+			if (!empty($x['entete']) && !(int) get_post_meta($post->ID, 'image_entete', true)) {
+				if ($h = nuee_media_from_url($x['entete'])) nuee_set($post->ID, 'image_entete', $h);
+			}
+			if (!empty($x['cadrage'])) nuee_set($post->ID, 'cadrage_entete', $x['cadrage']);
+			$n++;
+		}
+	}
+	return $n;
+}
+add_action('admin_init', function () {
+	if (get_option('nuee_visuels_github_v1') || !current_user_can('manage_options')) return;
+	@set_time_limit(300);
+	update_option('nuee_visuels_github_v1', nuee_visuels_github() ?: -1, false);
+});
+
 function nuee_seed_media($rel) {
 	if (!$rel) return 0;
 	$map = get_option('nuee_seed_media', []);

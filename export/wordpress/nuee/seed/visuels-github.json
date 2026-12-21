@@ -1,0 +1,74 @@
+{
+ "ethique-helvetique": {
+  "carte": "assets/projets/ethique-helvetique-visuel.jpg",
+  "cadrage": "50% 20%"
+ },
+ "migros-infiltres": {
+  "carte": "assets/projets/migros-infiltres-visuel.jpg",
+  "cadrage": "50% 20%"
+ },
+ "swissskills-infiltres": {
+  "carte": "assets/projets/swissskills-infiltres-visuel.jpg",
+  "entete": "assets/projets/swissskills-infiltres-hero.jpg"
+ },
+ "swissskills-lord-betterave": {
+  "carte": "assets/projets/swissskills-lord-betterave-visuel.jpg",
+  "cadrage": "50% 20%"
+ },
+ "infiltres-le-club": {
+  "carte": "assets/projets/infiltres-le-club-visuel.jpg",
+  "cadrage": "50% 20%"
+ },
+ "dorian-louis-paleo": {
+  "carte": "assets/projets/dorian-louis-paleo-visuel.jpg",
+  "cadrage": "50% 20%"
+ },
+ "pharmacien-ne": {
+  "carte": "assets/projets/pharmacien-ne-visuel.jpg",
+  "cadrage": "50% 20%"
+ },
+ "programmateurices": {
+  "carte": "assets/projets/programmateurices-visuel.jpg",
+  "cadrage": "50% 20%"
+ },
+ "tiktok-sante": {
+  "carte": "assets/projets/tiktok-sante-visuel.jpg",
+  "cadrage": "50% 20%"
+ },
+ "papi-belle-vie": {
+  "carte": "assets/projets/papi-belle-vie-visuel.jpg",
+  "entete": "assets/projets/papi-belle-vie-hero.jpg"
+ },
+ "dorian-parkour": {
+  "carte": "assets/projets/dorian-parkour-visuel.jpg",
+  "cadrage": "50% 20%"
+ },
+ "explore-demain": {
+  "carte": "assets/projets/explore-demain-visuel.jpg",
+  "cadrage": "50% 20%"
+ },
+ "room-41": {
+  "carte": "assets/projets/room-41-visuel.jpg",
+  "cadrage": "50% 20%"
+ },
+ "automnales": {
+  "carte": "assets/projets/automnales-visuel.jpg",
+  "cadrage": "50% 20%"
+ },
+ "mcdonalds-infiltres": {
+  "carte": "assets/projets/mcdonalds-infiltres-visuel.jpg",
+  "cadrage": "50% 20%"
+ },
+ "mines-de-sel-bex": {
+  "carte": "assets/projets/mines-de-sel-bex-visuel.jpg",
+  "cadrage": "50% 20%"
+ },
+ "mbf-calabrese": {
+  "carte": "assets/projets/mbf-calabrese-visuel.jpg",
+  "cadrage": "50% 20%"
+ },
+ "innovations-suisses": {
+  "carte": "assets/projets/innovations-suisses-visuel.jpg",
+  "cadrage": "50% 20%"
+ }
+}

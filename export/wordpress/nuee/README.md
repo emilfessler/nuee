@@ -3,10 +3,11 @@
 ## Installation (une fois)
 1. **Extensions → Ajouter** : installer et activer **Advanced Custom Fields** (gratuit). Pour le multilingue, installer aussi **Polylang** (gratuit).
 2. Vidéos verticales : rien à téléverser. Les 21 projets qui en ont les lisent depuis `https://emilfessler.github.io/nuee/assets/projets/` (liste dans `seed/reels-github.json`). Mise à jour 2.1 d'un site existant : la section « Vidéos verticales » des projets concernés est remplacée une fois, à la première visite de l'administration ; l'ancien contenu reste dans les révisions.
-3. **Apparence → Thèmes → Ajouter → Téléverser** : `nuee.zip` → Activer.
+3. Visuels des projets : 18 projets sans image reçoivent une image de carte (tirée du Drive de Romain ou d'une vidéo), listée dans `seed/visuels-github.json`. Mise à jour 2.2 : à la première visite de l'administration, ces images sont téléchargées depuis GitHub Pages dans la Médiathèque et posées dans « Image de la carte », seulement si le champ est vide.
+4. **Apparence → Thèmes → Ajouter → Téléverser** : `nuee.zip` → Activer.
    À l'activation, les 24 projets, les logos, l'équipe, les offres et la page « Mentions légales » sont importés avec leurs images. Les vidéos de l'étape 2 sont retrouvées dans la Médiathèque par leur nom.
    - Si l'import a été interrompu : **Apparence → Contenu nuée → Importer**. Rien n'est créé en double.
-4. **Réglages → Permaliens** : choisir « Titre de la publication », puis Enregistrer. Les adresses deviennent `/realisations/nom-du-projet/`, `/approche/`, `/equipe/`, `/jobs/`, `/contact/`.
+5. **Réglages → Permaliens** : choisir « Titre de la publication », puis Enregistrer. Les adresses deviennent `/realisations/nom-du-projet/`, `/approche/`, `/equipe/`, `/jobs/`, `/contact/`.
 
 ## Guide client — modifier le site
 Le tableau de bord affiche un encadré **« Modifier le site nuée »** avec un raccourci vers chaque rubrique.
