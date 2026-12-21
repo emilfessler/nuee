@@ -56,7 +56,8 @@
     const envRT = pmrem.fromEquirectangular(envTex);
     scene.environment = envRT.texture;
     scene.add(new THREE.HemisphereLight(0xfff4fa, 0xbfcdf2, 0.18));
-    const L = (col, i, x0, y0, z0) => { const l = new THREE.DirectionalLight(col, i); l.position.set(x0, y0, z0); scene.add(l); };
+    const lights = new THREE.Group(); scene.add(lights);
+    const L = (col, i, x0, y0, z0) => { const l = new THREE.DirectionalLight(col, i); l.position.set(x0, y0, z0); lights.add(l); };
     L(0xfff2e0, 1.4, -4, 7, 3); L(0x9db8ff, 0.35, 5, -2, 3); L(0xffffff, 1.1, 1.5, 3, -5); L(0xff9ed8, 0.5, 6, 1, -2);
 
     // caméra isométrique vraie : orthographique, élévation arctan(1/√2) ≈ 35,26°, l'objet tourné à 45°
@@ -103,9 +104,10 @@
       if (i - j + 2 === 0) return;                 // colonne la plus en avant retirée
       const mat = new THREE.MeshPhysicalMaterial({   // recette identique aux bracelets du process
         color: 0xffffff, metalness: 0, roughness: 0.04,
-        transmission: 1, thickness: 0.35, ior: 1.52, dispersion: 2.5,
-        attenuationColor: new THREE.Color('#ffffff'), attenuationDistance: 1e5,
-        iridescence: 0, envMapIntensity: 0.9, clearcoat: 0.5, clearcoatRoughness: 0.04, specularIntensity: 0.7, side: THREE.DoubleSide,
+        // contraste renforcé (21.12) : reflets plus francs, réfraction plus marquée, léger voile lavande dans l'épaisseur
+        transmission: 1, thickness: 0.6, ior: 1.52, dispersion: 2.5,
+        attenuationColor: new THREE.Color('#d8d6f4'), attenuationDistance: 14,
+        iridescence: 0, envMapIntensity: 1.3, clearcoat: 1, clearcoatRoughness: 0.03, specularIntensity: 1, side: THREE.DoubleSide,
       });
       const isTop = i - j + 2 === 4;
       const m = new THREE.Mesh(isTop ? nGeo : geo, mat); m.userData.isN = isTop;
@@ -127,7 +129,7 @@
       m.renderOrder = (i - j + 2) * 2;
       stack.add(m); cols.push({ m, h: hh, d: 0.55 + Math.abs(i + j - 2) * 0.12 + n * 0.03 });
     });
-    const edgeGeo = new THREE.EdgesGeometry(geo), edgeMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.32 });
+    const edgeGeo = new THREE.EdgesGeometry(geo), edgeMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 });   // arêtes plus lisibles
     const nEdge = new THREE.EdgesGeometry(nGeo, 40);
     cols.forEach(({ m }) => { const e = new THREE.LineSegments(m.userData.isN ? nEdge : edgeGeo, edgeMat); e.renderOrder = 50; m.add(e); });
     const tilt = new THREE.Group(); tilt.add(stack);
@@ -218,6 +220,8 @@
       cx += (px - cx) * 0.04; cy += (py - cy) * 0.04;
       tilt.rotation.y = Math.PI / 4 + (REDUCED ? 0 : Math.sin(now / 6000) * 0.12) + sc * 0.55;   // pivote en scrollant   // pas de suivi de la souris
       rig.rotation.x = 0.42;
+      // l'éclairage (reflets + lampes) tourne avec les colonnes : la rotation au scroll ne les assombrit plus
+      scene.environmentRotation.y = sc * 0.55; lights.rotation.y = sc * 0.55;
       rig.position.y = Math.sin(now / 2400) * 0.04 + sc * 1.2;
       renderFrame(); drawn = true;
     };
