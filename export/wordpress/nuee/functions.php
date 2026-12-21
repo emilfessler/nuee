@@ -335,11 +335,12 @@ add_action('admin_init', function () {
 // la liste complète des vidéos. Elle remplace la section « Vidéos verticales » du projet, ou en ajoute une
 // avant la galerie. Une seule fois ; l'ancien contenu reste dans les révisions du projet.
 define('NUEE_MEDIA_BASE', 'https://emilfessler.github.io/nuee/');
-function nuee_reels_github() {
+function nuee_reels_github($only = null) {
 	$file = get_template_directory() . '/seed/reels-github.json';
 	$map = file_exists($file) ? (json_decode(file_get_contents($file), true) ?: []) : [];
 	$n = 0;
 	foreach ($map as $slug => $items) {
+		if ($only && !in_array($slug, $only, true)) continue;
 		$videos = array_map(function ($x) {
 			if (empty($x['url'])) return ['fichier' => 0, 'short' => (string) ($x['short'] ?? ''), 'apercu' => 0];
 			return ['fichier' => 0, 'short' => '', 'apercu' => 0, 'url' => NUEE_MEDIA_BASE . $x['url'], 'apercuUrl' => empty($x['apercuUrl']) ? '' : NUEE_MEDIA_BASE . $x['apercuUrl']];
@@ -436,6 +437,18 @@ add_action('admin_init', function () {
 	if (get_option('nuee_maj_2112_v1') || !current_user_can('manage_options')) return;
 	@set_time_limit(300);
 	update_option('nuee_maj_2112_v1', nuee_maj_2112() ?: -1, false);
+});
+
+// 2.5 — Secours populaire × Louis Mana : vidéo verticale (master du Drive) et visuels tirés de la vidéo
+add_action('admin_init', function () {
+	if (get_option('nuee_secours_v1') || !current_user_can('manage_options')) return;
+	@set_time_limit(300);
+	$n = nuee_reels_github(['secours-populaire']);
+	foreach (get_posts(['post_type' => 'projet', 'name' => 'secours-populaire', 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true, 'lang' => '']) as $post) {
+		if (!(int) get_post_meta($post->ID, 'image_carte', true) && ($c = nuee_media_from_url('assets/projets/secours-populaire-visuel.jpg'))) nuee_set($post->ID, 'image_carte', $c);
+		nuee_set($post->ID, 'cadrage_entete', '50% 20%');
+	}
+	update_option('nuee_secours_v1', $n ?: -1, false);
 });
 
 function nuee_seed_media($rel) {
