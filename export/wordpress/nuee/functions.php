@@ -462,6 +462,18 @@ add_action('admin_init', function () {
 	update_option('nuee_cac_v1', $n ?: -1, false);
 });
 
+// 2.7 — portraits d'Axel Bernard (photo détourée et avatar tatouage), posés seulement si les champs sont vides
+add_action('admin_init', function () {
+	if (get_option('nuee_axel_v1') || !current_user_can('manage_options')) return;
+	$n = 0;
+	foreach (get_posts(['post_type' => 'membre', 'title' => 'Axel Bernard', 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true, 'lang' => '']) as $post) {
+		if (!(int) get_post_meta($post->ID, 'photo', true) && ($p = nuee_media_from_url('assets/equipe/axel.png'))) nuee_set($post->ID, 'photo', $p);
+		if (!(int) get_post_meta($post->ID, 'photo_survol', true) && ($h = nuee_media_from_url('assets/equipe/axel-alt.png'))) nuee_set($post->ID, 'photo_survol', $h);
+		$n++;
+	}
+	update_option('nuee_axel_v1', $n ?: -1, false);
+});
+
 function nuee_seed_media($rel) {
 	if (!$rel) return 0;
 	$map = get_option('nuee_seed_media', []);
