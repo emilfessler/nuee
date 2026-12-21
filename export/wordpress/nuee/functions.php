@@ -451,6 +451,17 @@ add_action('admin_init', function () {
 	update_option('nuee_secours_v1', $n ?: -1, false);
 });
 
+// 2.6 — Histoires de programmateur·ices (Case à chocs) : les 5 capsules verticales et une carte tirée de l'EP2
+add_action('admin_init', function () {
+	if (get_option('nuee_cac_v1') || !current_user_can('manage_options')) return;
+	@set_time_limit(300);
+	$n = nuee_reels_github(['programmateurices']);
+	foreach (get_posts(['post_type' => 'projet', 'name' => 'programmateurices', 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true, 'lang' => '']) as $post) {
+		if ($c = nuee_media_from_url('assets/projets/programmateurices-carte.jpg')) nuee_set($post->ID, 'image_carte', $c);
+	}
+	update_option('nuee_cac_v1', $n ?: -1, false);
+});
+
 function nuee_seed_media($rel) {
 	if (!$rel) return 0;
 	$map = get_option('nuee_seed_media', []);

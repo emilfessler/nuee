@@ -6,6 +6,7 @@
 3. Visuels des projets : 18 projets sans image reçoivent une image de carte (tirée du Drive de Romain ou d'une vidéo), listée dans `seed/visuels-github.json`. Mise à jour 2.2 : à la première visite de l'administration, ces images sont téléchargées depuis GitHub Pages dans la Médiathèque et posées dans « Image de la carte », seulement si le champ est vide.
    Mise à jour 2.4 (livraison de Romain du 21.12, `seed/maj-2112.json`) : la vidéo YouTube 16:9 est ajoutée à six fiches (L'Éthique helvétique, Le Club, Explore Demain, Room 41, Les Hymnes, MASC'OFF), et MASC'OFF et Le Club reçoivent une nouvelle image de carte et d'en-tête. Ces champs sont remplacés une fois ; l'ancien contenu reste dans les révisions.
    Mise à jour 2.5 : Secours populaire × Louis Mana reçoit sa vidéo verticale (master du Drive, compressé) et une image de carte tirée de la vidéo.
+   Mise à jour 2.6 : Histoires de programmateur·ices reçoit les 5 capsules verticales de Case à chocs (compressées) et une nouvelle image de carte tirée de l'EP2.
 4. **Apparence → Thèmes → Ajouter → Téléverser** : `nuee.zip` → Activer.
    À l'activation, les 24 projets, les logos, l'équipe, les offres et la page « Mentions légales » sont importés avec leurs images. Les vidéos de l'étape 2 sont retrouvées dans la Médiathèque par leur nom.
    - Si l'import a été interrompu : **Apparence → Contenu nuée → Importer**. Rien n'est créé en double.

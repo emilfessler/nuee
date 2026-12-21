@@ -165,5 +165,27 @@
       "url": "assets/projets/secours-populaire-master.mp4",
       "apercuUrl": "assets/projets/secours-populaire-master.jpg"
     }
+  ],
+  "programmateurices": [
+    {
+      "url": "assets/projets/cac-ep2-musiques-divergentes.mp4",
+      "apercuUrl": "assets/projets/cac-ep2-musiques-divergentes.jpg"
+    },
+    {
+      "url": "assets/projets/cac-ep4.mp4",
+      "apercuUrl": "assets/projets/cac-ep4.jpg"
+    },
+    {
+      "url": "assets/projets/cac-ep7-rap-queer.mp4",
+      "apercuUrl": "assets/projets/cac-ep7-rap-queer.jpg"
+    },
+    {
+      "url": "assets/projets/cac-festival-vs-club.mp4",
+      "apercuUrl": "assets/projets/cac-festival-vs-club.jpg"
+    },
+    {
+      "url": "assets/projets/cac-thune.mp4",
+      "apercuUrl": "assets/projets/cac-thune.jpg"
+    }
   ]
 }
