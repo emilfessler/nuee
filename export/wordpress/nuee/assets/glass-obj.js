@@ -49,8 +49,12 @@
     canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;';
     host.appendChild(canvas);
     let W = host.clientWidth || 300, H = host.clientHeight || 300;
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !__LOW, alpha: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(__DPR);
+    // petits objets (pièces-icônes ~100-130 px) : le MSAA ne lisse que les arêtes, pas les reflets
+    // fins du verre → crénelage en escalier. On calcule 2× plus fin que l'écran (max 4) et le
+    // navigateur réduit : coût négligeable sur un canvas de cette taille.
+    const prFor = (w, h) => (w * h <= 300 * 300 ? Math.min(4, Math.max(2, (window.devicePixelRatio || 1) * 2)) : !__LOW && w * h <= 800 * 800 ? Math.min(window.devicePixelRatio || 1, 2) : __DPR); // objets moyens (cartes services) : pleine résolution Retina
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !__LOW || W * H <= 300 * 300, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(prFor(W, H));
     renderer.setSize(W, H, false);
     renderer.toneMapping = THREE.NoToneMapping;
 
@@ -390,7 +394,7 @@
       // verre à travers verre : la transmission ne voit que l'opaque. Passe 1 = fond + bulle
       // arrière rendus dans une texture ; passe 2 = cette texture en fond plein écran + bulle avant.
       const pr = renderer.getPixelRatio();
-      rtA = new THREE.WebGLRenderTarget(Math.round(W * pr), Math.round(H * pr), { depthBuffer: true });
+      rtA = new THREE.WebGLRenderTarget(Math.round(W * pr), Math.round(H * pr), { depthBuffer: true, samples: 4 }); // MSAA aussi dans la texture, sinon la bulle arrière crénelle
       sceneB = new THREE.Scene(); sceneB.environment = envRT.texture;
       scene.children.filter((o) => o.isLight).forEach((l) => sceneB.add(l.clone()));
       planeB = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: rtA.texture, toneMapped: false }));
@@ -434,7 +438,7 @@
       if (__LOW && now - lastDraw < 31) return;
       const bw = host.clientWidth, bh = host.clientHeight;
       if (bw && bh && (bw !== W || bh !== H)) {
-        W = bw; H = bh; renderer.setSize(W, H, false);
+        W = bw; H = bh; renderer.setPixelRatio(prFor(W, H)); renderer.setSize(W, H, false);
         camera.aspect = W / H; camera.position.z = camZ(); camera.updateProjectionMatrix(); drawBg(); fitBg(); fit(); fitB();
         if (rtA) { const pr = renderer.getPixelRatio(); rtA.setSize(Math.round(W * pr), Math.round(H * pr)); }
       }
