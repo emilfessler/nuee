@@ -1773,18 +1773,18 @@
    "survol": "assets/equipe/axel-alt.png"
   },
   {
-   "title": "Sofyen Yazaoui",
+   "title": "Yohan Samak",
    "ordre": 7,
-   "role": "Project Developper",
-   "photo": "",
-   "survol": ""
+   "role": "Head of Production",
+   "photo": "assets/equipe/yohan.png",
+   "survol": "assets/equipe/yohan-alt.png"
   },
   {
    "title": "Juan Fernandez Ramos",
    "ordre": 8,
    "role": "Stagiaire",
-   "photo": "",
-   "survol": ""
+   "photo": "assets/equipe/juan.png",
+   "survol": "assets/equipe/juan-alt.png"
   }
  ],
  "jobs": [

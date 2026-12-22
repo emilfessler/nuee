@@ -742,4 +742,35 @@ add_action('before_delete_post', function ($id) {
 	foreach ((array) get_post_meta($id, 'fichiers', true) as $f) { $path = nuee_cv_dir() . '/' . $f['file']; if (is_file($path)) @unlink($path); @rmdir(dirname($path)); }
 });
 
+// 2.15 — Sofyen Yazaoui ne fait plus partie de l'équipe : fiche mise à la corbeille (récupérable), une seule fois
+add_action('admin_init', function () {
+	if (get_option('nuee_equipe_v2') || !current_user_can('manage_options')) return;
+	foreach (get_posts(['post_type' => 'membre', 'title' => 'Sofyen Yazaoui', 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true, 'lang' => '']) as $post) wp_trash_post($post->ID);
+	update_option('nuee_equipe_v2', 1, false);
+});
 
+// 2.15 — portraits de Juan Fernandez Ramos (photo détourée et avatar radiographie), posés seulement si les champs sont vides
+add_action('admin_init', function () {
+	if (get_option('nuee_juan_v1') || !current_user_can('manage_options')) return;
+	$n = 0;
+	foreach (get_posts(['post_type' => 'membre', 'title' => 'Juan Fernandez Ramos', 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true, 'lang' => '']) as $post) {
+		if (!(int) get_post_meta($post->ID, 'photo', true) && ($p = nuee_media_from_url('assets/equipe/juan.png'))) nuee_set($post->ID, 'photo', $p);
+		if (!(int) get_post_meta($post->ID, 'photo_survol', true) && ($h = nuee_media_from_url('assets/equipe/juan-alt.png'))) nuee_set($post->ID, 'photo_survol', $h);
+		$n++;
+	}
+	update_option('nuee_juan_v1', $n ?: -1, false);
+});
+
+// 2.15 — Yohan Samak rejoint l'équipe : fiche créée une seule fois sur un site déjà importé (une nouvelle installation passe par seed.json)
+add_action('admin_init', function () {
+	if (get_option('nuee_yohan_v1') || !current_user_can('manage_options')) return;
+	$done = get_option('nuee_seed_done', []);
+	$steps = nuee_seed_steps();
+	$key = 'membre:Yohan Samak';
+	if ($done && empty($done[$key]) && isset($steps[$key])) {
+		nuee_seed_step('membre', $steps[$key][1]);
+		$done[$key] = 1;
+		update_option('nuee_seed_done', $done, false);
+	}
+	update_option('nuee_yohan_v1', 1, false);
+});

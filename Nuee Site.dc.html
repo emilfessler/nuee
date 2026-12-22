@@ -163,11 +163,17 @@ window.nueeHeroFit = function (img) {
   @media (max-aspect-ratio: 1/1) {
     [data-hero-glow] { background: radial-gradient(52% 28% at 50% 40%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 70%) !important; }
   }
-  @media (max-width: 780px) {
-    [data-book-grid] { grid-template-columns: 1fr !important; min-height: 0 !important; }
-    [data-book-dialog] { max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y: auto !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-    [data-book-dialog] > [aria-label="Fermer"] { position: sticky !important; top: 12px !important; right: auto !important; margin: 12px 12px -56px auto; width: 44px !important; height: 44px !important; background: #fff !important; color: var(--nuee-ink) !important; box-shadow: 0 6px 20px rgba(20,23,32,0.25); }
-  }
+  /* Calendly : panneau qui glisse depuis la droite */
+  [data-book-veil] { position: fixed; inset: 0; z-index: 200; background: rgba(28,32,42,0.4); animation: fadein .3s ease both; }
+  [data-book-dialog] { position: absolute; top: 12px; right: 12px; bottom: 12px; width: min(480px, calc(100vw - 24px)); display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-panel); background: linear-gradient(165deg, #dbe4fb 0%, #ecebfa 42%, #f8e4f1 100%); box-shadow: 0 30px 90px rgba(20,23,32,0.28); animation: bookIn .45s cubic-bezier(0.32, 0.72, 0, 1) both; }
+  /* le calendrier vient de Calendly : le blanc prend la couleur du panneau, le bleu tire vers le violet */
+  [data-book-frame] { position: relative; flex: 1; min-height: 0; }
+  [data-book-frame] iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; mix-blend-mode: multiply; filter: hue-rotate(38deg) saturate(2.6); }
+  [data-book-veil][data-leaving="1"] { opacity: 0; transition: opacity .24s ease; pointer-events: none; }
+  [data-book-veil][data-leaving="1"] [data-book-dialog] { transform: translateX(calc(100% + 24px)); transition: transform .24s cubic-bezier(0.32, 0.72, 0, 1); animation: none; }
+  @keyframes bookIn { from { transform: translateX(calc(100% + 24px)); } to { transform: none; } }
+  @media (max-width: 600px) { [data-book-dialog] { top: 0; right: 0; bottom: 0; width: 100%; border-radius: 0; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); } }
+  @media (prefers-reduced-motion: reduce) { [data-book-dialog] { animation: fadein .2s ease both; } [data-book-veil][data-leaving="1"] [data-book-dialog] { transform: none; transition: none; } }
   @media (max-width: 900px) {
     [data-info-section] { grid-template-columns: 1fr !important; }
     [data-info-stack] { position: static !important; height: auto !important; }
@@ -250,7 +256,7 @@ window.nueeHeroFit = function (img) {
         <a href="https://www.linkedin.com/company/nu%C3%A9e-digital-sarl" aria-label="LinkedIn" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; font-size: var(--fs-small); letter-spacing: 0.02em; color: var(--nuee-slate); transition: background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);" style-hover="color: var(--nuee-ink); background: rgba(44,49,61,0.07); transform: translateY(-2px);" style-active="transform: translateY(0) scale(0.94);"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path transform="translate(2 2)" d="M 7.429 6.969 L 11.143 6.969 L 11.143 8.819 C 11.678 7.755 13.05 6.799 15.111 6.799 C 19.062 6.799 20 8.917 20 12.803 L 20 20 L 16 20 L 16 13.688 C 16 11.475 15.465 10.227 14.103 10.227 C 12.214 10.227 11.429 11.572 11.429 13.687 L 11.429 20 L 7.429 20 L 7.429 6.969 Z M 0.57 19.83 L 4.57 19.83 L 4.57 6.799 L 0.57 6.799 L 0.57 19.83 Z M 5.143 2.55 C 5.143 2.885 5.077 3.217 4.947 3.527 C 4.818 3.836 4.629 4.117 4.39 4.352 C 4.151 4.59 3.867 4.779 3.554 4.907 C 3.242 5.035 2.908 5.101 2.57 5.1 C 1.89 5.098 1.237 4.83 0.752 4.353 C 0.514 4.117 0.326 3.836 0.196 3.526 C 0.067 3.217 0.001 2.885 0 2.55 C 0 1.873 0.27 1.225 0.753 0.747 C 1.237 0.268 1.89 -0.001 2.571 0 C 3.253 0 3.907 0.269 4.39 0.747 C 4.873 1.225 5.143 1.873 5.143 2.55 Z"></path></svg></a>
         <a href="https://www.tiktok.com/@thisisswissstandards" aria-label="TikTok" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; font-size: var(--fs-small); letter-spacing: 0.02em; color: var(--nuee-slate); transition: background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);" style-hover="color: var(--nuee-ink); background: rgba(44,49,61,0.07); transform: translateY(-2px);" style-active="transform: translateY(0) scale(0.94);"><svg viewBox="0 0 27 27" width="22.5" height="22.5" fill="currentColor" aria-hidden="true"><path transform="translate(4.351 2.953)" d="M 9.624 0.018 C 10.776 0 11.918 0.009 13.061 0 C 13.131 1.345 13.614 2.716 14.599 3.665 C 15.583 4.641 16.972 5.089 18.325 5.238 L 18.325 8.78 C 17.06 8.736 15.785 8.473 14.634 7.928 C 14.133 7.699 13.667 7.409 13.21 7.11 C 13.201 9.677 13.219 12.243 13.193 14.801 C 13.122 16.031 12.718 17.253 12.006 18.263 C 10.855 19.951 8.86 21.05 6.812 21.085 C 5.555 21.155 4.298 20.812 3.226 20.179 C 1.451 19.134 0.203 17.218 0.018 15.161 C 0.001 14.721 -0.008 14.282 0.01 13.851 C 0.168 12.181 0.994 10.582 2.277 9.492 C 3.736 8.226 5.775 7.62 7.682 7.98 C 7.7 9.281 7.647 10.582 7.647 11.883 C 6.777 11.601 5.757 11.681 4.993 12.208 C 4.439 12.568 4.017 13.122 3.798 13.746 C 3.613 14.194 3.666 14.686 3.674 15.161 C 3.885 16.602 5.274 17.815 6.751 17.683 C 7.735 17.675 8.675 17.103 9.185 16.268 C 9.352 15.978 9.537 15.679 9.545 15.337 C 9.633 13.763 9.598 12.199 9.607 10.626 C 9.616 7.084 9.598 3.551 9.624 0.018 Z"></path></svg></a>
       </div>
-      <div onClick="{{ goContact }}" role="button" tabIndex="0" onKeyDown="{{ kbAct }}" style="cursor: pointer; padding: 9px clamp(13px, 1.6vw, 20px); border-radius: var(--radius-pill); background: var(--nuee-glass-blue); border: 1px solid rgba(255,255,255,0.85); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); color: var(--nuee-glass-blue-ink); font-size: var(--fs-body); white-space: nowrap; transition: background .25s ease, color .25s ease, transform .3s var(--ease);" style-hover="color: #fff; background-image: linear-gradient(110deg, rgba(120,162,246,0.75) 0%, rgba(58,110,226,0.98) 50%, rgba(120,162,246,0.75) 100%); background-size: 220% 100%; animation: gradSlide 3.2s linear infinite; transform: scale(1.06);">Parler à un expert</div>
+      <div onClick="{{ openBooking }}" role="button" tabIndex="0" onKeyDown="{{ kbAct }}" style="cursor: pointer; padding: 9px clamp(13px, 1.6vw, 20px); border-radius: var(--radius-pill); background: var(--nuee-glass-blue); border: 1px solid rgba(255,255,255,0.85); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); color: var(--nuee-glass-blue-ink); font-size: var(--fs-body); white-space: nowrap; transition: background .25s ease, color .25s ease, transform .3s var(--ease);" style-hover="color: #fff; background-image: linear-gradient(110deg, rgba(120,162,246,0.75) 0%, rgba(58,110,226,0.98) 50%, rgba(120,162,246,0.75) 100%); background-size: 220% 100%; animation: gradSlide 3.2s linear infinite; transform: scale(1.06);">Parler à un expert</div>
     </nav>
     </sc-if>
     <sc-if value="{{ isMobile }}">
@@ -263,86 +269,18 @@ window.nueeHeroFit = function (img) {
   </header>
 
   <sc-if value="{{ booking }}">
-  <div onClick="{{ closeBooking }}" style="position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-start; justify-content: center; padding: clamp(12px, 3vw, 40px); padding-top: max(clamp(12px, 3vw, 40px), env(safe-area-inset-top)); padding-bottom: max(clamp(12px, 3vw, 40px), env(safe-area-inset-bottom)); background: rgba(28,32,42,0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fadein .28s ease both; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;">
-    <div onClick="{{ stopProp }}" role="dialog" aria-modal="true" aria-label="Réserver un appel avec un expert" data-book-dialog="1" style="position: relative; margin: auto 0; flex-shrink: 0; width: 100%; max-width: 1000px; border-radius: var(--radius-panel); overflow: hidden; background: #fff; box-shadow: 0 40px 120px rgba(20,23,32,0.35); animation: riseBig .5s var(--ease) both;">
-      <div onClick="{{ closeBooking }}" role="button" aria-label="Fermer" tabIndex="0" onKeyDown="{{ kbAct }}" style="position: absolute; top: 16px; right: 16px; z-index: 3; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; background: rgba(44,49,61,0.06); color: var(--nuee-slate-2); font-size: var(--fs-body); line-height: 1; transition: background .25s ease, color .25s ease;" style-hover="background: var(--nuee-ink); color: #fff;">✕</div>
-
-      <div data-book-grid="1" style="display: grid; grid-template-columns: 0.85fr 1.15fr; min-height: 560px;">
-
-        <div style="display: flex; flex-direction: column; border-right: 1px solid rgba(44,49,61,0.1);">
-          <div style="display: flex; align-items: center; justify-content: center; padding: clamp(30px, 4vw, 46px) 32px; background: var(--grad-lavis);">
-            <img src="assets/marque/nuee-wordmark-dark.png" alt="nuée" style="display: block; height: 40px; width: auto;">
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 18px; padding: clamp(24px, 3vw, 34px) clamp(24px, 3vw, 34px) clamp(24px, 3vw, 34px);">
-            <div>
-              <div style="font-size: var(--fs-body); color: var(--nuee-mist);">Romain Rousseau</div>
-              <h3 style="margin: 4px 0 0; font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; color: var(--nuee-ink);">Parler à un·e expert·e</h3>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 10px; font-size: var(--fs-body); color: var(--nuee-slate-2);">
-              <div style="display: flex; align-items: center; gap: 10px;"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--nuee-ink);"></span>30 minutes</div>
-              <div style="display: flex; align-items: center; gap: 10px;"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #b7c4e8;"></span>Visioconférence · lien envoyé à la confirmation</div>
-            </div>
-            <p style="margin: 0; font-size: var(--fs-body); line-height: 1.6; color: var(--nuee-slate-2);">Réservez un appel avec nos expert·es en marketing digital. Sur la base des premières informations fournies, ils vous feront des recommandations concrètes pour la réussite de votre projet.</p>
-            <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 18px; font-size: var(--fs-small); color: var(--nuee-mist);">
-              <span style="cursor: pointer; border-bottom: 1px solid rgba(141,147,163,0.4);">Cookies</span>
-              <span style="cursor: pointer; border-bottom: 1px solid rgba(141,147,163,0.4);">Confidentialité</span>
-            </div>
-          </div>
+  <div onClick="{{ closeBooking }}" data-book-veil="1" data-leaving="{{ bookLeaving }}">
+    <div onClick="{{ stopProp }}" role="dialog" aria-modal="true" aria-label="Réserver un appel avec un expert" data-book-dialog="1">
+      <div style="flex-shrink: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 28px 16px 20px 28px;">
+        <div style="min-width: 0;">
+          <div style="font-size: clamp(30px, 8vw, 38px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; color: var(--nuee-ink);">Parlez à un·e expert·e</div>
+          <div style="margin-top: 12px; max-width: 34ch; font-size: var(--fs-body); line-height: 1.45; color: var(--nuee-slate-2);">30 minutes en visio pour parler de votre projet et repartir avec des recommandations concrètes.</div>
         </div>
-
-        <div style="display: flex; flex-direction: column; padding: clamp(26px, 3.2vw, 40px) clamp(24px, 3.2vw, 40px);">
-          <sc-if value="{{ bookDone }}" hint-placeholder-val="{{ false }}">
-            <div style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; min-height: 420px;">
-              <div style="font-family: var(--font-sans); font-weight: 300; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--nuee-mist);">C'est noté</div>
-              <h3 style="margin: 0; font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; color: var(--nuee-ink); text-wrap: pretty;">On se parle {{ bookRecap }}.</h3>
-              <p style="margin: 0; font-size: var(--fs-body); line-height: 1.6; color: var(--nuee-slate-2);">Une confirmation et le lien de visioconférence arrivent par e-mail dans quelques instants.</p>
-              <div onClick="{{ closeBooking }}" role="button" tabIndex="0" onKeyDown="{{ kbAct }}" style="margin-top: 8px; cursor: pointer; padding: 14px 28px; border-radius: var(--radius-pill); background: var(--nuee-ink); color: #fff; font-size: var(--fs-body); transition: background .25s ease;" style-hover="background: var(--nuee-accent);">Fermer</div>
-            </div>
-          </sc-if>
-          <sc-if value="{{ booking }}" hint-placeholder-val="{{ true }}">
-          <div style="display: flex; flex-direction: column; gap: clamp(18px, 2.4vw, 26px);">
-            <h4 style="margin: 0; font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.02em; color: var(--nuee-ink);">Sélectionnez la date et l'heure</h4>
-
-            <div style="display: flex; align-items: center; justify-content: center; gap: 22px;">
-              <div onClick="{{ bookPrev }}" role="button" tabIndex="0" onKeyDown="{{ kbAct }}" style="cursor: pointer; user-select: none; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--nuee-ink); font-size: var(--fs-body); opacity: {{ bookPrevOpacity }}; transition: background .2s ease;" style-hover="background: rgba(44,49,61,0.07);">‹</div>
-              <div style="min-width: 170px; text-align: center; font-size: var(--fs-body); color: var(--nuee-ink);">{{ bookMonthLabel }}</div>
-              <div onClick="{{ bookNext }}" role="button" tabIndex="0" onKeyDown="{{ kbAct }}" style="cursor: pointer; user-select: none; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--nuee-ink); font-size: var(--fs-body); transition: background .2s ease;" style-hover="background: rgba(44,49,61,0.07);">›</div>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;">
-              <sc-for list="{{ bookWeekdays }}" as="w" hint-placeholder-count="7">
-                <div style="text-align: center; font-family: var(--font-sans); font-weight: 300; font-size: var(--fs-small); letter-spacing: 0.06em; color: var(--nuee-mist-2); padding-bottom: 4px;">{{ w.n }}</div>
-              </sc-for>
-              <sc-for list="{{ bookCells }}" as="c" hint-placeholder-count="35">
-                <div onClick="{{ c.pick }}" role="button" tabIndex="0" onKeyDown="{{ kbAct }}" style="aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: var(--fs-body); font-variant-numeric: tabular-nums; background: {{ c.bg }}; color: {{ c.color }}; font-weight: {{ c.weight }}; cursor: {{ c.cursor }}; transition: transform .2s var(--ease), background .2s ease;" style-hover="transform: scale(1.08);">{{ c.label }}</div>
-              </sc-for>
-            </div>
-
-            <sc-if value="{{ bookHasDay }}" hint-placeholder-val="{{ false }}">
-              <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 4px; border-top: 1px solid rgba(44,49,61,0.1);">
-                <div style="font-family: var(--font-sans); font-weight: 300; font-size: var(--fs-small); letter-spacing: 0.1em; text-transform: uppercase; color: var(--nuee-mist); padding-top: 12px;">{{ bookDayLabel }}</div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px;">
-                  <sc-for list="{{ bookSlots }}" as="s" hint-placeholder-count="8">
-                    <div onClick="{{ s.pick }}" role="button" tabIndex="0" onKeyDown="{{ kbAct }}" style="cursor: pointer; text-align: center; padding: 11px 0; border-radius: var(--radius-field); font-size: var(--fs-body); font-variant-numeric: tabular-nums; background: {{ s.bg }}; color: {{ s.color }}; border: {{ s.border }}; transition: transform .2s var(--ease), background .2s ease;" style-hover="transform: translateY(-2px);">{{ s.label }}</div>
-                  </sc-for>
-                </div>
-              </div>
-            </sc-if>
-
-            <sc-if value="{{ bookHasDay }}" hint-placeholder-val="{{ false }}">
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px;">
-                <input name="bookNom" aria-label="Nom" placeholder="Nom" autocomplete="name" value="{{ bookNom }}" onChange="{{ onBookNom }}" style="padding: 12px 14px; border-radius: var(--radius-field); border: 1px solid var(--nuee-line-3); background: rgba(255,255,255,0.7); font: inherit; font-size: var(--fs-body); color: var(--nuee-ink); outline: none;" style-focus="border-color: var(--nuee-ink);">
-                <input name="bookMail" type="email" aria-label="E-mail" placeholder="E-mail *" autocomplete="email" required="" value="{{ bookMail }}" onChange="{{ onBookMail }}" style="padding: 12px 14px; border-radius: var(--radius-field); border: 1px solid var(--nuee-line-3); background: rgba(255,255,255,0.7); font: inherit; font-size: var(--fs-body); color: var(--nuee-ink); outline: none;" style-focus="border-color: var(--nuee-ink);">
-              </div>
-              <sc-if value="{{ bookHasErr }}"><div role="alert" style="font-size: var(--fs-small); color: var(--nuee-error);">{{ bookErr }}</div></sc-if>
-            </sc-if>
-            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: auto; padding-top: 6px;">
-              <div style="font-size: var(--fs-small); color: var(--nuee-mist);">Fuseau · Europe centrale (CET)</div>
-              <div onClick="{{ bookConfirm }}" role="button" tabIndex="0" onKeyDown="{{ kbAct }}" style="padding: 13px 28px; border-radius: var(--radius-pill); font-size: var(--fs-body); color: #fff; background: {{ bookConfirmBg }}; cursor: {{ bookConfirmCursor }}; transition: background .25s ease;">{{ bookBtnLabel }}</div>
-            </div>
-          </div>
-          </sc-if>
-        </div>
+        <div onClick="{{ closeBooking }}" role="button" aria-label="Fermer" tabIndex="0" onKeyDown="{{ kbAct }}" style="flex-shrink: 0; margin-top: -10px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; background: rgba(255,255,255,0.6); color: var(--nuee-ink); font-size: var(--fs-body); line-height: 1; transition: background .25s ease, color .25s ease;" style-hover="background: var(--nuee-ink); color: #fff;">✕</div>
+      </div>
+      <div data-book-frame="1">
+        <sc-if value="{{ bookLoading }}"><div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; font-size: var(--fs-body); color: var(--nuee-slate-2);">Chargement du calendrier…<a href="{{ bookUrl }}" target="_blank" rel="noopener" style="font-size: var(--fs-small); color: var(--nuee-slate-2);">Rien ne s’affiche ? Ouvrir Calendly</a></div></sc-if>
+        <iframe src="{{ bookSrc }}" onLoad="{{ bookLoaded }}" title="Choisir un créneau sur Calendly"></iframe>
       </div>
     </div>
   </div>
@@ -545,7 +483,6 @@ window.nueeHeroFit = function (img) {
       <div data-cta-grid="1" style="position: relative; padding: clamp(48px, 9vw, 110px) clamp(24px, 5vw, 80px); max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(30px, 5vw, 80px); align-items: start;">
         <div data-inview="1" style="display: flex; flex-direction: column; gap: clamp(24px, 3.5vh, 38px); opacity: 0; transform: translateY(30px); transition: opacity .9s var(--ease), transform .9s var(--ease);">
           <div style="display: flex; align-items: center; gap: 9px;">
-            <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--nuee-accent);"></span>
             <span style="font-family: var(--font-sans); font-weight: 300; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(52,58,71,0.7);">Travailler avec nuée</span>
           </div>
           <div>
@@ -1125,23 +1062,23 @@ window.nueeHeroFit = function (img) {
         
       <div>
           <div style="display: flex; flex-direction: column; width: 100%;">
-          <div style="font-family: var(--font-sans); font-weight: 300; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--nuee-mist); margin-bottom: 20px;">Ce que ça donne</div>
+          <div style="font-family: var(--font-sans); font-weight: 300; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--nuee-mist); margin-bottom: 20px;">nuée en chiffres</div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: clamp(18px, 2.6vw, 40px);">
             <div data-inview="1" style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.6vw, 30px); border-radius: var(--radius-lg); background: #fff; opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">
-              <div data-count="2023" style="font-size: var(--fs-h1); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; color: var(--nuee-ink); font-variant-numeric: tabular-nums;">2023</div>
-              <div style="font-family: var(--font-sans); font-weight: 300; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--nuee-slate-2);">Fondé à Lausanne</div>
+              <div data-count="9" style="font-size: var(--fs-h1); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; color: var(--nuee-ink); font-variant-numeric: tabular-nums;">9</div>
+              <div style="font-family: var(--font-sans); font-weight: 300; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--nuee-slate-2);">personnes dans l’équipe</div>
             </div>
             <div data-inview="1" style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.6vw, 30px); border-radius: var(--radius-lg); background: #fff; opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">
-              <div data-count="120" data-prefix="+" style="font-size: var(--fs-h1); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; color: var(--nuee-ink); font-variant-numeric: tabular-nums;">+120</div>
-              <div style="font-family: var(--font-sans); font-weight: 300; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--nuee-slate-2);">Productions par an</div>
+              <div data-count="1" style="font-size: var(--fs-h1); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; color: var(--nuee-ink); font-variant-numeric: tabular-nums;">1</div>
+              <div style="font-family: var(--font-sans); font-weight: 300; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--nuee-slate-2);">studio de tournage à Lausanne</div>
             </div>
             <div data-inview="1" style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.6vw, 30px); border-radius: var(--radius-lg); background: #fff; opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">
-              <div data-count="8" style="font-size: var(--fs-h1); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; color: var(--nuee-ink); font-variant-numeric: tabular-nums;">8</div>
-              <div style="font-family: var(--font-sans); font-weight: 300; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--nuee-slate-2);">Collaborateurs permanents</div>
+              <div data-count="100" data-prefix="+" style="font-size: var(--fs-h1); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; color: var(--nuee-ink); font-variant-numeric: tabular-nums;">+100</div>
+              <div style="font-family: var(--font-sans); font-weight: 300; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--nuee-slate-2);">projets et productions depuis 2023</div>
             </div>
             <div data-inview="1" style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.6vw, 30px); border-radius: var(--radius-lg); background: #fff; opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">
-              <div data-count="40" data-suffix="M" style="font-size: var(--fs-h1); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; color: var(--nuee-ink); font-variant-numeric: tabular-nums;">40M</div>
-              <div style="font-family: var(--font-sans); font-weight: 300; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--nuee-slate-2);">Vues cumulées</div>
+              <div style="font-size: var(--fs-h1); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; color: var(--nuee-ink); font-variant-numeric: tabular-nums;">∞</div>
+              <div style="font-family: var(--font-sans); font-weight: 300; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--nuee-slate-2);">réseau de créateur·trices, humoristes, comédien·nes</div>
             </div>
           </div>
           </div>
@@ -1151,9 +1088,9 @@ window.nueeHeroFit = function (img) {
             
           </div>
         </div><div style="font-family: var(--font-sans); font-weight: 300; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--nuee-mist); margin-bottom: 20px;">Comment nous travaillons</div>
-          <div style="box-sizing: border-box"><h2 data-split="1" style="margin: 0 0 22px; font-size: var(--fs-h2); font-weight: 500; line-height: 1.08; letter-spacing: -0.035em; color: var(--nuee-ink); text-wrap: pretty;">Une structure légère, des engagements tenus.</h2></div><div style="box-sizing: border-box; display: grid; flex-direction: row; gap: 12px; justify-content: flex-start; grid-template-columns: 1fr 1fr"></div>
+          <div style="box-sizing: border-box"><h2 data-split="1" style="margin: 0 0 22px; font-size: var(--fs-h2); font-weight: 500; line-height: 1.08; letter-spacing: -0.035em; color: var(--nuee-ink); text-wrap: pretty;">On pense la diffusion dès le brief.</h2></div><div style="box-sizing: border-box; display: grid; flex-direction: row; gap: 12px; justify-content: flex-start; grid-template-columns: 1fr 1fr"></div>
           
-          <div data-studio-copy="1" style="box-sizing: border-box; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 2.6vw, 40px); align-items: start; margin-bottom: 26px; justify-content: flex-start"><p data-inview="1" style="margin: 0; font-size: var(--fs-lead); line-height: 1.65; color: var(--nuee-slate-2); opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">Nous sommes une équipe restreinte et volontairement stable : les personnes qui vous répondent en réunion sont celles qui tournent, montent et diffusent. Pas de sous-traitance en cascade, pas d'intermédiaire qui dilue l'intention.</p><p data-inview="1" style="margin: 0; font-size: var(--fs-lead); line-height: 1.65; color: var(--nuee-slate-2) opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">Chaque projet s'ouvre sur des objectifs chiffrés et se clôt sur un bilan honnête — y compris quand les résultats nous contredisent. C'est la seule façon d'apprendre assez vite pour rester pertinents sur des plateformes qui changent tous les six mois.</p>
+          <div data-studio-copy="1" style="box-sizing: border-box; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 2.6vw, 40px); align-items: start; margin-bottom: 26px; justify-content: flex-start"><p data-inview="1" style="margin: 0; font-size: var(--fs-lead); line-height: 1.65; color: var(--nuee-slate-2); opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">On part de ce que vous souhaitez transmettre et de ce que votre public choisit déjà de regarder. Avec vous, on trouve l’angle et le format qui feront vivre votre sujet, qu’il prenne la forme d’un sketch, d’un reportage ou d’une série qu’on a envie de retrouver.</p><p data-inview="1" style="margin: 0; font-size: var(--fs-lead); line-height: 1.65; color: var(--nuee-slate-2); opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">Stratégie, écriture et production travaillent ensemble dès le brief. La même équipe pilote votre projet jusqu’au bilan, avec un budget, un calendrier et des étapes de validation définis avec vous.</p>
 </div>
           <div onClick="{{ goApproche }}" role="button" tabIndex="0" onKeyDown="{{ kbAct }}" style="display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: var(--fs-body); color: var(--nuee-ink); border-bottom: 1px solid rgba(44,49,61,0.3); padding-bottom: 3px;" style-hover="border-color: var(--nuee-ink);">Découvrir notre approche →</div>
         </div>
@@ -1162,16 +1099,16 @@ window.nueeHeroFit = function (img) {
     <section style="padding: clamp(60px, 9vh, 110px) clamp(20px, 5vw, 64px) clamp(80px, 12vh, 140px); background: linear-gradient(168deg, #fbeef6 0%, var(--nuee-paper) 55%, #eef1fb 100%);">
       <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;">
         <div style="padding: 30px 28px; border-radius: var(--radius-lg); background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.9);">
-          <h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500; letter-spacing: -0.025em; color: var(--nuee-ink);">Production mutualisée</h3>
-          <p data-inview="1" style="margin: 0; font-size: var(--fs-body); line-height: 1.6; color: var(--nuee-slate-2); opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">Un tournage, plusieurs actifs. La qualité d'une campagne au rythme d'un feed.</p>
+          <h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500; letter-spacing: -0.025em; color: var(--nuee-ink);">Un tournage, plusieurs formats</h3>
+          <p data-inview="1" style="margin: 0; font-size: var(--fs-body); line-height: 1.6; color: var(--nuee-slate-2); opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">On prévoit les déclinaisons dès l’écriture. Un même tournage peut donner un épisode YouTube et des vidéos verticales pensées pour le rythme d’Instagram ou de TikTok.</p>
         </div>
         <div style="padding: 30px 28px; border-radius: var(--radius-lg); background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.9);">
-          <h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500; letter-spacing: -0.025em; color: var(--nuee-ink);">User centric</h3>
-          <p data-inview="1" style="margin: 0; font-size: var(--fs-body); line-height: 1.6; color: var(--nuee-slate-2); opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">Nous partons des besoins médiatiques de l'audience, pas du brief interne.</p>
+          <h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500; letter-spacing: -0.025em; color: var(--nuee-ink);">Des créateurs qui connaissent leur public</h3>
+          <p data-inview="1" style="margin: 0; font-size: var(--fs-body); line-height: 1.6; color: var(--nuee-slate-2); opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">On s’appuie sur notre réseau romand pour choisir des créatrices et créateurs selon leur ton, leur public et leur lien avec le sujet. Puis on écrit avec eux.</p>
         </div>
         <div style="padding: 30px 28px; border-radius: var(--radius-lg); background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.9);">
-          <h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500; letter-spacing: -0.025em; color: var(--nuee-ink);">Transparence</h3>
-          <p data-inview="1" style="margin: 0; font-size: var(--fs-body); line-height: 1.6; color: var(--nuee-slate-2); opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">KPI et objectifs SMART définis ensemble, revus à chaque cycle.</p>
+          <h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500; letter-spacing: -0.025em; color: var(--nuee-ink);">Des résultats pour décider de la suite</h3>
+          <p data-inview="1" style="margin: 0; font-size: var(--fs-body); line-height: 1.6; color: var(--nuee-slate-2); opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">On choisit avec vous ce qu’on veut mesurer. Après la diffusion, le temps de visionnage, les partages ou les clics nous aident à ajuster l’accroche, la durée ou le canal de publication.</p>
         </div>
       </div>
     </section>
@@ -1188,9 +1125,9 @@ window.nueeHeroFit = function (img) {
       <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(24px, 4vw, 70px); align-items: end;">
         <div>
           <div style="font-family: var(--font-sans); font-weight: 300; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--nuee-mist); margin-bottom: 18px;">Nous rejoindre</div>
-          <h1 data-split="1" style="margin: 0; font-size: var(--fs-h1); font-weight: 500; line-height: 1; letter-spacing: -0.045em; color: var(--nuee-ink); text-wrap: pretty;">Huit personnes, et de la place pour la suivante.</h1>
+          <h1 data-split="1" style="margin: 0; font-size: var(--fs-h1); font-weight: 500; line-height: 1; letter-spacing: -0.045em; color: var(--nuee-ink); text-wrap: pretty;">Du sketch vertical au plateau télé.</h1>
         </div>
-        <p data-inview="1" style="margin: 0; max-width: 46ch; font-size: var(--fs-body); line-height: 1.6; color: var(--nuee-slate); opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">Nous recrutons peu, et lentement. Ce que nous cherchons : des gens qui tiennent un projet de bout en bout, qui assument un point de vue éditorial et qui préfèrent une idée juste à un rendu spectaculaire.</p>
+        <p data-inview="1" style="margin: 0; max-width: 46ch; font-size: var(--fs-body); line-height: 1.6; color: var(--nuee-slate); opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">À Lausanne, on écrit avec des créatrices et créateurs, on développe des séries et on prépare des tournages pour des marques, des médias et des institutions. Les idées circulent entre les métiers dès le brief. Un repérage peut faire évoluer un scénario. Un essai au montage peut changer l’ouverture d’un épisode. On cherche des gens qui aiment proposer des idées et les mettre à l’épreuve avec l’équipe.</p>
       </div>
     </section>
 
@@ -1211,11 +1148,11 @@ window.nueeHeroFit = function (img) {
             </div>
           </div>
           </sc-for>
-        <sc-if value="{{ noJobs }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: clamp(24px, 3.4vh, 38px) 0; border-top: 1px solid var(--nuee-line-2); font-size: var(--fs-body); line-height: 1.6; color: var(--nuee-slate-2);">Nous n’avons pas de poste à pourvoir pour l’instant.</p></sc-if>
+        <sc-if value="{{ noJobs }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: clamp(24px, 3.4vh, 38px) 0; border-top: 1px solid var(--nuee-line-2); font-size: var(--fs-body); line-height: 1.6; color: var(--nuee-slate-2);">Aucun poste ouvert pour le moment.</p></sc-if>
         <div data-inview="1" style="margin-top: clamp(40px, 6vh, 70px); padding: clamp(26px, 3.4vw, 44px); border-radius: var(--radius-panel); background: #fff; box-shadow: 0 24px 60px rgba(44,49,61,0.08); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(18px, 3vw, 50px); align-items: center; opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease);">
           <div>
-            <h3 style="margin: 0 0 10px; font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; color: var(--nuee-ink);">On aime faire de nouvelles rencontres</h3>
-            <p style="margin: 0; font-size: var(--fs-body); line-height: 1.6; color: var(--nuee-slate-2);">Envoyez-nous trois liens et deux lignes sur ce que vous voudriez faire ici. Nous lisons tout.</p>
+            <h3 style="margin: 0 0 10px; font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; color: var(--nuee-ink);">Montrez-nous votre façon de travailler.</h3>
+            <p style="margin: 0; font-size: var(--fs-body); line-height: 1.6; color: var(--nuee-slate-2);">Présentez-nous un projet, avec un lien ou quelques lignes. Dites-nous quel a été votre rôle et ce que vous aimeriez faire chez nuée.</p>
           </div>
           <a href="{{ spontHref }}" onClick="{{ openSpont }}" style="cursor: pointer; justify-self: start; padding: 15px 30px; border-radius: var(--radius-pill); background: var(--nuee-ink); color: #fff; font-size: var(--fs-body); transition: background .25s ease;" style-hover="background: var(--nuee-accent);">Candidature spontanée</a>
         </div>
@@ -1407,7 +1344,7 @@ window.nueeHeroFit = function (img) {
 const NUEE_W = (typeof window !== "undefined" && window.NUEE_DATA) || null;
 const NUEE_SLUGS = { home: "", approche: "approche", travaux: "realisations", studio: "equipe", jobs: "jobs", contact: "contact" };
 class Component extends DCLogic {
-  static defaultTeam = [{"name":"Laurent Dikondo","role":"Founder et Producteur","photo":"assets/equipe/laurent.png","hover":"assets/equipe/laurent-alt.png","slot":""},{"name":"Romain Rousseau","role":"Founder, CEO et expert digital","photo":"assets/equipe/romain.png","hover":"assets/equipe/romain-alt.png","slot":""},{"name":"Julien Girardin","role":"Founder et Réalisateur","photo":"assets/equipe/julien.png","hover":"assets/equipe/julien-alt.png","slot":""},{"name":"Benoît Koller","role":"Founder, Producteur et Réalisateur","photo":"assets/equipe/benoit.png","hover":"assets/equipe/benoit-alt.png","slot":""},{"name":"Charlotte Willems","role":"Project Manager","photo":"assets/equipe/charlotte.png","hover":"assets/equipe/charlotte-alt.png","slot":""},{"name":"Robin Spycher","role":"Réalisateur","photo":"assets/equipe/robin.png","hover":"assets/equipe/robin-alt.png","slot":""},{"name":"Axel Bernard","role":"Vidéaste","photo":"assets/equipe/axel.png","hover":"assets/equipe/axel-alt.png","slot":""},{"name":"Sofyen Yazaoui","role":"Project Developper","photo":"","hover":"","slot":"team-sofyen"},{"name":"Juan Fernandez Ramos","role":"Stagiaire","photo":"","hover":"","slot":"team-juan"}];
+  static defaultTeam = [{"name":"Laurent Dikondo","role":"Founder et Producteur","photo":"assets/equipe/laurent.png","hover":"assets/equipe/laurent-alt.png","slot":""},{"name":"Romain Rousseau","role":"Founder, CEO et expert digital","photo":"assets/equipe/romain.png","hover":"assets/equipe/romain-alt.png","slot":""},{"name":"Julien Girardin","role":"Founder et Réalisateur","photo":"assets/equipe/julien.png","hover":"assets/equipe/julien-alt.png","slot":""},{"name":"Benoît Koller","role":"Founder, Producteur et Réalisateur","photo":"assets/equipe/benoit.png","hover":"assets/equipe/benoit-alt.png","slot":""},{"name":"Charlotte Willems","role":"Project Manager","photo":"assets/equipe/charlotte.png","hover":"assets/equipe/charlotte-alt.png","slot":""},{"name":"Robin Spycher","role":"Réalisateur","photo":"assets/equipe/robin.png","hover":"assets/equipe/robin-alt.png","slot":""},{"name":"Axel Bernard","role":"Vidéaste","photo":"assets/equipe/axel.png","hover":"assets/equipe/axel-alt.png","slot":""},{"name":"Yohan Samak","role":"Head of Production","photo":"assets/equipe/yohan.png","hover":"assets/equipe/yohan-alt.png","slot":""},{"name":"Juan Fernandez Ramos","role":"Stagiaire","photo":"assets/equipe/juan.png","hover":"assets/equipe/juan-alt.png","slot":""}];
   static defaultLogos = [{"src":"assets/logos-clients/logo-rts.png?v=2","alt":"RTS","h":59},{"src":"assets/logos-clients/logo-migros.png?v=2","alt":"Migros","h":44},{"src":"assets/logos-clients/logo-bcv.png?v=2","alt":"BCV","h":59},{"src":"assets/logos-clients/logo-20min.png?v=2","alt":"20 Minutes","h":45},{"src":"assets/logos-clients/logo-groupe-mutuel.png?v=2","alt":"Groupe Mutuel","h":30},{"src":"assets/logos-clients/logo-benu.png?v=2","alt":"Benu","h":49},{"src":"assets/logos-clients/logo-ville-geneve.png?v=2","alt":"Ville de Genève","h":62},{"src":"assets/logos-clients/logo-tl.png?v=2","alt":"TL Lausanne","h":50},{"src":"assets/logos-clients/logo-mbf.png","alt":"MBF","h":42},{"src":"assets/logos-clients/logo-ssa.png","alt":"SSA","h":44},{"src":"assets/logos-clients/logo-swissskills.svg","alt":"SwissSkills","h":34},{"src":"assets/logos-clients/logo-fedpol-sm.png","alt":"fedpol","h":66},{"src":"assets/logos-clients/logo-dfae.png","alt":"DFAE","h":50}];
   static defaultKpis = {"hymnes-cantons":[["Audience engagée","sur un sujet complexe"],["Diffusion TV","preuve du potentiel mainstream du format"],["Démonstration","de la capacité du digital à porter des contenus culturels exigeants"]],"ethique-helvetique":[["Engagement","sur des contenus historiques complexes"],["Format adapté","aux usages contemporains de YouTube"],["Renforcement","du positionnement digital de la RTS"]],"papi-belle-vie":[["Centaines de milliers","de vues"],["Leads qualifiés","via la déclinaison activation"],["Forte mémorisation","du message"]],"garder-millions":[["Forte performance","organique"],["Engagement","élevé"],["Contribution","à la performance globale du compte Instagram"]],"mieux-transports":[["Forte viralité","organique"],["Engagement réel","et bonne compréhension du message"],["Image de proximité","renforcée"]],"programmateurices":[["Contenus leaders","en organique sur la page"],["Engagement","qualitatif et durable"],["Image modernisée","et renforcée auprès du public digital"]],"tiktok-sante":[["Audience jeune","au rendez-vous"],["Lien authentique","créé avec la marque grâce à des contenus perçus comme utiles et légitimes"],["Marque média","positionnement renforcé du compte TikTok"]],"dorian-louis-paleo":[["Engagement continu","sur toute la durée de l’opération"],["Forte participation","de la communauté"],["Impact direct","sur la visibilité et l’attractivité du stand"]],"swissskills-infiltres":[["+2M","vues organiques"],["Engagement","massif"],["Réappropriation positive","du sujet par l’audience"]],"masc-off":[["+100K","vues / écoutes cumulées"],["Reprises médias","majeures"],["Audience étendue","sans dilution éditoriale"]],"love-cube":[["Plusieurs millions","de vues cumulées sur le format"],["Visibilité forte","sans rejet de l’audience"],["Association naturelle","entre marque et contenu"]],"pharmacien-ne":[["Image employeur","modernisée et crédible"],["Contenu authentique","perçu comme non corporate"],["Distribution multi-canale","optimisée pour un impact maximal"]],"dorian-parkour":[["+500K","vues organiques"],["Forte adhésion","au contenu"],["Sujet complexe","rendu accessible sans appauvrir le fond"]],"explore-demain":[["Présence digitale","continue et structurée"],["Valorisation forte","de la programmation et des intervenant·es"],["Notoriété","du festival renforcée"],["Attractivité","et fréquentation des événements"]],"fedpol":[["Plusieurs centaines de milliers","de vues"],["Sold out","Projection cinéma"],["Nationale","Couverture médiatique"]]};
   static spontIntro = "On aime faire de nouvelles rencontres. Dites-nous ce que vous voudriez faire ici : nous lisons tout.";
@@ -1445,19 +1382,8 @@ class Component extends DCLogic {
     if (pr && pr.img) setMeta('meta[property="og:image"]', "content", pr.img);
   }
   state = { page: (NUEE_W && (NUEE_W.route || (Component.routeFromPath() || {}).page)) || (typeof location !== "undefined" && new URLSearchParams(location.search).get("page")) || Component.previewRoute().page || "home", caseId: NUEE_W ? (NUEE_W.caseId || (Component.routeFromPath() || {}).caseId) : Component.previewRoute().caseId, jobId: NUEE_W ? (NUEE_W.jobId || (Component.routeFromPath() || {}).jobId) : Component.previewRoute().jobId, filter: "Tout", menuOpen: false, narrow: typeof window !== "undefined" && window.innerWidth < 1040,
-    booking: false, bookM: null, bookDay: null, bookSlot: null, bookDone: false, loaded: false };
+    booking: false, bookLeaving: false, loaded: false };
 
-  bookMonthStart() {
-    const t = new Date();
-    const base = new Date(t.getFullYear(), t.getMonth(), 1);
-    base.setMonth(base.getMonth() + (this.state.bookM || 0));
-    return base;
-  }
-  bookAvailable(d) {
-    const t = new Date(); t.setHours(0, 0, 0, 0);
-    const wd = d.getDay();
-    return d >= t && wd !== 0 && wd !== 6;
-  }
 
   // Approche : défilement « page par page » — chaque section empilée glisse entièrement, jamais d'entre-deux
   setupSectionSnap() {
@@ -1719,9 +1645,9 @@ class Component extends DCLogic {
       this._onDlgKey = (e) => {
         const dlg = document.querySelector('[data-book-dialog]');
         if (!dlg) return;
-        if (e.key === "Escape") { e.preventDefault(); this.setState({ booking: false }); return; }
+        if (e.key === "Escape") { e.preventDefault(); this.closeBook(); return; }
         if (e.key !== "Tab") return;
-        const f = [...dlg.querySelectorAll('[tabindex="0"], a[href], button, input, textarea, select')].filter((x) => x.offsetParent !== null);
+        const f = [...dlg.querySelectorAll('[tabindex="0"], a[href], button, input, textarea, select, iframe')].filter((x) => x.offsetParent !== null);
         if (!f.length) return;
         const first = f[0], last = f[f.length - 1];
         if (e.shiftKey && (document.activeElement === first || !dlg.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
@@ -2306,70 +2232,25 @@ class Component extends DCLogic {
   }
 
   bookingVals() {
-    const MONTHS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
-    const start = this.bookMonthStart();
-    const y = start.getFullYear(), m = start.getMonth();
-    const lead = (start.getDay() + 6) % 7; // semaine commençant lundi
-    const days = new Date(y, m + 1, 0).getDate();
-    const cells = [];
-    for (let i = 0; i < lead; i++) cells.push({ key: "b" + i, blank: true, label: "", avail: false, sel: false, pick: null });
-    for (let d = 1; d <= days; d++) {
-      const date = new Date(y, m, d);
-      const avail = this.bookAvailable(date);
-      const sel = this.state.bookDay === d && !!avail;
-      cells.push({
-        key: "d" + d, blank: false, label: String(d), avail, sel,
-        bg: sel ? "var(--nuee-ink)" : (avail ? "var(--lavis-2)" : "transparent"),
-        color: sel ? "#ffffff" : (avail ? "#3f4756" : "#c2c7d2"),
-        weight: avail ? 500 : 400,
-        cursor: avail ? "pointer" : "default",
-        pick: avail ? () => this.setState({ bookDay: d, bookSlot: null }) : null,
-      });
-    }
-    const dayDate = this.state.bookDay ? new Date(y, m, this.state.bookDay) : null;
-    const DAYNAMES = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
-    const slotTimes = ["09:00","09:30","10:00","11:00","14:00","14:30","15:30","16:30"];
+    const url = this.props.calendlyUrl || "https://calendly.com/expert-nuee/parlez-a-un-e-expert-e";
+    const host = (typeof location !== "undefined" && location.hostname) || "nuee.ch";
     return {
       booking: this.state.booking,
-      openBooking: () => { const u = this.props.calendlyUrl || "https://calendly.com/expert-nuee/parlez-a-un-e-expert-e"; if (u) { window.open(u, "_blank", "noopener"); return; } this._bookReturn = document.activeElement; this.setState({ booking: true, bookM: 0, bookDay: null, bookSlot: null, bookDone: false }); },
-      closeBooking: () => this.setState({ booking: false }),
+      bookLeaving: this.state.bookLeaving ? "1" : "0",
+      bookUrl: url,
+      bookLoading: !this.state.bookReady,
+      bookLoaded: () => this.setState({ bookReady: true }),
+      bookSrc: url + (url.includes("?") ? "&" : "?") + "embed_domain=" + encodeURIComponent(host) + "&embed_type=Inline&hide_event_type_details=1",
+      openBooking: () => { clearTimeout(this._bookT); if (!this.state.booking) this._bookReturn = document.activeElement; this.setState({ booking: true, bookLeaving: false, bookReady: false }); },
+      closeBooking: () => this.closeBook(),
       stopProp: (e) => e.stopPropagation(),
-      bookMonthLabel: MONTHS[m] + " " + y,
-      bookCells: cells,
-      bookWeekdays: [{ k: "l", n: "lun." }, { k: "ma", n: "mar." }, { k: "me", n: "mer." }, { k: "j", n: "jeu." }, { k: "v", n: "ven." }, { k: "s", n: "sam." }, { k: "d", n: "dim." }],
-      bookPrev: () => this.setState((s) => ({ bookM: Math.max(0, (s.bookM || 0) - 1), bookDay: null, bookSlot: null })),
-      bookNext: () => this.setState((s) => ({ bookM: Math.min(11, (s.bookM || 0) + 1), bookDay: null, bookSlot: null })),
-      bookPrevOpacity: (this.state.bookM || 0) > 0 ? 1 : 0.25,
-      bookHasDay: !!dayDate,
-      bookDayLabel: dayDate ? DAYNAMES[dayDate.getDay()] + " " + dayDate.getDate() + " " + MONTHS[m] : "",
-      bookSlots: slotTimes.map((t) => ({
-        key: t, label: t,
-        sel: this.state.bookSlot === t,
-        bg: this.state.bookSlot === t ? "var(--nuee-ink)" : "rgba(255,255,255,0.7)",
-        color: this.state.bookSlot === t ? "#ffffff" : "var(--nuee-ink)",
-        border: this.state.bookSlot === t ? "1px solid var(--nuee-ink)" : "1px solid rgba(44,49,61,0.16)",
-        pick: () => this.setState({ bookSlot: t }),
-      })),
-      bookCanConfirm: !!(dayDate && this.state.bookSlot),
-      bookConfirmBg: dayDate && this.state.bookSlot ? "var(--nuee-ink)" : "rgba(44,49,61,0.18)",
-      bookConfirmCursor: dayDate && this.state.bookSlot ? "pointer" : "default",
-      bookNom: this.state.bookNom || "", bookMail: this.state.bookMail || "",
-      onBookNom: (e) => this.setState({ bookNom: e.target.value, bookErr: "" }),
-      onBookMail: (e) => this.setState({ bookMail: e.target.value, bookErr: "" }),
-      bookErr: this.state.bookErr || "", bookHasErr: !!this.state.bookErr,
-      bookBtnLabel: this.state.bookSending ? "Envoi…" : "Confirmer",
-      bookConfirm: () => {
-        const st = this.state; if (!st.bookDay || !st.bookSlot || st.bookSending) return;
-        const mail = (st.bookMail || "").trim(), nom = (st.bookNom || "").trim();
-        if (!this.emailOk(mail)) { this.setState({ bookErr: "Indiquez un e-mail valide pour recevoir la confirmation." }); return; }
-        this.setState({ bookSending: true, bookErr: "" });
-        const recap = dayDate ? DAYNAMES[dayDate.getDay()] + " " + dayDate.getDate() + " " + MONTHS[m] + " à " + st.bookSlot : st.bookSlot;
-        this.postForm({ _subject: "Demande de rendez-vous — " + recap, nom, email: mail, _replyto: mail, creneau: recap, fuseau: "Europe centrale (CET)" })
-          .then((ok) => this.setState(ok ? { bookSending: false, bookDone: true } : { bookSending: false, bookErr: "L’envoi n’a pas abouti. Réessayez, ou écrivez-nous à " + (this.props.contactEmail || "info@nuee.ch") + "." }));
-      },
-      bookDone: this.state.bookDone,
-      bookRecap: dayDate && this.state.bookSlot ? DAYNAMES[dayDate.getDay()] + " " + dayDate.getDate() + " " + MONTHS[m] + " à " + this.state.bookSlot : "",
     };
+  }
+  // laisse le panneau ressortir avant de le retirer
+  closeBook() {
+    if (!this.state.booking || this.state.bookLeaving) return;
+    this.setState({ bookLeaving: true });
+    this._bookT = setTimeout(() => this.setState({ booking: false, bookLeaving: false }), 250);
   }
 
   // l'élément défile à 80% de la vitesse de la page
