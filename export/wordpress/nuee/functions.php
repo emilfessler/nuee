@@ -6,7 +6,8 @@
  * Champs d'édition : plugin gratuit Advanced Custom Fields (ACF). Multilingue : Polylang (facultatif).
  */
 
-add_filter('show_admin_bar', '__return_false');
+// La barre WordPress s'affiche sur le site pour les personnes connectées qui peuvent modifier les contenus, jamais pour les visiteurs.
+add_filter('show_admin_bar', function () { return current_user_can('edit_posts'); });
 add_action('after_setup_theme', function () {
 	add_theme_support('title-tag');
 	add_theme_support('post-thumbnails');
@@ -797,4 +798,42 @@ add_action('admin_init', function () {
 	global $cache_path;
 	if (!empty($cache_path) && function_exists('prune_super_cache')) prune_super_cache($cache_path . 'supercache/', true);
 	update_option('nuee_cache_v216', 1, false);
+});
+
+// 2.17 — barre WordPress sur le site public (personnes connectées seulement) : index.php l'ajoute en bas de la page
+function nuee_admin_bar_html() {
+	if (!is_admin_bar_showing()) return '';
+	ob_start();
+	wp_print_styles(['admin-bar']);
+	wp_admin_bar_render();
+	wp_print_scripts(['admin-bar']);
+	?>
+<style>
+	#wpadminbar { position: fixed !important; }
+	[data-header] { top: 46px !important; }
+	[data-book-dialog] { top: 44px !important; }
+	div[style*="z-index: 95"] { top: 32px !important; }
+	@media screen and (max-width: 782px) {
+		[data-header] { top: 56px !important; }
+		[data-book-dialog] { top: 46px !important; }
+		div[style*="z-index: 95"] { top: 46px !important; }
+		#wpadminbar #wp-admin-bar-nuee-purge { display: block !important; }
+		#wpadminbar #wp-admin-bar-nuee-purge > .ab-item { padding: 0 10px !important; font-size: 14px !important; }
+	}
+</style>
+	<?php
+	return ob_get_clean();
+}
+add_action('admin_bar_menu', function ($bar) {
+	if (is_admin()) return;
+	foreach (['search', 'comments', 'customize', 'updates', 'delete-cache'] as $id) $bar->remove_node($id);
+	$bar->add_node(['id' => 'nuee-purge', 'title' => 'Purger le cache', 'href' => wp_nonce_url(admin_url('admin-post.php?action=nuee_purge'), 'nuee_purge')]);
+}, 9999);
+add_action('admin_post_nuee_purge', function () {
+	check_admin_referer('nuee_purge');
+	if (!current_user_can('edit_posts')) wp_die('Accès refusé.');
+	global $cache_path;
+	if (!empty($cache_path) && function_exists('prune_super_cache')) prune_super_cache($cache_path . 'supercache/', true);
+	wp_safe_redirect(wp_get_referer() ?: home_url('/'));
+	exit;
 });
