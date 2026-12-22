@@ -58,7 +58,7 @@ if ($route === 'home') {
 	$html = preg_replace('/<body>/i', "<body>\n" . nuee_shell_home(), $html, 1);
 }
 
-$bar = nuee_admin_bar_html();
+$bar = nuee_admin_bar_html() . nuee_edit_bar_html();
 if ($bar !== '' && ($end = strripos($html, '</body>')) !== false) $html = substr_replace($html, $bar, $end, 0);
 
 header('Content-Type: text/html; charset=utf-8');

@@ -874,3 +874,56 @@ add_action('wp_ajax_nuee_apercu', function () {
 	wp_send_json_success();
 });
 add_action('rest_after_insert_projet', function ($post) { delete_transient(nuee_apercu_cle($post->ID)); });
+
+// 2.19 — barre d'édition en bas du site (personnes connectées seulement). Le site change de page sans recharger : la barre suit l'adresse affichée.
+function nuee_edit_bar_html() {
+	if (is_admin() || !current_user_can('edit_posts')) return '';
+	$lien = function ($p) { return current_user_can('edit_post', $p->ID) ? get_edit_post_link($p->ID, 'raw') : null; };
+	$projets = [];
+	foreach (nuee_posts('projet') as $p) if ($u = $lien($p)) $projets[$p->post_name] = $u;
+	$ici = null;
+	if (is_singular(['projet', 'page']) && ($o = get_queried_object()) && ($u = $lien($o))) $ici = ['url' => $u, 'texte' => $o->post_type === 'projet' ? 'Modifier ce projet' : 'Modifier cette page', 'brouillon' => $o->post_status !== 'publish'];
+	$cfg = ['projets' => (object) $projets, 'ici' => $ici, 'pages' => [
+		'realisations' => ['url' => admin_url('edit.php?post_type=projet'), 'texte' => 'Tous les projets'],
+		'equipe' => ['url' => admin_url('edit.php?post_type=membre'), 'texte' => 'Modifier l’équipe'],
+		'jobs' => ['url' => admin_url('edit.php?post_type=offre'), 'texte' => 'Modifier les offres'],
+	]];
+	ob_start(); ?>
+<style>
+	.nuee-edit { position: fixed; z-index: 94; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 20px); box-sizing: border-box; padding: 6px; border-radius: 999px; background: #1c202a; box-shadow: 0 12px 34px rgba(20,23,32,0.28); font: 500 14px/1.2 'Bricolage Grotesque', system-ui, sans-serif; }
+	.nuee-edit a { padding: 11px 16px; border-radius: 999px; color: #fff; text-decoration: none; white-space: nowrap; }
+	.nuee-edit a:hover { background: rgba(255,255,255,0.14); color: #fff; }
+	.nuee-edit a:focus-visible { outline: 2px solid #a9b4ff; outline-offset: 2px; }
+	.nuee-edit .is-main { background: #fff; color: #2c313d; }
+	.nuee-edit .is-main:hover { background: #dfe8fb; color: #2c313d; }
+	.nuee-edit span { padding-left: 12px; color: #ffd9a8; }
+	.nuee-edit i { font-style: normal; }
+	.nuee-edit [hidden] { display: none; }
+	@media (max-width: 600px) { .nuee-edit { gap: 2px; font-size: 13px; } .nuee-edit a { padding: 12px 11px; } .nuee-edit i, .nuee-edit span { display: none; } }
+	@media print { .nuee-edit { display: none; } }
+</style>
+<div class="nuee-edit" role="toolbar" aria-label="Édition du site"><span hidden>Brouillon</span><a class="is-main" href="#" hidden></a><a href="<?php echo esc_url(admin_url('post-new.php?post_type=projet')); ?>">Nouveau projet</a><a href="<?php echo esc_url(admin_url()); ?>">Admin<i>istration</i></a></div>
+<script>
+(function () {
+	var C = <?php echo wp_json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?>;
+	var bar = document.querySelector('.nuee-edit'), main = bar.querySelector('.is-main'), badge = bar.querySelector('span'), depart = location.pathname + location.search, vu = null;
+	function suivre() {
+		var ici = location.pathname + location.search; if (ici === vu) return; vu = ici;
+		var parts = location.pathname.split('/').filter(Boolean), k = parts.lastIndexOf('realisations'), slug = k >= 0 ? parts[k + 1] : '', c = null;
+		if (ici === depart && C.ici) c = C.ici;
+		else if (slug) { try { slug = decodeURIComponent(slug); } catch (e) {} if (Object.prototype.hasOwnProperty.call(C.projets, slug)) c = { url: C.projets[slug], texte: 'Modifier ce projet' }; }
+		else c = C.pages[parts[parts.length - 1]] || (parts.indexOf('jobs') >= 0 ? C.pages.jobs : null);
+		main.hidden = !c; badge.hidden = !(c && c.brouillon);
+		if (c) { main.href = c.url; main.textContent = c.texte; }
+		// le « Modifier » de la barre noire suit aussi, ou disparaît s'il ne correspond plus à la page
+		var haut = document.getElementById('wp-admin-bar-edit'), a = haut && haut.querySelector('a'), fiche = c && /[?&]post=/.test(c.url);
+		if (a) { haut.style.display = fiche ? '' : 'none'; if (fiche) a.href = c.url; }
+	}
+	['pushState', 'replaceState'].forEach(function (n) { var f = history[n]; history[n] = function () { var r = f.apply(this, arguments); suivre(); return r; }; });
+	addEventListener('popstate', suivre); suivre();
+})();
+</script>
+	<?php
+	return ob_get_clean();
+}
+add_action('wp_footer', function () { if (is_page()) echo nuee_edit_bar_html(); }, 5); // pages ordinaires (mentions légales)
