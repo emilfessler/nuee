@@ -8,7 +8,9 @@
 
   const __inView = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > -100 && r.top < innerHeight + 100; };
   const LOW = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
-  const DPR = Math.min(window.devicePixelRatio || 1, LOW ? 1 : 1.5);
+  // téléphones : l'écran est en 3×, rendre en 1× sans MSAA se voyait en gros escaliers. 2× partout, 1,5× sur les appareils faibles
+  const WEAK = (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 4;
+  const DPR = Math.min(window.devicePixelRatio || 1, WEAK ? 1.25 : LOW ? 2 : 1.5);
   const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   const BANDS = [
@@ -153,11 +155,11 @@
      _k = 0, EV_MIN = -0.5, EV_MAX = 0.5, K_DARKEN = 2.6, K_BRIGHTEN = 0.9; // s⁻¹ : plus vif vers la lumière
     const MW = 64, MH = 36;
     const pxW = () => Math.max(1, Math.round(W * renderer.getPixelRatio())), pxH = () => Math.max(1, Math.round(H * renderer.getPixelRatio()));
-    const hdrRT = new THREE.WebGLRenderTarget(pxW(), pxH(), { type: THREE.HalfFloatType, samples: LOW ? 0 : 2 });
+    const hdrRT = new THREE.WebGLRenderTarget(pxW(), pxH(), { type: THREE.HalfFloatType, samples: WEAK ? 0 : 2 });
     // pré-passe : la transmission ne voit pas les autres verres → on rend d'abord la scène complète,
     // puis elle sert de fond (plan bgMesh) à la vraie passe : l'anneau de devant laisse voir celui de derrière
     const preRT = new THREE.WebGLRenderTarget(pxW(), pxH(), { type: THREE.HalfFloatType });
-    const maskRT = new THREE.WebGLRenderTarget(pxW(), pxH(), { samples: LOW ? 0 : 2, depthBuffer: true });
+    const maskRT = new THREE.WebGLRenderTarget(pxW(), pxH(), { samples: WEAK ? 0 : 2, depthBuffer: true });
     const meterRT = new THREE.WebGLRenderTarget(MW, MH, { depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
     const maskMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
     const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), fsGeo = new THREE.PlaneGeometry(2, 2);

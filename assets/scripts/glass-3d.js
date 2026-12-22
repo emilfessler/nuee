@@ -42,7 +42,7 @@
     const cbox = () => { const r = canvas.getBoundingClientRect(); return r.width && r.height ? r : host.getBoundingClientRect(); };
     let W = Math.round(cbox().width) || host.clientWidth || 1200, H = Math.round(cbox().height) || host.clientHeight || 700;
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1 : 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? ((navigator.deviceMemory || 8) <= 4 ? 1.25 : 2) : 1.5));
     renderer.setSize(W, H, false);
     renderer.toneMapping = THREE.NoToneMapping;
     const scene = new THREE.Scene();

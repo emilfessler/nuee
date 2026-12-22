@@ -3,7 +3,9 @@
 (function () {
   const __inView = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > -100 && r.top < innerHeight + 100; };
   const __LOW = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
-  const __DPR = Math.min(window.devicePixelRatio || 1, __LOW ? 1 : 1.5);
+  // téléphones : l'écran est en 3×, rendre en 1× sans MSAA se voyait en gros escaliers. 2× partout, 1,5× sur les appareils faibles
+  const __WEAK = (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 4;
+  const __DPR = Math.min(window.devicePixelRatio || 1, __WEAK ? 1.5 : __LOW ? 2 : 1.5);
   const __REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const __lazy = (el, fn) => {
     let done = false, io = null, to = 0;
@@ -52,8 +54,9 @@
     // petits objets (pièces-icônes ~100-130 px) : le MSAA ne lisse que les arêtes, pas les reflets
     // fins du verre → crénelage en escalier. On calcule 2× plus fin que l'écran (max 4) et le
     // navigateur réduit : coût négligeable sur un canvas de cette taille.
-    const prFor = (w, h) => (w * h <= 300 * 300 ? Math.min(4, Math.max(2, (window.devicePixelRatio || 1) * 2)) : !__LOW && w * h <= 800 * 800 ? 2 : __DPR); // objets moyens (cartes services) : toujours 2×, même sur écran non Retina
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !__LOW || W * H <= 300 * 300, alpha: true, powerPreference: 'high-performance' });
+    let quality = 1, slowMs = 33, slowN = 0; // baisse seule si l'appareil ne suit pas (voir tick)
+    const prFor = (w, h) => (w * h <= 300 * 300 ? Math.min(4, Math.max(2, (window.devicePixelRatio || 1) * 2)) : !__WEAK && w * h <= 800 * 800 ? 2 : __DPR) * quality; // objets moyens (cartes services) : toujours 2×, même sur écran non Retina
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(prFor(W, H));
     renderer.setSize(W, H, false);
     renderer.toneMapping = THREE.NoToneMapping;
@@ -506,6 +509,14 @@
       if (!visible && now - (host.__vchk || 0) > 250) { host.__vchk = now; visible = __inView(host); }
       if (!visible || document.hidden || host.__lost) { last = now; return; }
       if (__REDUCED) { if (still > 3 && Math.abs(hover - hv) < 0.01) { last = now; return; } still++; }
+      if (__LOW && lastDraw && now - lastDraw < 250) {
+        slowMs += (now - lastDraw - slowMs) * 0.05;
+        if (++slowN > 60 && slowMs > 55 && quality > 0.6) {
+          quality -= 0.2; slowN = 0; slowMs = 33;
+          renderer.setPixelRatio(prFor(W, H));
+          if (rtA) { const pr = renderer.getPixelRatio(); rtA.setSize(Math.round(W * pr), Math.round(H * pr)); }
+        }
+      }
       lastDraw = now;
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       const t = __REDUCED ? seed : now / 1000 + seed;

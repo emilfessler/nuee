@@ -2,7 +2,7 @@
 // pastilles en verre dichroïque flottant dans un espace 3D (recette : skills/verre-dichroique-3d.md)
 (function () {
   const __LOW = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
-  const __DPR = Math.min(window.devicePixelRatio || 1, __LOW ? 1.25 : 2);
+  const __DPR = Math.min(window.devicePixelRatio || 1, (navigator.deviceMemory || 8) <= 4 ? 1.25 : 2);
   const __REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   class Valuence3D extends HTMLElement {

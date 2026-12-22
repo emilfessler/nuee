@@ -3,7 +3,9 @@
 // rainbow-band environment, swirl thin-film thickness map)
 (function () {
   const __LOW = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
-  const __DPR = Math.min(window.devicePixelRatio || 1, __LOW ? 1 : 1.5);
+  // téléphones : l'écran est en 3×, rendre en 1× sans MSAA se voyait en gros escaliers. 2× partout, 1,5× sur les appareils faibles
+  const __WEAK = (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 4;
+  let __DPR = Math.min(window.devicePixelRatio || 1, __WEAK ? 1.5 : __LOW ? 2 : 1.5);
   const __REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const __lazy = (el, fn) => {
     let done = false, io = null, to = 0;
@@ -57,7 +59,7 @@
     host.appendChild(canvas);
 
     let W = host.clientWidth || 800, H = host.clientHeight || 300;
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !__LOW, alpha: true, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(__DPR);
     renderer.setSize(W, H, false);
     renderer.toneMapping = THREE.NoToneMapping;
@@ -181,6 +183,18 @@
       iridescenceThicknessMap: swirlTex,
       side: THREE.FrontSide
     });
+
+    // même correctif que glass-obj : le liseré noir au ras du contour fait moins d'un pixel et crénelait
+    glassMat.onBeforeCompile = (sh) => {
+      sh.fragmentShader = sh.fragmentShader.replace('#include <clearcoat_normal_fragment_maps>', `#include <clearcoat_normal_fragment_maps>
+        {
+          vec3 vdAA = normalize( vViewPosition );
+          float nvAA = dot( normal, vdAA );
+          float minAA = clamp( 0.2 + 1.2 * fwidth( nvAA ), 0.2, 0.75 );
+          normal = normalize( normal + vdAA * max( 0.0, minAA - nvAA ) );
+          clearcoatNormal = normal;
+        }`);
+    };
 
     // gradient backdrop INSIDE the scene so the glass refracts it
     const bgCv = document.createElement('canvas');
@@ -435,7 +449,7 @@
           const out = [], ring = pts.slice(s0).concat(pts.slice(0, s0)), cr = corner.slice(s0).concat(corner.slice(0, s0));
           let run = [ring[0]];
           const flush = () => {
-            if (run.length > 2) { const sc = new THREE.SplineCurve(run); out.push(...sc.getPoints((run.length - 1) * (__LOW ? 2 : 4)).slice(0, -1)); }
+            if (run.length > 2) { const sc = new THREE.SplineCurve(run); out.push(...sc.getPoints((run.length - 1) * 4).slice(0, -1)); }
             else out.push(...run.slice(0, -1));
           };
           for (let i = 1; i <= n; i++) { const p = ring[i % n]; run.push(p); if (i === n || cr[i % n]) { flush(); run = [p]; } }
@@ -444,7 +458,7 @@
         const paths = objC.loops.map((l) => { const pts = smooth(l.map((v) => new THREE.Vector2((v.x - x0) * k, (v.y - y0) * k + ty0))); const p = new THREE.Path(); pts.forEach((v, i) => (i ? p.lineTo(v.x, v.y) : p.moveTo(v.x, v.y))); p.closePath(); return p; });
         tg = new THREE.ExtrudeGeometry(fixShapes(paths), {
           curveSegments: 1, depth: Math.max(size * 0.04, objC.depth * k - 2 * bt),
-          bevelEnabled: true, bevelThickness: bt, bevelSize: bs, bevelOffset: -bs, bevelSegments: __LOW ? 5 : 8
+          bevelEnabled: true, bevelThickness: bt, bevelSize: bs, bevelOffset: -bs, bevelSegments: 8
         });
       } else if (objGeom) {
         // même hauteur que le mot dessiné avec la fonte → cadrage inchangé
@@ -512,7 +526,7 @@
     });
 
 
-    let raf, t0 = performance.now(), lastBg = -1, lastDraw = 0, lastSig = '';
+    let slowMs = 33, slowN = 0, raf, t0 = performance.now(), lastBg = -1, lastDraw = 0, lastSig = '';
     let visible = true;
     const vio = new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { rootMargin: '80px 0px' });
     vio.observe(host);
@@ -531,6 +545,10 @@
       }
       if (!visible || document.hidden) return;
       if (__LOW && !spinOnce && now - lastDraw < 31) return;
+      if (__LOW && !spinOnce && lastDraw && now - lastDraw < 250) {
+        slowMs += (now - lastDraw - slowMs) * 0.05;
+        if (++slowN > 60 && slowMs > 55 && __DPR > 1.2) { __DPR *= 0.8; slowN = 0; slowMs = 33; renderer.setPixelRatio(__DPR); }
+      }
       lastDraw = now;
       const tReal = (now - t0) / 1000;
       const t = (__REDUCED && !spinOnce) ? Math.min(tReal, 0.01) : tReal;

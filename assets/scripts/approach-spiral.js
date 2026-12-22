@@ -8,7 +8,9 @@
 
   const __inView = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > -100 && r.top < innerHeight + 100; };
   const LOW = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
-  const DPR = Math.min(window.devicePixelRatio || 1, LOW ? 1 : 1.5);
+  // téléphones : l'écran est en 3×, rendre en 1× sans MSAA se voyait en gros escaliers. 2× partout, 1,5× sur les appareils faibles
+  const WEAK = (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 4;
+  const DPR = Math.min(window.devicePixelRatio || 1, WEAK ? 1.25 : LOW ? 2 : 1.5);
   const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   class ApproachSpiral extends HTMLElement {
@@ -107,7 +109,7 @@
         // contraste renforcé (21.12) : reflets plus francs, réfraction plus marquée, léger voile lavande dans l'épaisseur
         transmission: 1, thickness: 0.6, ior: 1.52, dispersion: 2.5,
         attenuationColor: new THREE.Color('#d8d6f4'), attenuationDistance: 14,
-        iridescence: 0, envMapIntensity: 1.3, clearcoat: 1, clearcoatRoughness: 0.03, specularIntensity: 1, side: THREE.DoubleSide,
+        polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2, /* faces légèrement en retrait : l'arête blanche ne clignote plus en pointillé */ iridescence: 0, envMapIntensity: 1.3, clearcoat: 1, clearcoatRoughness: 0.03, specularIntensity: 1, side: THREE.DoubleSide,
       });
       const isTop = i - j + 2 === 4;
       const m = new THREE.Mesh(isTop ? nGeo : geo, mat); m.userData.isN = isTop;
@@ -150,9 +152,9 @@
     // pipeline : pré-passe (le verre voit le verre derrière), passe principale, masque → seuls les objets sortent (fond de page conservé)
     let hdrRT = null, preRT = null, maskRT = null;
     { const pr = renderer.getPixelRatio(), w = Math.round(W * pr), h = Math.round(H * pr);
-      hdrRT = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: LOW ? 0 : 2 });
+      hdrRT = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: WEAK ? 0 : 2 });
       preRT = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType });
-      maskRT = new THREE.WebGLRenderTarget(w, h, { samples: LOW ? 0 : 2 }); }
+      maskRT = new THREE.WebGLRenderTarget(w, h, { samples: WEAK ? 0 : 2 }); }
     const maskMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
     const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), fsGeo = new THREE.PlaneGeometry(2, 2);
     const finalMat = new THREE.ShaderMaterial({ uniforms: { tHdr: { value: hdrRT.texture }, tMask: { value: maskRT.texture } }, depthTest: false, depthWrite: false,
