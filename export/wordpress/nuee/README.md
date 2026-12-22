@@ -18,7 +18,7 @@ Le tableau de bord affiche un encadré **« Modifier le site nuée »** avec un 
 
 **Projets**
 - *Ajouter* : Projets → Ajouter.
-  1. En haut : titre, puis les onglets **Carte** (client, catégorie pour les filtres, type, image de la grille) et **En-tête** (grande image du haut et son cadrage).
+  1. En haut : la grande image, le titre, le client et le type de projet se modifient directement sur la page (survol de l'image : **Changer l'image**, **Recadrer**). L'image de la carte et la catégorie sont à droite, onglet Projet → **Carte du projet**.
   2. En dessous : le contenu de la page se compose avec des **sections nuée**. Un nouveau projet démarre avec Introduction, Le défi, Image pleine largeur, Résultats et Galerie.
 - *Sections disponibles* (bouton **+**, catégorie « Sections nuée ») :
   - Introduction : grande phrase d'ouverture ; le format et le client sont ajoutés tout seuls.

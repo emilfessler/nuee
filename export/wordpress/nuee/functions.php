@@ -53,7 +53,7 @@ add_filter('enter_title_here', function ($t, $post) {
 const NUEE_BLOCKS = ['intro', 'defi', 'texte', 'image', 'duo', 'resultats', 'chiffres', 'video', 'verticales', 'galerie'];
 
 add_action('init', function () {
-	wp_register_script('nuee-blocks', get_template_directory_uri() . '/blocks/nuee-blocks.js', ['wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-data', 'wp-core-data'], filemtime(get_template_directory() . '/blocks/nuee-blocks.js'), true);
+	wp_register_script('nuee-blocks', get_template_directory_uri() . '/blocks/nuee-blocks.js', ['wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-data', 'wp-core-data', 'wp-plugins', 'wp-editor', 'wp-dom-ready'], filemtime(get_template_directory() . '/blocks/nuee-blocks.js'), true);
 	wp_localize_script('nuee-blocks', 'NUEE_EDITOR', ['theme' => get_template_directory_uri()]);
 	foreach (NUEE_BLOCKS as $b) register_block_type('nuee/' . $b, ['editor_script' => 'nuee-blocks', 'render_callback' => '__return_empty_string']);
 });
@@ -110,13 +110,13 @@ add_action('acf/init', function () {
 	$img = ['return_format' => 'id', 'preview_size' => 'medium', 'library' => 'all'];
 	$fields = [
 		nuee_f('tab_carte', 'Carte', 'tab'),
-		nuee_f('client', 'Client', 'text', ['required' => 1, 'instructions' => 'Affiché sous le titre, ex. « RTS ».']),
+		nuee_f('client', 'Client', 'text', ['instructions' => 'Affiché sous le titre, ex. « RTS ».']),
 		nuee_f('categorie', 'Catégorie', 'button_group', ['choices' => ['Marques' => 'Marques', 'Institutions' => 'Institutions', 'Médias' => 'Médias'], 'default_value' => 'Marques', 'instructions' => 'Utilisée par les filtres de la page Réalisations.']),
 		nuee_f('type_projet', 'Type de projet', 'text', ['instructions' => 'Ex. « Série YouTube », « Campagne d’impact ».']),
 		nuee_f('image_carte', 'Image de la carte', 'image', $img + ['instructions' => 'Image affichée dans les grilles. Format carré ou paysage, au moins 1600 px de large.']),
 		nuee_f('tab_entete', 'En-tête', 'tab'),
 		nuee_f('image_entete', 'Image plein écran', 'image', $img + ['instructions' => 'Grande image en haut de la page du projet (paysage, 2560 px conseillé). Sinon l’image de la carte est utilisée.']),
-		nuee_f('cadrage_entete', 'Cadrage de l’image', 'button_group', ['choices' => ['50% 20%' => 'Haut', '50% 50%' => 'Centre', '50% 80%' => 'Bas'], 'default_value' => '50% 50%']),
+		nuee_f('cadrage_entete', 'Cadrage de l’image', 'text', ['default_value' => '50% 50%']),
 	];
 	$fields[] = nuee_f('aide_sections', 'Contenu de la page', 'message', ['message' => 'Le contenu de la page (textes, images, vidéos, galerie, chiffres…) se compose <strong>en sections</strong> dans la grande zone ci-dessous. Bouton <strong>+</strong> pour en ajouter une, flèches ↑↓ pour les réordonner, ⋮ → Supprimer pour en retirer une.']);
 	acf_add_local_field_group(['key' => 'group_nuee_projet', 'title' => 'Contenu du projet', 'fields' => $fields,
@@ -239,7 +239,8 @@ function nuee_section_text($secs) {
 	return '';
 }
 function nuee_project($p) {
-	$id = $p->ID; $m = function ($k) use ($id) { return nuee_meta($id, $k); };
+	$id = $p->ID; $pv = $GLOBALS['nuee_apercu'][$id] ?? [];
+	$m = function ($k) use ($id, $pv) { return array_key_exists($k, $pv) ? $pv[$k] : nuee_meta($id, $k); };
 	$card = nuee_img($m('image_carte'), '1536x1536') ?: nuee_img($m('image_entete'), '1536x1536');
 	$vids = []; $posters = [];
 	for ($i = 1; $i <= 3; $i++) {
@@ -249,7 +250,7 @@ function nuee_project($p) {
 		if ($file) { $vids[] = $file; $posters[] = nuee_img($m('apercu_verticale_' . $i), 'large'); }
 	}
 	return [
-		'id' => $p->post_name, 'title' => nuee_title($p), 'client' => (string) $m('client'), 'kind' => (string) $m('type_projet'),
+		'id' => $p->post_name ?: 'apercu-' . $id, 'title' => nuee_title($p), 'client' => (string) $m('client'), 'kind' => (string) $m('type_projet'),
 		'tag' => $m('categorie') ?: 'Marques', 'desc' => (string) $m('defi') ?: nuee_section_text(nuee_sections($p->post_content)),
 		'img' => $card, 'hero' => nuee_img($m('image_entete')) ?: nuee_img($m('image_carte')), 'heroPos' => $m('cadrage_entete') ?: '50% 50%',
 		'bleed' => nuee_img($m('image_pleine_largeur')),
@@ -262,12 +263,18 @@ function nuee_project($p) {
 	];
 }
 
-function nuee_data($route, $case) {
+function nuee_data($route, $case, $apercu = null) {
+	$projets = nuee_posts('projet');
+	if ($apercu) { // aperçu demandé depuis l'éditeur : la version en cours remplace la version publiée
+		$vu = false;
+		foreach ($projets as $k => $x) if ((int) $x->ID === (int) $apercu->ID) { $projets[$k] = $apercu; $vu = true; }
+		if (!$vu) array_unshift($projets, $apercu);
+	}
 	$legal = get_page_by_path('mentions-legales');
 	if ($legal && function_exists('pll_get_post')) $legal = get_post(pll_get_post($legal->ID) ?: $legal->ID);
 	return [
 		'base' => nuee_home(), 'route' => $route, 'caseId' => $case, 'lang' => nuee_lang(),
-		'projects' => array_map('nuee_project', nuee_posts('projet')),
+		'projects' => array_map('nuee_project', $projets),
 		'logos' => array_values(array_filter(array_map(function ($p) {
 			$src = nuee_img(nuee_meta($p->ID, 'logo_image'), 'medium_large');
 			return $src ? ['src' => $src, 'alt' => nuee_title($p), 'h' => (int) (nuee_meta($p->ID, 'logo_hauteur') ?: 48)] : null;
@@ -837,3 +844,33 @@ add_action('admin_post_nuee_purge', function () {
 	wp_safe_redirect(wp_get_referer() ?: home_url('/'));
 	exit;
 });
+
+// 2.18 — éditeur de projet fidèle au site : l'en-tête et la carte se règlent dans la page (blocks/nuee-blocks.js), plus dans une boîte à part
+add_action('add_meta_boxes', function ($type) {
+	if ($type !== 'projet') return;
+	foreach (['acf_after_title', 'normal', 'side', 'advanced'] as $c) remove_meta_box('acf-group_nuee_projet', 'projet', $c);
+}, 99);
+function nuee_apercu_cle($id) { return 'nuee_apercu_' . (int) $id . '_' . get_current_user_id(); }
+add_action('enqueue_block_editor_assets', function () {
+	$post = get_post();
+	if (!$post || $post->post_type !== 'projet') return;
+	delete_transient(nuee_apercu_cle($post->ID));
+	$liste = nuee_posts('projet'); $n = count($liste); $suivant = $n ? $liste[0] : null;
+	foreach ($liste as $k => $p) if ((int) $p->ID === (int) $post->ID) $suivant = $liste[($k + 1) % $n];
+	wp_add_inline_script('nuee-blocks', 'Object.assign(window.NUEE_EDITOR = window.NUEE_EDITOR || {}, ' . wp_json_encode([
+		'projet' => true, 'ajax' => admin_url('admin-ajax.php'), 'nonce' => wp_create_nonce('nuee_apercu'),
+		'next' => $suivant ? ['title' => nuee_title($suivant), 'client' => (string) nuee_meta($suivant->ID, 'client')] : null,
+	], JSON_HEX_TAG | JSON_HEX_AMP) . ');', 'before');
+});
+// champs d'en-tête non enregistrés, gardés une heure pour la seule personne qui prévisualise
+add_action('wp_ajax_nuee_apercu', function () {
+	check_ajax_referer('nuee_apercu', 'nonce');
+	$id = (int) ($_POST['post'] ?? 0);
+	if (!$id || !current_user_can('edit_post', $id)) wp_send_json_error(null, 403);
+	$in = json_decode(wp_unslash($_POST['champs'] ?? ''), true); $out = [];
+	foreach (['client', 'type_projet', 'categorie', 'cadrage_entete'] as $k) if (is_array($in) && isset($in[$k]) && is_string($in[$k])) $out[$k] = sanitize_text_field($in[$k]);
+	foreach (['image_carte', 'image_entete'] as $k) if (is_array($in) && array_key_exists($k, $in)) $out[$k] = (int) $in[$k];
+	set_transient(nuee_apercu_cle($id), $out, HOUR_IN_SECONDS);
+	wp_send_json_success();
+});
+add_action('rest_after_insert_projet', function ($post) { delete_transient(nuee_apercu_cle($post->ID)); });

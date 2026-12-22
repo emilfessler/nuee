@@ -7,11 +7,14 @@ $file = get_template_directory() . '/site.html';
 if (!file_exists($file)) { status_header(500); echo 'site.html manquant'; exit; }
 
 $route = $GLOBALS['nuee_route'] ?? 'home';
-$case = null;
-if (is_singular('projet')) { $route = 'cas'; $case = get_post_field('post_name', get_queried_object_id()); }
+$case = null; $apercu = null;
+if (is_singular('projet')) {
+	$route = 'cas'; $objet = get_queried_object(); $case = $objet->post_name ?: 'apercu-' . $objet->ID;
+	if (is_preview() && current_user_can('edit_post', $objet->ID)) { $apercu = $objet; $GLOBALS['nuee_apercu'][$objet->ID] = get_transient(nuee_apercu_cle($objet->ID)) ?: []; }
+}
 elseif (is_404()) { status_header(404); }
 
-$data = nuee_data($route, $case);
+$data = nuee_data($route, $case, $apercu);
 $titles = $data['titles'];
 $title = $titles[$route] ?? $titles['home'];
 $desc = 'nuée, studio lausannois de contenus vidéo pour les petits écrans. Des actifs médiatiques, pas une vidéo de plus.';
