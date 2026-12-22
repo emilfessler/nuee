@@ -458,6 +458,37 @@ add_action('admin_init', function () {
 	update_option('nuee_cac_v1', $n ?: -1, false);
 });
 
+// 2.14 — nouvelles couvertures de L'Éthique helvétique, Mythes de santé, Les Automnales et Room 41. Remplace seulement l'ancien visuel, jamais une image choisie dans l'admin.
+add_action('admin_init', function () {
+	if (get_option('nuee_couvertures_v1') || !current_user_can('manage_options')) return;
+	@set_time_limit(120);
+	$n = 0;
+	foreach (['ethique-helvetique', 'pharmacien-ne', 'automnales', 'room-41'] as $slug) {
+		$map = get_option('nuee_seed_media', []);
+		$old = (int) ($map['assets/projets/' . $slug . '-visuel.jpg'] ?? 0);
+		$new = nuee_media_from_url('assets/projets/' . $slug . '-couverture.jpg');
+		if (!$new) return; // image pas encore en ligne : nouvel essai au prochain chargement
+		foreach (get_posts(['post_type' => 'projet', 'name' => $slug, 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true, 'lang' => '']) as $post) {
+			foreach (['image_carte', 'image_entete'] as $champ) {
+				$cur = (int) get_post_meta($post->ID, $champ, true);
+				if (($old && $cur === $old) || ($champ === 'image_carte' && !$cur)) { nuee_set($post->ID, $champ, $new); $n++; }
+			}
+		}
+	}
+	// Room 41 a aussi un grand visuel horizontal
+	$h = nuee_media_from_url('assets/projets/room-41-hero.jpg');
+	if (!$h) return;
+	$carte = (int) (get_option('nuee_seed_media', [])['assets/projets/room-41-couverture.jpg'] ?? 0);
+	foreach (get_posts(['post_type' => 'projet', 'name' => 'room-41', 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true, 'lang' => '']) as $post) {
+		$cur = (int) get_post_meta($post->ID, 'image_entete', true);
+		if ($cur && $cur !== $carte) continue;
+		nuee_set($post->ID, 'image_entete', $h);
+		nuee_set($post->ID, 'cadrage_entete', '50% 20%');
+		$n++;
+	}
+	update_option('nuee_couvertures_v1', $n ?: -1, false);
+});
+
 // 2.7 — portraits d'Axel Bernard (photo détourée et avatar tatouage), posés seulement si les champs sont vides
 add_action('admin_init', function () {
 	if (get_option('nuee_axel_v1') || !current_user_can('manage_options')) return;

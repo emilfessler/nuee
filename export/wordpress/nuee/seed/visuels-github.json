@@ -1,6 +1,6 @@
 {
  "ethique-helvetique": {
-  "carte": "assets/projets/ethique-helvetique-visuel.jpg",
+  "carte": "assets/projets/ethique-helvetique-couverture.jpg",
   "cadrage": "50% 20%"
  },
  "migros-infiltres": {
@@ -24,7 +24,7 @@
   "cadrage": "50% 20%"
  },
  "pharmacien-ne": {
-  "carte": "assets/projets/pharmacien-ne-visuel.jpg",
+  "carte": "assets/projets/pharmacien-ne-couverture.jpg",
   "cadrage": "50% 20%"
  },
  "programmateurices": {
@@ -48,11 +48,12 @@
   "cadrage": "50% 20%"
  },
  "room-41": {
-  "carte": "assets/projets/room-41-visuel.jpg",
+  "carte": "assets/projets/room-41-couverture.jpg",
+  "entete": "assets/projets/room-41-hero.jpg",
   "cadrage": "50% 20%"
  },
  "automnales": {
-  "carte": "assets/projets/automnales-visuel.jpg",
+  "carte": "assets/projets/automnales-couverture.jpg",
   "cadrage": "50% 20%"
  },
  "mcdonalds-infiltres": {
