@@ -774,3 +774,27 @@ add_action('admin_init', function () {
 	}
 	update_option('nuee_yohan_v1', 1, false);
 });
+
+// 2.16 — une seule adresse publique : www, http, nuée.ch, new et staging mènent à https://nuee.ch
+// (la 3D ne se charge pas quand la page et ses scripts viennent de deux adresses différentes).
+// Actif seulement quand l'adresse du site, dans les réglages, est https://nuee.ch.
+add_action('init', function () {
+	if (rtrim(home_url(), '/') !== 'https://nuee.ch') return;
+	if (is_admin() || wp_doing_ajax() || wp_doing_cron() || (defined('WP_CLI') && WP_CLI)) return;
+	if (!in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET', 'HEAD'], true)) return;
+	$uri = $_SERVER['REQUEST_URI'] ?? '/';
+	if (preg_match('#^/+(wp-|xmlrpc)#', $uri)) return;
+	$host = strtolower($_SERVER['HTTP_HOST'] ?? '');
+	$secure = is_ssl() || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' || (string) ($_SERVER['SERVER_PORT'] ?? '') === '443';
+	if ($host === '' || ($host === 'nuee.ch' && $secure)) return;
+	wp_redirect('https://nuee.ch/' . ltrim($uri, '/'), 301);
+	exit;
+}, 0);
+
+// 2.16 — vide une fois le cache de toutes les adresses (le bouton « Purger » ne vide que celle où l'on se trouve)
+add_action('admin_init', function () {
+	if (get_option('nuee_cache_v216') || !current_user_can('manage_options')) return;
+	global $cache_path;
+	if (!empty($cache_path) && function_exists('prune_super_cache')) prune_super_cache($cache_path . 'supercache/', true);
+	update_option('nuee_cache_v216', 1, false);
+});

@@ -18,4 +18,8 @@
   <FilesMatch "\.(webp|png|jpe?g|svg|otf|ttf)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
+  # Scripts, polices et modèles 3D lisibles depuis toutes les adresses du site (www, http, nuée.ch)
+  <FilesMatch "\.(m?js|json|glb|gltf|bin|hdr|wasm|webp|png|jpe?g|svg|otf|ttf|woff2?)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
 </IfModule>
