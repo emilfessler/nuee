@@ -52,7 +52,7 @@
     // petits objets (pièces-icônes ~100-130 px) : le MSAA ne lisse que les arêtes, pas les reflets
     // fins du verre → crénelage en escalier. On calcule 2× plus fin que l'écran (max 4) et le
     // navigateur réduit : coût négligeable sur un canvas de cette taille.
-    const prFor = (w, h) => (w * h <= 300 * 300 ? Math.min(4, Math.max(2, (window.devicePixelRatio || 1) * 2)) : !__LOW && w * h <= 800 * 800 ? Math.min(window.devicePixelRatio || 1, 2) : __DPR); // objets moyens (cartes services) : pleine résolution Retina
+    const prFor = (w, h) => (w * h <= 300 * 300 ? Math.min(4, Math.max(2, (window.devicePixelRatio || 1) * 2)) : !__LOW && w * h <= 800 * 800 ? 2 : __DPR); // objets moyens (cartes services) : toujours 2×, même sur écran non Retina
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: !__LOW || W * H <= 300 * 300, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(prFor(W, H));
     renderer.setSize(W, H, false);
@@ -123,6 +123,20 @@
       clearcoat: 1, clearcoatRoughness: 0.03, specularIntensity: 0.8, side: THREE.FrontSide
     });
 
+    // Crénelage de shading : au ras du contour, le Fresnel passe à 1 et le verre reflète le noir de l'env sur
+    // moins d'un pixel → liseré pointillé que le MSAA ne lisse pas. On redresse la normale vers l'œil
+    // d'autant plus qu'elle tourne vite à l'échelle du pixel (fwidth), avec un plancher pour les tranches très fines.
+    if (!ICON && shape !== 'ring') glassMat.onBeforeCompile = (sh) => {
+      sh.fragmentShader = sh.fragmentShader.replace('#include <clearcoat_normal_fragment_maps>', `#include <clearcoat_normal_fragment_maps>
+        {
+          vec3 vdAA = normalize( vViewPosition );
+          float nvAA = dot( normal, vdAA );
+          float minAA = clamp( 0.18 + 1.2 * fwidth( nvAA ), 0.18, 0.75 );
+          normal = normalize( normal + vdAA * max( 0.0, minAA - nvAA ) );
+          clearcoatNormal = normal;
+        }`);
+    };
+
     if (ICON) {
       // petites icônes : verre plus contrasté (bords plus sombres, reflets plus vifs, cœur légèrement teinté)
       // verre laiteux clair comme les icônes sociales de la home : corps blanc dépoli, liserés irisés sur les biseaux
@@ -177,6 +191,46 @@
       g.computeBoundingBox(); const bb = g.boundingBox;
       g.translate(-(bb.min.x + bb.max.x) / 2, -(bb.min.y + bb.max.y) / 2, -(bb.min.z + bb.max.z) / 2);
       return g;
+    };
+    // ExtrudeGeometry sort des normales par facette : biseaux en escalier et liserés pointillés dans le verre.
+    // On relisse : moyenne pondérée par l'aire des faces voisines à moins de ~40°, les deux faces planes restent planes.
+    const smooth = (g0) => {
+      const g = g0.index ? g0.toNonIndexed() : g0, p = g.attributes.position, n = p.count, N = new Float32Array(n * 3);
+      const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), faces = [], at = new Map(), keys = [];
+      for (let i = 0; i < n; i += 3) {
+        a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1); c.fromBufferAttribute(p, i + 2);
+        const w = b.clone().sub(a).cross(c.clone().sub(a)), area = w.length(), u = area > 1e-9 ? w.clone().divideScalar(area) : null;
+        faces.push({ w, u, cap: !!u && Math.abs(u.z) > 0.9999 });
+        [a, b, c].forEach((v, k) => { const key = Math.round(v.x * 1e3) + '_' + Math.round(v.y * 1e3) + '_' + Math.round(v.z * 1e3); keys[i + k] = key; if (!at.has(key)) at.set(key, []); if (u) at.get(key).push(faces.length - 1); });
+      }
+      const sum = new THREE.Vector3();
+      for (let i = 0; i < n; i++) {
+        const f = faces[(i / 3) | 0]; sum.set(0, 0, 1);
+        if (f.u) {
+          sum.set(0, 0, 0); let cap = f.cap ? f.u : null;
+          if (!cap) for (const j of at.get(keys[i])) { const h = faces[j]; if (h.u.dot(f.u) < 0.766) continue; if (h.cap) { cap = h.u; break; } sum.add(h.w); }
+          if (cap) sum.copy(cap); else sum.normalize();
+        }
+        N[i * 3] = sum.x; N[i * 3 + 1] = sum.y; N[i * 3 + 2] = sum.z;
+      }
+      g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); return g;
+    };
+    // extrusion à biseau rond et lissé ; la silhouette grossit de `grow` autour du tracé
+    const softExt = (shp, depth, bv = 2.8, grow = 1.6) => {
+      const g = new THREE.ExtrudeGeometry(shp, { depth, curveSegments: 40, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelOffset: grow - bv, bevelSegments: 10 });
+      g.center(); return smooth(g);
+    };
+    // contour à congés tangents, un rayon par sommet [x, y, r]
+    const filletShape = (pts, P) => {
+      const s = P || new THREE.Shape(), n = pts.length, K = 0.5523;
+      pts.forEach(([x, y, r], i) => {
+        const [ax, ay] = pts[(i - 1 + n) % n], [bx, by] = pts[(i + 1) % n];
+        const da = Math.hypot(ax - x, ay - y), db = Math.hypot(bx - x, by - y);
+        const ux = (ax - x) / da, uy = (ay - y) / da, vx = (bx - x) / db, vy = (by - y) / db, k = r * (1 - K);
+        if (i === 0) s.moveTo(x + ux * r, y + uy * r); else s.lineTo(x + ux * r, y + uy * r);
+        s.bezierCurveTo(x + ux * k, y + uy * k, x + vx * k, y + vy * k, x + vx * r, y + vy * r);
+      });
+      s.closePath(); return s;
     };
     // polygone à coins arrondis
     const roundPoly = (pts, r) => {
@@ -280,7 +334,7 @@
     } else if (shape === 'play') {
       // production audiovisuelle : objets détaillés, pièces fusionnées en un mesh par objet
       const { mergeGeometries } = await import('https://esm.sh/three@0.169.0/examples/jsm/utils/BufferGeometryUtils.js');
-      const RB = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 3, r);
+      const RB = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 8, r);
       const P = (list, g, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => {
         let gg = g.index ? g.toNonIndexed() : g.clone();
         for (const k of Object.keys(gg.attributes)) if (!['position', 'normal', 'uv'].includes(k)) gg.deleteAttribute(k);
@@ -290,34 +344,40 @@
       };
       const merged = (list) => mergeGeometries(list, false);
       const lathe = (pts, seg = 48) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
-      const thin = (s, d) => new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: 0.4, bevelSize: 0.4, bevelSegments: 2, curveSegments: 16 });
-      const para = (w, h, k) => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(w, 0); s.lineTo(w + k, h); s.lineTo(k, h); s.closePath(); return s; };
+      // disque à bords ronds, axe Y (les points serrés près des arrondis gardent les faces bien planes)
+      const puck = (r, h, e, seg = 72) => {
+        const pts = [[0, -h / 2], [r - e - 0.05, -h / 2]];
+        for (let i = 0; i <= 10; i++) { const a = -Math.PI / 2 + (i / 10) * Math.PI / 2; pts.push([r - e + Math.cos(a) * e, -h / 2 + e + Math.sin(a) * e]); }
+        for (let i = 0; i <= 10; i++) { const a = (i / 10) * Math.PI / 2; pts.push([r - e + Math.cos(a) * e, h / 2 - e + Math.sin(a) * e]); }
+        pts.push([r - e - 0.05, h / 2], [0, h / 2]);
+        return lathe(pts, seg);
+      };
+      const puckZ = (r, h, e, seg) => { const g = puck(r, h, e, seg); g.rotateX(Math.PI / 2); return g; };
 
       // style « icône 3D » : volumes généreux, très arrondis (d'après les références client)
-      const soft = (s, d, bv = 2.2) => new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelSegments: 6, curveSegments: 24 });
-      const cylX = (r, l, seg = 40) => { const g = new THREE.CylinderGeometry(r, r, l, seg); g.rotateX(Math.PI / 2); return g; };
+      const soft = (s, d, bv = 2.2) => smooth(new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelSegments: 8, curveSegments: 32 }));
 
       // ── clap (fidèle à la réf. client) : ardoise 0.7:1 nue + gros play, barre posée avec joint,
-      // bras ouvert ~22°, 4 bandes obliques pleine hauteur (sens inverse sur le bras), charnière en bout à gauche
+      // bras ouvert ~22°, 4 bandes obliques en léger relief, contenues dans la baguette (sens inverse sur le bras), charnière en bout à gauche
       const C = [];
       const clean = (g) => { for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); return g.index ? g.toNonIndexed() : g; };
       P(C, RB(62, 43, 12, 4.5), 0, -13.5, 0);
-      P(C, soft(roundPoly([[-10, -12.5], [13.5, 0], [-10, 12.5]], 3.8), 1.8, 2), 0, -12.5, 5.4);
+      P(C, softExt(filletShape([[-10, -13, 4], [14, 0, 4.6], [-10, 13, 4]]), 6, 4, 2), 1, -12.5, 5.6);
       const stick = (k) => {
         const L = [clean((() => { const g = RB(64, 12, 9.4, 3); g.translate(32, 6, 0); return g; })())];
         for (let i = 0; i < 4; i++) {
-          const x0 = 9 + i * 15 + (k < 0 ? -k : 0);
-          const g = new THREE.ExtrudeGeometry(para(7.5, 12, k), { depth: 11.4, bevelEnabled: true, bevelThickness: 0.8, bevelSize: 0.5, bevelSegments: 3 });
-          g.translate(x0, 0, -5.7); L.push(clean(g));
+          const x0 = 5.6 + i * 14 + (k < 0 ? -k : 0), w = 8, y0 = 1.7, y1 = 10.3;
+          const g = softExt(filletShape([[x0, y0, 1.5], [x0 + w, y0, 1.5], [x0 + w + k, y1, 1.5], [x0 + k, y1, 1.5]]), 9.6, 0.9, 0.4);
+          // softExt centre la pièce : on la remet à sa place le long de la baguette
+          g.translate(x0 + (w + k) / 2, 6, 0); L.push(clean(g));
         }
         return merged(L);
       };
-      const barG = stick(5); barG.translate(-32, 9.6, 0); C.push(barG);
-      const armG = stick(-5); armG.applyMatrix4(new THREE.Matrix4().makeRotationZ(0.38)); armG.translate(-32, 22.4, 0); C.push(armG);
+      const barG = stick(4.6); barG.translate(-32, 9.6, 0); C.push(barG);
+      const armG = stick(-4.6); armG.applyMatrix4(new THREE.Matrix4().makeRotationZ(0.38)); armG.translate(-32, 22.4, 0); C.push(armG);
       // charnière : disque en bout de bras, à cheval sur la jonction, axe bombé
-      P(C, cylX(5.6, 4.4), -32, 22.2, 4.2);
-      P(C, cylX(2.6, 2), -32, 22.2, 7.2);
-      const cap = new THREE.SphereGeometry(2.6, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2); cap.rotateX(Math.PI / 2); P(C, cap, -32, 22.2, 8.2);
+      P(C, puckZ(5.8, 5, 1.4), -32, 22.2, 4.4);
+            const cap = new THREE.SphereGeometry(2.7, 40, 20); cap.scale(1, 1, 0.6); P(C, cap, -32, 22.2, 6.9);
       const clap = new THREE.Mesh(merged(C), glassMat);
       clap.position.set(-44, 22, -12); clap.rotation.set(0.28, -0.3, -0.12); group.add(clap);
 
@@ -325,46 +385,46 @@
       const K = [];
       P(K, RB(66, 40, 26, 10), 0, 0, 0);
       const hump = soft(roundPoly([[-17, 0], [17, 0], [11, 12], [-11, 12]], 4), 16, 3); hump.translate(0, 0, -8); P(K, hump, 6, 16, -1);
-      P(K, new THREE.CylinderGeometry(6, 6, 4.4, 36), -20, 21.6, -1);
+      P(K, puck(6.4, 6, 1.6), -20, 21.4, -1);
       P(K, RB(13, 4.4, 2, 1.6), 6, 23, 10.2);
       P(K, RB(12, 30, 4, 3), -25, -3, 12.8);
       P(K, RB(14, 3, 3, 1.2), -25, 11.5, 13.4);
       P(K, RB(8, 2.2, 2, 1), 25, 9, 13.4); P(K, RB(8, 2.2, 2, 1), 25, 5, 13.4);
-      P(K, cylX(17, 6, 48), 6, -4, 15);
-      P(K, new THREE.TorusGeometry(14.6, 3, 24, 72), 6, -4, 19);
-      const glassLens = new THREE.SphereGeometry(12, 40, 24, 0, Math.PI * 2, 0, Math.PI / 2); glassLens.rotateX(Math.PI / 2); glassLens.scale(1, 1, 0.35);
+      P(K, puckZ(17.2, 8, 2, 96), 6, -4, 14.4);
+      P(K, new THREE.TorusGeometry(14.6, 3, 32, 120), 6, -4, 19);
+      const glassLens = new THREE.SphereGeometry(12.4, 72, 32, 0, Math.PI * 2, 0, Math.PI / 2); glassLens.rotateX(Math.PI / 2); glassLens.scale(1, 1, 0.35);
       P(K, glassLens, 6, -4, 17);
       const cam = new THREE.Mesh(merged(K), glassMat);
       cam.position.set(42, 16, -10); cam.rotation.set(0.1, 0.42, -0.02); group.add(cam);
 
       // ── micro (réf. client) : gélule debout + bague médiane, étrier en U sous la gélule, tige fine, socle disque
       const Q = [];
-      P(Q, new THREE.CapsuleGeometry(12, 18, 12, 40), 0, 20, 0);
-      P(Q, new THREE.TorusGeometry(12.5, 1.9, 16, 56), 0, 20, 0, Math.PI / 2);
-      const yoke = new THREE.TorusGeometry(17, 2.4, 16, 48, Math.PI); yoke.rotateZ(Math.PI); P(Q, yoke, 0, 11, 0);
+      P(Q, new THREE.CapsuleGeometry(12, 18, 24, 72), 0, 20, 0);
+      P(Q, new THREE.TorusGeometry(12.5, 1.9, 24, 96), 0, 20, 0, Math.PI / 2);
+      const yoke = new THREE.TorusGeometry(17, 2.4, 28, 80, Math.PI); yoke.rotateZ(Math.PI); P(Q, yoke, 0, 11, 0);
       [-17, 17].forEach((x) => {
-        P(Q, new THREE.CylinderGeometry(2.4, 2.4, 9, 20), x, 15.5, 0);
-        P(Q, new THREE.SphereGeometry(2.4, 20, 12), x, 20, 0);
+        P(Q, new THREE.CylinderGeometry(2.4, 2.4, 9, 28), x, 15.5, 0);
+        P(Q, new THREE.SphereGeometry(2.4, 28, 20), x, 20, 0);
         const pin = new THREE.CylinderGeometry(1.6, 1.6, 5, 16); pin.rotateZ(Math.PI / 2); P(Q, pin, x * 0.85, 20, 0);
       });
-      P(Q, new THREE.CylinderGeometry(2.4, 2.8, 16, 24), 0, -14, 0);
-      P(Q, lathe([[0, -21.5], [4.5, -21.5], [5.5, -22.6], [14.5, -23.4], [16, -25.2], [15, -27.4], [0, -27.4]].reverse()), 0, 0, 0);
+      P(Q, new THREE.CylinderGeometry(2.4, 2.8, 17, 36), 0, -14, 0);
+      P(Q, puck(5.4, 4, 1.8), 0, -21.4, 0);
+      P(Q, puck(16, 5, 2.4, 96), 0, -24.6, 0);
       const mic = new THREE.Mesh(merged(Q), glassMat);
       mic.position.set(0, -22, 16); mic.rotation.set(0.12, 0.2, 0.34); group.add(mic);
     } else if (shape === 'social') {
-      const rr = (x, y, w, h, r, P) => { const s = P || new THREE.Shape();
-        s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
-        s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-        s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
-        s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
-      const disc = (cx, cy, r, hole) => { const s = new THREE.Shape(); s.absarc(cx, cy, r, 0, Math.PI * 2, false);
-        if (hole) { const h = new THREE.Path(); h.absarc(cx, cy, hole, 0, Math.PI * 2, true); s.holes.push(h); } return s; };
+      const rr = (x, y, w, h, r, P) => filletShape([[x, y, r], [x + w, y, r], [x + w, y + h, r], [x, y + h, r]], P);
+      // cercle en 4 courbes fermées pile sur le départ (absarc laissait une entaille au raccord)
+      const circ = (r, P, d = 1) => { const s = P || new THREE.Shape(), k = r * 0.5523; s.moveTo(r, 0);
+        s.bezierCurveTo(r, d * k, k, d * r, 0, d * r); s.bezierCurveTo(-k, d * r, -r, d * k, -r, 0);
+        s.bezierCurveTo(-r, -d * k, -k, -d * r, 0, -d * r); s.bezierCurveTo(k, -d * r, r, -d * k, r, 0); return s; };
+      const disc = (r, hole) => { const s = circ(r); if (hole) s.holes.push(circ(hole, new THREE.Path(), -1)); return s; };
       // Instagram : carré arrondi évidé + objectif + flash
       const ig = rr(-30, -30, 60, 60, 18); ig.holes.push(rr(-23, -23, 46, 46, 12, new THREE.Path()));
       const igG = new THREE.Group();
-      [ext(ig, 9, 1.6, 2.4), ext(disc(0, 0, 14, 8), 9, 1.6, 2.4), ext(disc(0, 0, 3.6), 9, 1.4, 2)].forEach((g, i) => {
-        const m = new THREE.Mesh(g, glassMat); if (i === 2) m.position.set(15.5, 15.5, 0); igG.add(m); });
-      igG.position.set(-38, 22, -10); igG.rotation.set(0, 0.42, 0.08); group.add(igG);
+      [softExt(ig, 8.2), softExt(disc(12.6, 7.4), 8.2), softExt(disc(3), 8.2, 2.2, 1.4)].forEach((g, i) => {
+        const m = new THREE.Mesh(g, glassMat); if (i === 2) m.position.set(14.6, 14.6, 0); igG.add(m); });
+      igG.position.set(-40, 25, -6); igG.rotation.set(0, 0.42, 0.08); group.add(igG);
       // mini-parseur de chemin SVG absolu (M L Q C Z), y inversé, mis à l'échelle
       const svgShape = (d, s) => {
         const sh = new THREE.Shape(), t = d.match(/[MLQCZ]|-?[\d.]+/g); let i = 0, c;
@@ -380,13 +440,14 @@
         return sh;
       };
       // Facebook : le f seul
-      const fb = svgShape('M 325 860 L 325 470 L 195 470 L 195 300 L 325 300 L 325 190 C 325 70 410 5 530 5 L 640 8 L 640 145 L 550 145 C 515 145 495 165 495 205 L 495 300 L 645 300 L 625 470 L 495 470 L 495 860 Z', 64 / 860);
-      add(ext(fb, 10, 1.6, 2.4), 38, 22, -10, 0, -0.42, -0.08);
+      const fs = 64 / 860;
+      const fb = filletShape([[325, 860, 40], [325, 470, 50], [195, 470, 40], [195, 300, 40], [325, 300, 50], [325, 5, 205], [640, 5, 40], [640, 145, 40], [495, 145, 62], [495, 300, 50], [645, 300, 40], [625, 470, 40], [495, 470, 50], [495, 860, 40]].map(([x, y, r]) => [x * fs, -y * fs, r * fs]));
+      add(softExt(fb, 9.2), 41, 27, -6, 0, -0.42, -0.08);
       // TikTok : note d'un seul tenant
-      const note = svgShape('M 274 0 L 354 0 Q 370 0 370 16 C 372 70 410 112 462 112 Q 478 112 478 128 L 478 206 Q 478 222 462 222 C 430 222 395 210 370 195 L 370 340 C 370 435 292 512 197 512 C 102 512 25 435 25 340 C 25 250 98 180 192 177 Q 213 177 213 198 L 213 268 Q 213 286 196 288 C 165 292 143 316 143 345 C 143 377 168 402 200 402 C 232 402 258 377 258 345 L 258 16 Q 258 0 274 0 Z', 62 / 512);
+      const note = svgShape('M 274 0 L 354 0 Q 370 0 370 16 C 372 70 410 112 462 112 Q 478 112 478 128 L 478 206 Q 478 222 462 222 C 438 222 416 217 398 209 Q 370 197 370 226 L 370 340 C 370 435 292 512 197 512 C 102 512 25 435 25 340 C 25 250 98 180 192 177 Q 213 177 213 198 L 213 268 Q 213 286 196 288 C 165 292 143 316 143 345 C 143 377 168 402 200 402 C 232 402 258 377 258 345 L 258 16 Q 258 0 274 0 Z', 62 / 512);
       const tt = new THREE.Group();
-      tt.add(new THREE.Mesh(ext(note, 10, 1.6, 2.4), glassMat));
-      tt.position.set(0, -36, 18); group.add(tt);
+      tt.add(new THREE.Mesh(softExt(note, 9.2), glassMat));
+      tt.position.set(-3, -42, 8); group.add(tt);
     } else {
       // collaborations : deux bulles de conversation superposées
       const back = roundPoly([[-40, -26], [-20, -26], [-28, -40], [-6, -26], [40, -26], [40, 30], [-40, 30]], 8);
