@@ -19,8 +19,7 @@ $image = get_template_directory_uri() . '/nuee-3d.jpg';
 $canonical = $route === 'home' ? nuee_home() : trailingslashit(nuee_home() . array_search($route, NUEE_SECTIONS, true));
 if ($route === 'job' && !empty($GLOBALS['nuee_job'])) {
 	$canonical = trailingslashit(nuee_home() . 'jobs/' . $GLOBALS['nuee_job']);
-	foreach ($data['jobs'] as $j) if ($j['id'] === $GLOBALS['nuee_job']) { $title = $j['t'] . ' — Jobs — nuée'; if ($j['intro'] ?: $j['d']) $desc = $j['intro'] ?: $j['d']; }
-	if ($GLOBALS['nuee_job'] === 'candidature-spontanee') $title = 'Candidature spontanée — nuée';
+	$title = 'Candidature spontanée — nuée';
 }
 if ($route === 'cas') {
 	foreach ($data['projects'] as $p) if ($p['id'] === $case) {

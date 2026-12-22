@@ -137,10 +137,6 @@ add_action('acf/init', function () {
 		nuee_f('lieu', 'Lieu', 'text', ['default_value' => 'Lausanne', 'wrapper' => ['width' => 50]]),
 		nuee_f('pdf', 'Offre d’emploi (PDF)', 'file', ['return_format' => 'id', 'mime_types' => 'pdf', 'instructions' => 'Le lien « Voir l’offre d’emploi » ouvre ce fichier. Sans PDF, le lien n’apparaît pas.']),
 		nuee_f('description', 'Résumé (liste des postes)', 'textarea', ['rows' => 3, 'instructions' => 'Deux lignes affichées dans la liste des postes.']),
-		nuee_f('intro', 'Introduction (page du poste)', 'textarea', ['rows' => 3, 'instructions' => 'Grande phrase en haut de la page du poste.']),
-		nuee_f('missions', 'Vos missions', 'textarea', ['rows' => 5, 'instructions' => 'Une mission par ligne.']),
-		nuee_f('profil', 'Votre profil', 'textarea', ['rows' => 5, 'instructions' => 'Un point par ligne.']),
-		nuee_f('offre', 'Ce que nous offrons', 'textarea', ['rows' => 4, 'instructions' => 'Un point par ligne.']),
 	], 'location' => [[['param' => 'post_type', 'operator' => '==', 'value' => 'offre']]], 'style' => 'seamless']);
 });
 
@@ -280,8 +276,7 @@ function nuee_data($route, $case) {
 		}, nuee_posts('membre')),
 		'jobs' => array_map(function ($p) {
 			$m = function ($k) use ($p) { return nuee_meta($p->ID, $k); };
-			return ['id' => $p->post_name ?: sanitize_title(nuee_title($p)), 't' => nuee_title($p), 'tags' => array_values(array_filter([(string) $m('contrat'), (string) $m('lieu')])), 'd' => (string) $m('description'), 'pdf' => $m('pdf') ? (string) wp_get_attachment_url((int) $m('pdf')) : '',
-				'intro' => (string) $m('intro'), 'missions' => nuee_lines($m('missions')) ?: null, 'profil' => nuee_lines($m('profil')) ?: null, 'offre' => nuee_lines($m('offre')) ?: null];
+			return ['id' => $p->post_name ?: sanitize_title(nuee_title($p)), 't' => nuee_title($p), 'tags' => array_values(array_filter([(string) $m('contrat'), (string) $m('lieu')])), 'd' => (string) $m('description'), 'pdf' => $m('pdf') ? (string) wp_get_attachment_url((int) $m('pdf')) : ''];
 		}, nuee_posts('offre')),
 		'legalUrl' => $legal ? get_permalink($legal) : home_url('/mentions-legales/'),
 		'applyUrl' => admin_url('admin-ajax.php'), 'applyNonce' => wp_create_nonce('nuee_apply'), 'jobId' => $GLOBALS['nuee_job'] ?? null,
@@ -300,7 +295,8 @@ function nuee_section_from_request() {
 		$parts = explode('/', $path);
 		if (in_array($parts[0], pll_languages_list(['fields' => 'slug']), true)) $path = implode('/', array_slice($parts, 1));
 	}
-	if (preg_match('~^jobs/([a-z0-9-]+)$~', $path, $mm)) { $GLOBALS['nuee_job'] = $mm[1]; return 'job'; }
+	if ($path === 'jobs/candidature-spontanee') { $GLOBALS['nuee_job'] = 'candidature-spontanee'; return 'job'; }
+	if (strpos($path, 'jobs/') === 0) return 'jobs'; // anciennes pages d'offre : l'offre est maintenant un PDF
 	return NUEE_SECTIONS[$path] ?? null;
 }
 add_action('template_redirect', function () {
@@ -511,7 +507,7 @@ function nuee_seed_post($type, $item, $content = '') {
 	$existing = get_posts(['post_type' => $type, 'title' => $item['title'], 'numberposts' => 1, 'post_status' => 'any', 'suppress_filters' => true]);
 	if ($existing) return 0;
 	// wp_insert_post retire les antislashs : sans wp_slash, les retours à la ligne (\n) des blocs deviennent « n »
-	$args = wp_slash(['post_type' => $type, 'post_status' => 'publish', 'post_title' => $item['title'], 'menu_order' => (int) ($item['ordre'] ?? 0), 'post_content' => $content]);
+	$args = wp_slash(['post_type' => $type, 'post_status' => $type === 'offre' ? 'draft' : 'publish', 'post_title' => $item['title'], 'menu_order' => (int) ($item['ordre'] ?? 0), 'post_content' => $content]);
 	if (!empty($item['slug'])) $args['post_name'] = $item['slug'];
 	$id = wp_insert_post($args);
 	if ($id && function_exists('pll_set_post_language') && function_exists('pll_default_language') && in_array($type, ['projet', 'offre'], true)) pll_set_post_language($id, pll_default_language());
@@ -569,7 +565,7 @@ function nuee_seed_step($type, $x) {
 	switch ($type) {
 		case 'logo': nuee_set($id, 'logo_image', nuee_seed_media($x['image'])); nuee_set($id, 'logo_hauteur', $x['hauteur']); break;
 		case 'membre': nuee_set($id, 'role', $x['role']); nuee_set($id, 'photo', nuee_seed_media($x['photo'])); nuee_set($id, 'photo_survol', nuee_seed_media($x['survol'])); break;
-		case 'offre': nuee_set($id, 'contrat', $x['contrat']); nuee_set($id, 'lieu', $x['lieu']); nuee_set($id, 'description', $x['description']); foreach (['intro', 'missions', 'profil', 'offre'] as $k) nuee_set($id, $k, $x[$k] ?? ''); break;
+		case 'offre': nuee_set($id, 'contrat', $x['contrat']); nuee_set($id, 'lieu', $x['lieu']); nuee_set($id, 'description', $x['description']); break;
 		case 'projet':
 			nuee_set($id, 'client', $x['client']); nuee_set($id, 'categorie', $x['categorie']); nuee_set($id, 'type_projet', $x['type']); nuee_set($id, 'cadrage_entete', $x['cadrage']);
 			nuee_set($id, 'image_carte', nuee_seed_media($x['carte'])); nuee_set($id, 'image_entete', nuee_seed_media($x['entete']));
@@ -715,14 +711,4 @@ add_action('before_delete_post', function ($id) {
 	foreach ((array) get_post_meta($id, 'fichiers', true) as $f) { $path = nuee_cv_dir() . '/' . $f['file']; if (is_file($path)) @unlink($path); @rmdir(dirname($path)); }
 });
 
-add_action('admin_init', function () {
-	if (get_option('nuee_jobs_details_v1')) return;
-	$d = json_decode((string) @file_get_contents(get_template_directory() . '/seed/seed.json'), true);
-	foreach (($d['jobs'] ?? []) as $j) {
-		$ex = get_posts(['post_type' => 'offre', 'title' => $j['title'], 'numberposts' => 1, 'post_status' => 'any', 'suppress_filters' => true]);
-		if (!$ex) continue;
-		foreach (['intro', 'missions', 'profil', 'offre'] as $k) if (!get_post_meta($ex[0]->ID, $k, true) && !empty($j[$k])) nuee_set($ex[0]->ID, $k, $j[$k]);
-	}
-	update_option('nuee_jobs_details_v1', 1);
-});
 

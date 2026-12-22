@@ -40,7 +40,7 @@ Le tableau de bord affiche un encadré **« Modifier le site nuée »** avec un 
 
 **Équipe** : nom, rôle, portrait vertical. La photo « au survol » est facultative. Les portraits sont replacés au hasard à chaque visite.
 
-**Offres d'emploi** : intitulé, contrat, lieu, description. Le bouton « Postuler » ouvre un e-mail avec l'intitulé en objet. Pour retirer une offre, la passer en brouillon.
+**Offres d'emploi** : intitulé, contrat, lieu, description. Ajouter la fiche de poste dans « Offre d'emploi (PDF) » : le bouton « Voir l'offre d'emploi » ouvre ce fichier. Sans PDF, le bouton n'apparaît pas. Les trois offres d'exemple sont importées en brouillon. Pour retirer une offre, la passer en brouillon.
 
 **Mentions légales** : Pages → Mentions légales. Le texte fourni est une base à faire valider.
 
