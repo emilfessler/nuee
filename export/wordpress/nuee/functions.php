@@ -89,7 +89,7 @@ function nuee_sections($content) {
 					$f = !empty($x['fichier']) ? wp_get_attachment_url((int) $x['fichier']) : '';
 					if (!$f && !empty($x['url']) && preg_match('~^https?://~', $x['url'])) $f = esc_url_raw($x['url']);
 					if (!$f && !empty($x['short']) && preg_match('~(?:shorts/|youtu\.be/|watch\?v=|embed/)([\w-]{6,})~', $x['short'], $mm)) $f = 'yt:' . $mm[1];
-					if ($f) { $v[] = $f; $p[] = nuee_img($x['apercu'] ?? 0, 'large') ?: (!empty($x['apercuUrl']) ? esc_url_raw($x['apercuUrl']) : ''); }
+					if ($f) { $v[] = $f; $p[] = nuee_img($x['apercu'] ?? 0, '1536x1536') ?: (!empty($x['apercuUrl']) ? esc_url_raw($x['apercuUrl']) : ''); }
 				}
 				if ($v) $out[] = ['type' => 'verticales', 'label' => $g('label'), 'videos' => $v, 'posters' => $p, 'lien' => $g('lien')];
 				break;
@@ -927,3 +927,116 @@ function nuee_edit_bar_html() {
 	return ob_get_clean();
 }
 add_action('wp_footer', function () { if (is_page()) echo nuee_edit_bar_html(); }, 5); // pages ordinaires (mentions légales)
+
+// 2.20 — Outils > Vidéos du site : copie dans la Médiathèque les vidéos encore lues depuis GitHub, une par une.
+// Le lien d'un projet n'est remplacé qu'une fois la vidéo et son aperçu copiés et contrôlés. Relancer reprend où on en était.
+function nuee_videos_github() {
+	$out = [];
+	foreach (get_posts(['post_type' => 'projet', 'numberposts' => -1, 'post_status' => 'any', 'suppress_filters' => true, 'lang' => '']) as $post) {
+		foreach (parse_blocks($post->post_content) as $b) {
+			if ($b['blockName'] !== 'nuee/verticales') continue;
+			foreach ((array) ($b['attrs']['videos'] ?? []) as $v) {
+				if (empty($v['fichier']) && strpos((string) ($v['url'] ?? ''), NUEE_MEDIA_BASE) === 0) $out[] = ['id' => $post->ID, 'projet' => $post->post_title, 'url' => $v['url']];
+			}
+		}
+	}
+	return $out;
+}
+// Renvoie l'identifiant du média copié, ou un texte d'erreur
+function nuee_copie_controlee($url) {
+	$rel = substr($url, strlen(NUEE_MEDIA_BASE));
+	$tete = wp_remote_head($url, ['timeout' => 20, 'redirection' => 3, 'headers' => ['Accept-Encoding' => 'identity']]);
+	$poids = is_wp_error($tete) || (int) wp_remote_retrieve_response_code($tete) !== 200 ? 0 : (int) wp_remote_retrieve_header($tete, 'content-length');
+	if (!$poids) return 'fichier introuvable sur GitHub : ' . basename($rel);
+	$map = get_option('nuee_seed_media', []);
+	$deja = !empty($map[$rel]) && get_post($map[$rel]);
+	$id = nuee_media_from_url($rel);
+	if (!$id) return 'copie impossible : ' . basename($rel);
+	clearstatcache();
+	$chemin = get_attached_file($id);
+	$copie = $chemin && file_exists($chemin) ? (int) filesize($chemin) : 0;
+	if ($copie === $poids) return $id;
+	if (!$deja) { // copie incomplète faite à l'instant : on la retire pour pouvoir recommencer
+		wp_delete_attachment($id, true);
+		$map = get_option('nuee_seed_media', []); unset($map[$rel]); update_option('nuee_seed_media', $map, false);
+	}
+	return 'copie incomplète : ' . basename($rel);
+}
+function nuee_transfere_video($post_id, $url) {
+	if (strpos($url, NUEE_MEDIA_BASE) !== 0) return 'adresse refusée';
+	$trouve = null;
+	foreach (nuee_videos_github() as $v) if ($v['id'] === $post_id && $v['url'] === $url) $trouve = $v;
+	if (!$trouve) return true; // déjà fait
+	if ($qui = wp_check_post_lock($post_id)) { $u = get_userdata($qui); return 'projet ouvert par ' . ($u ? $u->display_name : 'quelqu’un') . ', à relancer plus tard'; }
+	$video = nuee_copie_controlee($url);
+	if (!is_int($video)) return $video;
+	$apercus = [];
+	$lire = function () use ($post_id) { clean_post_cache($post_id); return parse_blocks(get_post($post_id)->post_content); };
+	foreach ($lire() as $b) if ($b['blockName'] === 'nuee/verticales') foreach ((array) ($b['attrs']['videos'] ?? []) as $v) {
+		$a = (string) ($v['apercuUrl'] ?? '');
+		if (($v['url'] ?? '') !== $url || !empty($v['apercu']) || strpos($a, NUEE_MEDIA_BASE) !== 0) continue;
+		$apercus[$a] = nuee_copie_controlee($a);
+		if (!is_int($apercus[$a])) return $apercus[$a];
+	}
+	$blocs = $lire(); // relu après la copie, qui peut durer : on ne réécrit pas une ancienne version du projet
+	foreach ($blocs as $k => $b) {
+		if ($b['blockName'] !== 'nuee/verticales') continue;
+		foreach ((array) ($b['attrs']['videos'] ?? []) as $i => $v) {
+			if (!empty($v['fichier']) || ($v['url'] ?? '') !== $url) continue;
+			$v['fichier'] = $video; $v['url'] = '';
+			$a = (string) ($v['apercuUrl'] ?? '');
+			if (isset($apercus[$a])) { $v['apercu'] = $apercus[$a]; $v['apercuUrl'] = ''; }
+			$blocs[$k]['attrs']['videos'][$i] = $v;
+		}
+	}
+	add_post_meta($post_id, '_nuee_avant_transfert', wp_slash(get_post($post_id)->post_content), true); // retour en arrière
+	$r = wp_update_post(wp_slash(['ID' => $post_id, 'post_content' => serialize_blocks($blocs)]), true);
+	return is_wp_error($r) ? $r->get_error_message() : true;
+}
+add_action('wp_ajax_nuee_transfert', function () {
+	check_ajax_referer('nuee_transfert');
+	if (!current_user_can('manage_options')) wp_send_json_error('Accès refusé.');
+	if (function_exists('set_time_limit')) @set_time_limit(180);
+	$r = nuee_transfere_video((int) ($_POST['projet'] ?? 0), esc_url_raw(wp_unslash($_POST['url'] ?? '')));
+	global $cache_path;
+	if ($r === true && !empty($_POST['fin']) && !empty($cache_path) && function_exists('prune_super_cache')) prune_super_cache($cache_path . 'supercache/', true);
+	$r === true ? wp_send_json_success() : wp_send_json_error($r);
+});
+add_action('admin_menu', function () {
+	add_management_page('Vidéos du site', 'Vidéos du site', 'manage_options', 'nuee-videos', function () {
+		$liste = nuee_videos_github(); ?>
+<div class="wrap" id="nuee-videos">
+	<h1>Vidéos du site</h1>
+	<?php if (!$liste) : ?>
+	<p>Toutes les vidéos verticales sont dans la Médiathèque. Il n’y a rien à transférer.</p>
+	<?php else : ?>
+	<p><?php echo count($liste); ?> vidéos sont encore lues depuis GitHub. Le transfert les copie dans la Médiathèque, une par une. Le site continue de fonctionner pendant ce temps. Garde cette page ouverte jusqu’à la fin.</p>
+	<p><button type="button" class="button button-primary">Transférer les vidéos</button> <strong role="status" style="margin-left:10px"></strong></p>
+	<table class="widefat striped" style="max-width:900px"><thead><tr><th>Projet</th><th>Fichier</th><th>État</th></tr></thead><tbody>
+	<?php foreach ($liste as $v) : ?><tr data-projet="<?php echo (int) $v['id']; ?>" data-url="<?php echo esc_attr($v['url']); ?>"><td><?php echo esc_html($v['projet']); ?></td><td><?php echo esc_html(basename($v['url'])); ?></td><td>À transférer</td></tr><?php endforeach; ?>
+	</tbody></table>
+	<script>
+	(function () {
+		var root = document.getElementById('nuee-videos'), bouton = root.querySelector('button'), statut = root.querySelector('[role=status]'), nonce = <?php echo wp_json_encode(wp_create_nonce('nuee_transfert')); ?>;
+		bouton.addEventListener('click', async function () {
+			bouton.disabled = true;
+			var lignes = [].slice.call(root.querySelectorAll('tbody tr')).filter(function (l) { return !l.dataset.ok; }), ok = 0;
+			for (var i = 0; i < lignes.length; i++) {
+				var l = lignes[i], etat = l.lastElementChild, d = new FormData();
+				statut.textContent = 'Vidéo ' + (i + 1) + ' sur ' + lignes.length + '…'; etat.textContent = 'Copie en cours…';
+				d.append('action', 'nuee_transfert'); d.append('_ajax_nonce', nonce); d.append('projet', l.dataset.projet); d.append('url', l.dataset.url); d.append('fin', '1');
+				try {
+					var r = await (await fetch(ajaxurl, { method: 'POST', body: d, credentials: 'same-origin' })).json();
+					if (r.success) { ok++; l.dataset.ok = '1'; etat.textContent = 'Transférée ✓'; } else etat.textContent = 'Non transférée : ' + (r.data || 'erreur');
+				} catch (e) { etat.textContent = 'Non transférée : le serveur n’a pas répondu'; }
+			}
+			statut.textContent = ok === lignes.length ? 'Terminé : toutes les vidéos sont dans la Médiathèque.' : ok + ' sur ' + lignes.length + ' transférées. Tu peux relancer pour les autres.';
+			bouton.disabled = ok === lignes.length;
+		});
+	})();
+	</script>
+	<?php endif; ?>
+</div>
+<?php
+	});
+});
